@@ -1,8 +1,44 @@
 A **neighbour list** is an entity that has a cut off distance and is able to determine for each particle in the system the other particles that are closer to it than this cut off.
+
+The core pseudocode of a neighbour list's duties can be summarized as follow:
+```
+for(all particles i)
+  for(all neighbours j of particle i)
+   do_something_with(particle i, particle j)
+
+```
+
 ***
+###Using a neighbour list
+A neighbour list will work with the global position vector.
+
+A neighbour list must be initialized providing the base constructor parameters, i.e
+```c++
+auto nl = CellList(rcut, L, N);
+```
+A neighbour list (nl) can be constructed/updated by calling
+```c++
+nl.makeNeighbourList()
+```
+A neighbour list can be used by calling
+```c++
+nl.transverse(tr)
+```
+Where tr is called a list transverser. This entity contains information about what to do with each pair of neighbours in the system. See below for more information.
+ 
+This is just a base class, a prototype to construct neighbour lists. It is a virtual class and therefore cannot be used by itself, it must be inherited by new neighbour lists.
+
+
+In general, a neighbour list built following this page's directives will be compatible with any module using a neighbour list. Except in cases were a particular list type is needed for some reason.
+
+In order to make a new module general for any neighbour list, the NL type must be implemented as a template parameter. This applies whether the module has its own private NL or one is provided through the constructor or any other setter function. See technical restrictions[3].
+
+To see about a particular list see its wiki page. i.e [2]
+
+
 ###Sorting the particles to increase locality
 
-Additionally, a neighbour list has the built in capability of sorting the particle positions (and any other needed quantity) through some criterion that increases the data locality of close particles in the array.
+Additionally, a neighbour list has the built in capability of sorting the particle positions (and any other needed quantity) through some criterion that increases the data locality of close particles in the array. Note that in any case does this modify any global vector, such as the positions. The new order will be stored inside the class.
 
 This is implemented by partitioning the simulation box in cells of size L/rcut and assigning a hash to each particle based on its cell. Sorting and array using this hash as keys improves data locality if the list is transversed similarly to how the keys increase. i.e. if the cell index is used as hash, when looking for the neighbours of a given particle, all the particles in the same cell and the next will be close in memory. 
 
@@ -16,19 +52,88 @@ Currently the hash type is hardcoded in NeighbourList_Base::reorderParticles as 
 
 The functions in the Sorter:: namespace implement this functionality. See Sorter.cuh
 
+The new ordered positions will be in NeighbourList_Base::sortPos and the old order can be retrieved using NeighbourList_Base::particleIndex (original_index = particleIndex[sortedIndex])
+
 ***
 
 ###Implementing a new Neighbour List
 
 Any new Neighbour List must inherit from NeighbourList_Base. See NeighbourList.h
 
-Additionally, it must override the following:
+The code skeleton for a new NL would be:
 
-1. A member **bool needsReorder()** that returns true if the list uses the particle sorting functionality.
+```c++
+#include"NeighbourList.h"
 
-2. A member **void makeNeighbourList()** overriding the one in NeighbourList_Base. In case needsReorder returns true, this function must call the base function NeighbourList_Base::reorderParticles();.
+class NewList: public NeighbourList_Base{
+  public:
+    /*TODO Constructors, etc. Remember to initialize base class!*/
+    void makeNeighbourList() override; /*Define in .cu, remember to call Base::reorderParticles if(this->needsReorder)!*/
+    struct TransverseInfo{
+    /*TODO Any needed information 
+      In the case of a verlet list this struct would contain pointers to the list of neighbours
+       and indices of the first neighbour of each particle in the list.*/
+    }
+    /*This flag controls if the base sorts the particle positions or not, 
+       stores them in sortPos in case it does*/ 
+    bool needsReorder() override{ /*TODO return true or false*/}
+    /*This function is a caller to transverseList template, specialized for this list,
+      It must be declared here and defined below the specialization*/
+    template<class Transverser>
+    void transverse(Transverser &tr); /*define below transverseList*/    
+private:
+TransverseInfo nl;
+/*TODO*/
+};
 
-3. A specialization of the first argument for **template\<class NL, class Transverser\> __global__ void NeighbourList::transverseList(NL nl, Transverser tr)**;. This specialization must be inside NeighbourList namespace and located in the new list's header.
+/*Specialization of the template transverseList for the new list's TransverseInfo*/
+namespace NeighbourList{
+template<class Transverser>
+__global__ void transverseList(NewList::TransverseInfo nl, Transverser T){
+ /*TODO use the parameters in nl to go through every pair of neighbours in the system.
+   In each pair, use Transverser::compute to sum some quantity with type T::zero()
+   See Using a neighbour list
+ */
+}
+
+/*This caller will be very similar for any list, configure the cuda launch and launch the kernel*/
+template<class Transverser>
+void NewList::transverse(Transverser &tr){
+/*TODO*/
+NeighbourList::transverseList<<<nblocks, nthreads>>>(nl, tr);
+}
+
+```
+###Implementing a List transverser
+Transversing a neighbour list requires a list transverser. 
+This entity contains information about what to do with a given pair of neighbours, and  what to do with all neighbours of a given particle.
+
+This is the skeleton of a simple list transverser (See i.e PairForces.cu for an example):
+
+```c++
+struct myListTransverser{
+   myListTransverser(/*TODO all the parameters needed*/): /*Initialize the parameters*/
+   {/*Note that this is host code*/}
+   /*This returns the initial value of the quantity being summed*/
+   inline __device__ real4 zero(){ return make_real4(0);}
+
+   /*What to do with a given pair of particles*/
+   inline __device__ real4 compute(const real4 &pi, const real4 &pj){
+   /*A simple transverser could ask only for the position of both particles,
+     any info can be provided in the form of an additional struct defined inside this one*/
+   /*The same happends with the return info, a simple transverser could return only a real4 (i.e the force)
+     but any info could be returned, again, by creating a struct inside this one*/
+   /*TODO do something with i and j and return!*/
+  }
+  /*This function takes the index of a particle and the total quantity summed for all its neighbours.
+  The index is in the original order of the particles*/
+  inline __device__ void set(uint pi, const real4 &totalQuantity){
+   /*TODO do something with the total summed quantity, i.e write it to global memory*/
+  }
+
+};
+```
+
 
 See CellList.h for an example of a NL implementation.[2]
 
@@ -37,4 +142,6 @@ See CellList.h for an example of a NL implementation.[2]
 ***
 [1] [https://en.wikipedia.org/wiki/Z-order_curve](https://en.wikipedia.org/wiki/Z-order_curve)
 
-[2]https://github.com/RaulPPelaez/UAMMD/wiki/CellList
+[2]https://github.com/RaulPPelaez/UAMMD/wiki/Cell-List
+
+[3]https://github.com/RaulPPelaez/UAMMD/wiki/Technical-restrictions
