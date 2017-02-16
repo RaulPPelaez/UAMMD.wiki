@@ -36,6 +36,7 @@ In order to make a new module general for any neighbour list, the NL type must b
 
 To see about a particular list see its wiki page. i.e [2]
 
+***
 
 ###Sorting the particles to increase locality
 
@@ -54,6 +55,8 @@ Currently the hash type is hardcoded in NeighbourList_Base::reorderParticles as 
 The functions in the Sorter:: namespace implement this functionality. See Sorter.cuh
 
 The new ordered positions will be in NeighbourList_Base::sortPos and the old order can be retrieved using NeighbourList_Base::particleIndex (original_index = particleIndex[sortedIndex])
+
+When using sorting remember to reorder any additional information (besides the pos, which is sorted automatically) by using NeighbourList_Base::reorderProperty 
 
 ***
 
@@ -140,7 +143,7 @@ Note that this approach, simple and limited at first, can be extended to impleme
 
 A more complex transverser could , i.e:
 
-* Make the computation depend on more than the positions. By making compute take a general struct (instead of a real4 with the position,color) and implementing a new member called ```inline __device__ someStruct getInfo(int i)´´´. Any information can be read and passed to compute, i.e elements of an array with random numbers, mass, radius... Remember to reorder any array in case of a sorted list by using NeighbourList_Base::reorderProperty. In this case, the complex version of transverseList must be used, called NeighbourList::transverseListGeneral.
+* Make the computation depend on more than the positions. By making compute take a general struct (instead of a real4 with the position,color) and implementing a new member called ```inline __device__ someStruct getInfo(int i)```. Any information can be read and passed to compute, i.e elements of an array with random numbers, mass, radius... Remember to reorder any array in case of a sorted list by using NeighbourList_Base::reorderProperty. In this case, the complex version of transverseList must be used, called NeighbourList::transverseListGeneral.
 
 * Compute a general struct. Instead of a real4, compute and zero could return a struct containing any type of information. the second argument in set would have to be this struct as well.
 
