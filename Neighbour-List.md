@@ -5,8 +5,9 @@ The core pseudocode of a neighbour list's duties can be summarized as follow:
 for(all particles i)
   for(all neighbours j of particle i)
    do_something_with(particle i, particle j)
-
 ```
+
+This something can be anything from summing forces on particle i to filling matrix elements.
 
 ***
 ###Using a neighbour list
@@ -104,6 +105,8 @@ NeighbourList::transverseList<<<nblocks, nthreads>>>(nl, tr);
 }
 
 ```
+See CellList.h for an example of a NL implementation.[2]
+
 ###Implementing a List transverser
 Transversing a neighbour list requires a list transverser. 
 This entity contains information about what to do with a given pair of neighbours, and  what to do with all neighbours of a given particle.
@@ -133,9 +136,18 @@ struct myListTransverser{
 
 };
 ```
+Note that this approach, simple and limited at first, can be extended to implement almost any new behavior.
+
+A more complex transverser could , i.e:
+
+* Make the computation depend on more than the positions. By making compute take a general struct (instead of a real4 with the position,color) and implementing a new member called ```inline __device__ someStruct getInfo(int i)´´´. Any information can be read and passed to compute, i.e elements of an array with random numbers, mass, radius... Remember to reorder any array in case of a sorted list by using NeighbourList_Base::reorderProperty. In this case, the complex version of transverseList must be used, called NeighbourList::transverseListGeneral.
+
+* Compute a general struct. Instead of a real4, compute and zero could return a struct containing any type of information. the second argument in set would have to be this struct as well.
+
+* Perform any operation to each neighbour of i instead of summing something. By overloading the += operator (also needed in the previous point) any logic could be implemented, like filling the elements of a matrix in global memory instead of summing something for all neighbours of particle i.
 
 
-See CellList.h for an example of a NL implementation.[2]
+You can see an example of a transverser in PairForces.cu, and of a complex transverser in PairForcesDPD.cu. [4][5]
 
 
 
@@ -145,3 +157,7 @@ See CellList.h for an example of a NL implementation.[2]
 [2]https://github.com/RaulPPelaez/UAMMD/wiki/Cell-List
 
 [3]https://github.com/RaulPPelaez/UAMMD/wiki/Technical-restrictions
+
+[4]https://github.com/RaulPPelaez/UAMMD/wiki/Pair-Forces
+
+[5]https://github.com/RaulPPelaez/UAMMD/wiki/Pair-Forces-DPD
