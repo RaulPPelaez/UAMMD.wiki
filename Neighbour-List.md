@@ -98,8 +98,15 @@ template<class Transverser>
 __global__ void transverseList(NewList::TransverseInfo nl, Transverser T){
  /*TODO use the parameters in nl to go through every pair of neighbours in the system.
    In each pair, use Transverser::compute to sum some quantity with type T::zero()
-   See Using a neighbour list
+   See Using a neighbour list.
+   You can use the functions of a basic transverser
  */
+}
+__global__ void transverseListGeneral(NewList::TransverseInfo nl, Transverser T){
+/*Same as above, but this time use the functions from a complex transverser. 
+  i.e, assume that more information is needed besides position by using getInfo*/
+/*See CellList for an example*/
+}
 }
 
 /*This caller will be very similar for any list, configure the cuda launch and launch the kernel*/
