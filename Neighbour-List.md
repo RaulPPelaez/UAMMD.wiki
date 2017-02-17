@@ -2,12 +2,13 @@ A **neighbour list** is an entity that has a cut off distance and is able to det
 
 The core pseudocode of a neighbour list's duties can be summarized as follow:
 ```
+total = initial_value()
 for(all particles i)
   for(all neighbours j of particle i)
-   do_something_with(particle i, particle j)
+   quantity = do_something_with(particle i, particle j)
+   accumulate(total, quantity)
 ```
-
-This something can be anything from summing forces on particle i to filling matrix elements.
+This something can be anything from summing forces on particle i to filling matrix elements. Furthermore, accumulate can be anything, like just summing (i.e. to compute the total force acting on each particle or filling the elements of a matrix, using total for something else). 
 
 ***
 ###Using a neighbour list
@@ -29,7 +30,6 @@ Where tr is called a list transverser. This entity contains information about wh
  
 This is just a base class, a prototype to construct neighbour lists. It is a virtual class and therefore cannot be used by itself, it must be inherited by new neighbour lists.
 
-
 In general, a neighbour list built following this page's directives will be compatible with any module using a neighbour list. Except in cases were a particular list type is needed for some reason.
 
 In order to make a new module general for any neighbour list, the NL type must be implemented as a template parameter. This applies whether the module has its own private NL or one is provided through the constructor or any other setter function. See technical restrictions[3].
@@ -42,7 +42,9 @@ To see about a particular list see its wiki page. i.e [2]
 
 Additionally, a neighbour list has the built in capability of sorting the particle positions (and any other needed quantity) through some criterion that increases the data locality of close particles in the array. Note that in any case does this modify any global vector, such as the positions. The new order will be stored inside the class.
 
-This is implemented by partitioning the simulation box in cells of size L/rcut and assigning a hash to each particle based on its cell. Sorting and array using this hash as keys improves data locality if the list is transversed similarly to how the keys increase. i.e. if the cell index is used as hash, when looking for the neighbours of a given particle, all the particles in the same cell and the next will be close in memory. 
+Sorting the particles or not relies on the neighbour list, and cannot be instructed from outside. 
+
+Reordering is implemented by partitioning the simulation box in cells of size L/rcut and assigning a hash to each particle based on its cell. Sorting an array using this hash as keys improves data locality if the list is transversed similarly to how the keys increase. i.e. if the cell index is used as hash, when looking for the neighbours of a given particle, all the particles in the same cell and the next will be close in memory. 
 
 Two types or hashes are implemented:
 * **Cell index**. Uses the 1D index of the 3D cell coordinates as hash. Data locality is improved a little, and the hash can be computed with very little cost.
@@ -54,7 +56,7 @@ Currently the hash type is hardcoded in NeighbourList_Base::reorderParticles as 
 
 The functions in the Sorter:: namespace implement this functionality. See Sorter.cuh
 
-The new ordered positions will be in NeighbourList_Base::sortPos and the old order can be retrieved using NeighbourList_Base::particleIndex (original_index = particleIndex[sortedIndex])
+The new ordered positions will be in NeighbourList_Base::sortPos and the old order can be retrieved using NeighbourList_Base::particleIndex (original_index = particleIndex[sortedIndex]).
 
 When using sorting remember to reorder any additional information (besides the pos, which is sorted automatically) by using NeighbourList_Base::reorderProperty 
 
@@ -104,6 +106,8 @@ __global__ void transverseList(NewList::TransverseInfo nl, Transverser T){
 template<class Transverser>
 void NewList::transverse(Transverser &tr){
 /*TODO*/
+/*Template arguments are not necesary, they are infered from the function arguments.
+   In this case they would be <NewList::TransverseInfo, Transverser> */
 NeighbourList::transverseList<<<nblocks, nthreads>>>(nl, tr);
 }
 
@@ -130,6 +134,10 @@ struct myListTransverser{
    /*The same happends with the return info, a simple transverser could return only a real4 (i.e the force)
      but any info could be returned, again, by creating a struct inside this one*/
    /*TODO do something with i and j and return!*/
+  }
+  inline __device__ void accumulate(real4 &total, const real4 &current){
+   /*TODO do something with the current value and the total, i.e just summing*/
+     total += current; 
   }
   /*This function takes the index of a particle and the total quantity summed for all its neighbours.
   The index is in the original order of the particles*/
