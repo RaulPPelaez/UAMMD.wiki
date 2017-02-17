@@ -1,0 +1,1 @@
+See https://github.com/RaulPPelaez/UAMMD/wiki/Neighbour-List 
