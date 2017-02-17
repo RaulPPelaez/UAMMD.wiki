@@ -8,6 +8,8 @@ for(all particles i)
    quantity = do_something_with(particle i, particle j)
    accumulate(total, quantity)
 ```
+
+#For developers
 This something can be anything from summing forces on particle i to filling matrix elements. Furthermore, accumulate can be anything, like just summing (i.e. to compute the total force acting on each particle or filling the elements of a matrix, using total for something else). 
 
 ***
