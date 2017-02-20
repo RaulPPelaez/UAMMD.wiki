@@ -28,7 +28,7 @@ A neighbour list can be used by calling
 ```c++
 nl.transverse(tr)
 ```
-Where tr is called a list transverser. This entity contains information about what to do with each pair of neighbours in the system. See below for more information.
+Where tr is called a list transverser. This entity contains information about what to do with each pair of neighbours in the system. See [6] more information.
  
 This is just a base class, a prototype to construct neighbour lists. It is a virtual class and therefore cannot be used by itself, it must be inherited by new neighbour lists.
 
@@ -123,52 +123,6 @@ NeighbourList::transverseList<<<nblocks, nthreads>>>(nl, tr);
 ```
 See CellList.h for an example of a NL implementation.[2]
 
-###Implementing a List transverser
-Transversing a neighbour list requires a list transverser. 
-This entity contains information about what to do with a given pair of neighbours, and  what to do with all neighbours of a given particle.
-
-This is the skeleton of a simple list transverser (See i.e PairForces.cu for an example):
-
-```c++
-struct myListTransverser{
-   myListTransverser(/*TODO all the parameters needed*/): /*Initialize the parameters*/
-   {/*Note that this is host code*/}
-   /*This returns the initial value of the quantity being summed*/
-   inline __device__ real4 zero(){ return make_real4(0);}
-
-   /*What to do with a given pair of particles*/
-   inline __device__ real4 compute(const real4 &pi, const real4 &pj){
-   /*A simple transverser could ask only for the position of both particles,
-     any info can be provided in the form of an additional struct defined inside this one*/
-   /*The same happends with the return info, a simple transverser could return only a real4 (i.e the force)
-     but any info could be returned, again, by creating a struct inside this one*/
-   /*TODO do something with i and j and return!*/
-  }
-  inline __device__ void accumulate(real4 &total, const real4 &current){
-   /*TODO do something with the current value and the total, i.e just summing*/
-     total += current; 
-  }
-  /*This function takes the index of a particle and the total quantity summed for all its neighbours.
-  The index is in the original order of the particles*/
-  inline __device__ void set(uint pi, const real4 &totalQuantity){
-   /*TODO do something with the total summed quantity, i.e write it to global memory*/
-  }
-
-};
-```
-Note that this approach, simple and limited at first, can be extended to implement almost any new behavior.
-
-A more complex transverser could , i.e:
-
-* Make the computation depend on more than the positions. By making compute take a general struct (instead of a real4 with the position,color) and implementing a new member called ```inline __device__ someStruct getInfo(int i)```. Any information can be read and passed to compute, i.e elements of an array with random numbers, mass, radius... Remember to reorder any array in case of a sorted list by using NeighbourList_Base::reorderProperty. In this case, the complex version of transverseList must be used, called NeighbourList::transverseListGeneral.
-
-* Compute a general struct. Instead of a real4, compute and zero could return a struct containing any type of information. the second argument in set would have to be this struct as well.
-
-* Perform any operation to each neighbour of i instead of summing something. By overloading the += operator (also needed in the previous point) any logic could be implemented, like filling the elements of a matrix in global memory instead of summing something for all neighbours of particle i.
-
-
-You can see an example of a transverser in PairForces.cu, and of a complex transverser in PairForcesDPD.cu. [4][5]
-
 
 
 ***
@@ -181,3 +135,5 @@ You can see an example of a transverser in PairForces.cu, and of a complex trans
 [4]https://github.com/RaulPPelaez/UAMMD/wiki/Pair-Forces
 
 [5]https://github.com/RaulPPelaez/UAMMD/wiki/Pair-Forces-DPD
+
+[6]https://github.com/RaulPPelaez/UAMMD/wiki/List-Transverser
