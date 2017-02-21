@@ -1,4 +1,4 @@
-A Transverser is a concept that refers to the fact of going through each element of something. It is used throughout the project to outsource the logic of some computation from the transversing itself.
+A Transverser is a concept that refers to the action of going through each element of something. It is used throughout the project to outsource the logic of some computation from the transversing itself.
 For example, you want to compute the interaction between neighbour particles in a custom way, but you dont want to care about how the neighbour list is constructed or used. Or you want all particles to interact with all the others in some way, without caring about how the NBody Module does or without changing it in any way.
 In this cases, a transverser is used.
 
