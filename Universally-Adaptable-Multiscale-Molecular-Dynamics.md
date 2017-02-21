@@ -1,12 +1,13 @@
-##DESCRIPTION
+For information about a particular module, see its wiki page.
 
+##DESCRIPTION
 -----------------
 
 Raul P. Pelaez 2016
 
 
 A fast generic multiscale CUDA Molecular Dynamics code made into modules for expandability and generality.
-It is coded into separated modules, with a SimulationConfig driver in C++ that can hold many modules in order to construct a simulation. For example, the simulation could have a VerletNVT module and and PairForces interactor module to create a molecular dynamics simulation. Or a DPD integrator module with Nbody interactor module, etc.
+It is coded into separated modules, with a SimulationConfig driver in C++ that can hold many modules in order to construct a simulation. For example, the simulation could have a VerletNVT module and and PairForces interactor module to create a molecular dynamics simulation. Or a Brownian Dynamics with Hydrodynamic interactions integrator module with a Bonded Forces module, etc.
 
 There are three types of modules:
 
@@ -17,11 +18,11 @@ There are three types of modules:
 **Interactors**
 
 An Interactor is an abstract entity that has the ability of computing the forces acting of each particle due to some interaction.
-For example, an Interactor could compute the pair Lennard Jonnes forces between each particle pair of the system or sum the forces due to the particles being joined by springs. 
+For example, an Interactor could compute the pair Lennard Jonnes forces between each particle pair of the system or sum the forces due to some particles being joined by springs. 
 
 **Integrators**
 
-An Integrator is an entity that has the ability of moving the particle positions to the next time step. 
+An Integrator is an entity that has the ability of moving the simulation state to the next time step. 
 In order to do so it can hold any number of Interactors and use them to compute the forces at any time.
 
 **Measurables**
@@ -29,9 +30,12 @@ In order to do so it can hold any number of Interactors and use them to compute 
 A Measurable is any computation that has to be performed between steps of the simulation, it can be any magnitude that is calculated from the simulation state (positions, forces..).
 A measurable can compute the energy, the radial function distribution or any arbitrary computation that does not change the simulation state.
 
+
+Additionally, there are other types of submodules that take care of more particular things. Like NeighbourList and Transverser.
+
 ----------------------
 
-These objects are abstract classes that can be derived to create all kinds of functionality and add new physics. Just create a new class that inherits Interactor, Integrator or Measurable and override the virtual methods with the new functionality.
+These objects are abstract classes that can be derived to create all kinds of functionality and add new physics. Just create a new class that inherits Interactor, Integrator or Measurable and override the virtual methods with the new functionality. Usually, if your new module is similar to any of the available, you will be able to inherit directly from that module, or use it as part of your own.
 
 
 Finally there is a Driver that puts them all together and controls the flow of the simulation.
