@@ -15,6 +15,8 @@ auto an_interactor = make_shared<PairForces<CellList>>();
 integrator->addInteractor(an_interactor);
 ...
 ```
+Where make_shared creates a shared_ptr[3], a kind of smart pointer.
+
 You can see a list of currently implemented Interactors below. 
 
 ##For developers
@@ -35,4 +37,7 @@ See the wiki page for each case for more information.
 
 ***
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Base-Modules
+
 [2] https://github.com/RaulPPelaez/UAMMD/wiki/External-Forces
+
+[3] https://en.wikipedia.org/wiki/Smart_pointer#shared_ptr_and_weak_ptr
