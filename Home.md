@@ -1,7 +1,7 @@
 #Universally Adaptable Multiscale Molecular Dynamics (UAMMD)
 ![10 million LJ particles in a box with a thermostat ](http://i64.tinypic.com/10igz15.png)
 
-     10 Million LJ particles in a box with a low temperature thermostat.
+     10 Million LJ particles in a box with a low temperature thermostat. Run on a GTX 980. 
 ---
 For information about a particular module, see its wiki page.
 
