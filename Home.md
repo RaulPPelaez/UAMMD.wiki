@@ -1,3 +1,4 @@
+#Universally Adaptable Multiscale Molecular Dynamics (UAMMD)
 For information about a particular module, see its wiki page.
 
 
