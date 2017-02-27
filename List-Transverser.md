@@ -150,7 +150,7 @@ Using a Transverser with a list is as simple as:
  /*OR*/
  /*Note that nothing prevents you from transversing the same list several times in parallel*/ 
  MyListGeneralTransverser tr_gen(/*Input arguments*/);
- nl.transverseGeneral(tr_gen);
+ nl.transverse(tr_gen);
 
 ```
 
