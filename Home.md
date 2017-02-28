@@ -2,6 +2,8 @@
 ![10 million LJ particles in a box with a thermostat ](http://i64.tinypic.com/10igz15.png)
 
      10 Million LJ particles in a box with a low temperature thermostat. Run on a GTX 980. 
+
+Visualization is made with superpunto! [https://github.com/RaulPPelaez/superpunto/](https://github.com/RaulPPelaez/superpunto/tree/SDL_OGL45)
 ---
 For information about a particular module, see its wiki page.
 
