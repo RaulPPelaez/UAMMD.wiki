@@ -1,11 +1,12 @@
 Similar to PairForces. Computes the force acting on each particle due to its neighbours by using a neighbour list. PairForcesDPD also computes the friction and random force as given by Dissipative Particle Dynamics [1]
 
-#For users
+# For users
+
 This module is used in the exact same way as PairForces[2]
 
 
 
-#For developers
+# For developers
 
 This module can be seen as a general example of the usage of a NeighbourList.
 It uses the more general version of transverse, NeighbourList::transverseGeneral(NL nl, TR tr), see [3]
