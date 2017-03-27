@@ -3,9 +3,9 @@ Computes the force acting on the particles due to its neighbours.
 
 Two particles are neighbours if their distance is less than rcut.
 
-#For users
+# For users
 
-##Creating and using the PairForces module
+## Creating and using the PairForces module
 PairForces is created as any other module:
 
 ```c++
@@ -31,7 +31,7 @@ auto interactor = make_shared<PairForces<CellList>>();
 
 integrator->addInteractor(interactor)
 ```
-###Providing a custom potential
+### Providing a custom potential
 ```c++
 real myForce(real r2, real rcut){
   return exp(-10*r2/(rcut*rcut))
@@ -46,7 +46,7 @@ auto interactor = make_shared<PairForces<CellList>>(myForce, myEnergy, rcut, L, 
 ```
 Note that this strategy can be easily hacked to use a tabulated force or energy functions, just fill an array that can be accessed by myForce and use r2/(rcut*rcut) to infer the element asked. 
 
-#For developers
+# For developers
 
 PairForces can be seen as a minimal example of how to use a neighbour list. The only thing this module does is maintain a neighbour list updated and transverse it summing, for each particle i, the force for all its neighbours j. You can see more about how this works in [2][3][4].
 
