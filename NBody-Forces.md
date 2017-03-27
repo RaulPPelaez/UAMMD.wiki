@@ -1,7 +1,7 @@
 NBody Forces is an interactor Module [1].
 It makes all particle in the system interact with all the others directly, as an NxN computation.
 
-#For users
+# For users
 
 Nbody is used as any other interactor module. The customization of what to do with each pair of particles and what to do with all particles interacting with particle i is communicated using the Tansverser [3] concept. Passing it as a template parameter.
 
@@ -23,11 +23,11 @@ integrator->addInteractor(interactor);
 See below for how to implement a Transverser.
 
 
-#For developers
+# For developers
 
 NBody is a very simple class in which the main kernel, NBody_ns::computeGPU contains the NVIDIA nbody algorithm [2]. The transversal of the system by each particle is performed by this function. While the logic of what to do with each pair of particles and with all the pairs involving particle i its outsourced using the Transversed concept [3].
 
-#Implementing a NBody Transverser
+# Implementing a NBody Transverser
 See [3] for more info on the Trnasverser concept.
 
 This is the skeleton of a Nbody Trnasverser:
