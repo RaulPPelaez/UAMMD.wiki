@@ -13,7 +13,7 @@ A similar approach to [2].
 
 To see more about neighbour list and the sorting process see [4]
 
-##For users
+## For users
 
 Using CellList
 
@@ -30,7 +30,7 @@ cl.transverse(tr);
 Where tr is a transverser, containing what to do with each pair of neighbours. See [3]
 
 
-##For developers
+## For developers
 
 CellList is a child of NeighbourList_Base, it uses the parent's sorting ability to sort the particle positions by cell hash (using a zorder curve). Then, it uses this sorted position array to identify where the particles of a cell end and the next starts.
 The transversal of the list is then done by going, for each particle, through the 27 first neighbour cells of that particle.
