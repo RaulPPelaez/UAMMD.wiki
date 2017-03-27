@@ -1,4 +1,4 @@
-# Universally Adaptable Multiscale Molecular Dynamics (UAMMD)
+# Universally Adaptable Multiscale Molecular Dynamics (UAMMD) (ver 0.02.01)
 ![10 million LJ particles in a box with a thermostat ](http://i64.tinypic.com/10igz15.png)
 
      10 Million LJ particles in a box with a low temperature thermostat. Run on a GTX 980. 
@@ -8,15 +8,15 @@ Visualization is made with superpunto! [https://github.com/RaulPPelaez/superpunt
 For information about a particular module, see its wiki page.
 
 
-
 ## DESCRIPTION
+
 -----------------
 
 Raul P. Pelaez 2016
 
 
 A fast generic multiscale CUDA Molecular Dynamics code made into modules for expandability and generality.
-It is coded into separated modules, with a SimulationConfig driver in C++ that can hold many modules in order to construct a simulation. For example, the simulation could have a VerletNVT module and and PairForces interactor module to create a molecular dynamics simulation. Or a Brownian Dynamics with Hydrodynamic interactions integrator module with a Bonded Forces module, etc.
+It is coded into separated modules, with a SimulationConfig driver in C++ that can hold many modules in order to construct a simulation. For example, the simulation could have a VerletNVT module and and PairForces interactor module to create a molecular dynamics simulation. Or a DPD integrator module with Nbody interactor module, etc.
 
 There are three types of modules:
 
@@ -27,11 +27,11 @@ There are three types of modules:
 **Interactors**
 
 An Interactor is an abstract entity that has the ability of computing the forces acting of each particle due to some interaction.
-For example, an Interactor could compute the pair Lennard Jonnes forces between each particle pair of the system or sum the forces due to some particles being joined by springs. 
+For example, an Interactor could compute the pair Lennard Jonnes forces between each particle pair of the system or sum the forces due to the particles being joined by springs. 
 
 **Integrators**
 
-An Integrator is an entity that has the ability of moving the simulation state to the next time step. 
+An Integrator is an entity that has the ability of moving the particle positions to the next time step. 
 In order to do so it can hold any number of Interactors and use them to compute the forces at any time.
 
 **Measurables**
@@ -39,12 +39,9 @@ In order to do so it can hold any number of Interactors and use them to compute 
 A Measurable is any computation that has to be performed between steps of the simulation, it can be any magnitude that is calculated from the simulation state (positions, forces..).
 A measurable can compute the energy, the radial function distribution or any arbitrary computation that does not change the simulation state.
 
-
-Additionally, there are other types of submodules that take care of more particular things. Like NeighbourList and Transverser.
-
 ----------------------
 
-These objects are abstract classes that can be derived to create all kinds of functionality and add new physics. Just create a new class that inherits Interactor, Integrator or Measurable and override the virtual methods with the new functionality. Usually, if your new module is similar to any of the available, you will be able to inherit directly from that module, or use it as part of your own.
+These objects are abstract classes that can be derived to create all kinds of functionality and add new physics. Just create a new class that inherits Interactor, Integrator or Measurable and override the virtual methods with the new functionality.
 
 
 Finally there is a Driver that puts them all together and controls the flow of the simulation.
@@ -68,8 +65,12 @@ Finally there is a Driver that puts them all together and controls the flow of t
 
 	1.Two step velocity verlet NVE
 	2.Two step velocity verlet NVT with BBK thermostat
-	3.Euler Maruyama Brownian dynamics
-	4.Euler Maruyama Brownian dynamics with hydrodynamic interactions via Rotne Prager Yamakawa (obtaining the brownian noise via several choices. Cholesky or Lanczos)
+	3.Euler Maruyama Brownian dynamics (BD)
+	4. Brownian Dynamics with Hydrodynamic interactions (BDHI)
+	4.1 Euler Maruyama w/HI via RPY tensor 
+	4.1.1 Using the Cholesky decomposition on the full Mobility matrix to compute the stochastic term. Open Boundaries.
+	4.1.2 Using the Lanczos algorithm and a matrix free method to compute the stochastic term. Open Boundaries.
+	4.1.3 Using the Positively Split Ewald method with rapid stochastic sampling. Periodic Boundary Conditions
 
 **Measurables**
 	
@@ -77,7 +78,7 @@ Finally there is a Driver that puts them all together and controls the flow of t
 
 ----------------------
 
-Now you can select between single and double precision in globals/defines.h. Single precision is used by default, you can change to double precision by commenting "#define SINGLE_PRECISION" and recompiling the entire code. This last step is very important, as failing to do so will result in unexpected behavior.
+You can select between single and double precision in globals/defines.h. Single precision is used by default, you can change to double precision by commenting "#define SINGLE_PRECISION" and recompiling the entire code. This last step is very important, as failing to do so will result in unexpected behavior.
 
 
 ## USAGE
@@ -113,7 +114,7 @@ This code makes use of the following CUDA packages:
 ## REQUERIMENTS
 
 --------------------
-Needs an NVIDIA GPU with compute capability sm_2.0+
+Needs an NVIDIA GPU with compute capability sm_3.5+
 Needs g++ with full C++11 support, 4.8+ recommended
 
 ## TESTED ON
@@ -158,16 +159,15 @@ Current benchmark:
 
 The procedure to implement a new module is the following:
 
-	1. Create a new class that inherits from one of the parents (Interactor, Integrator, Measurable...) and overload the virtual methods. It is advised to create 4 files, Header and declarations for the CPU side, and header and declarations for the GPU callers and kernels. But you can code it and compile it anyway you want as long as the virtual methods are overloaded.
-	2. Include the new CPU header in Driver/Driver.h
+	1. Create a new class that inherits from one of the parents (Interactor, Integrator, Measurable...) and overload the virtual methods. You want as long as the virtual methods are overloaded.
+	2. Include the new CPU header in global/Modules.h
 	3. Add the new sources in the Makefile.
-	4. Initialize them as needed in driver/SimulationConfig.cpp as in the examples.
+	4. Initialize them as needed in Driver/SimulationConfig.cpp as in the examples.
 	
-	
-Keep in mind that the compilation process is separated between CPU and GPU code, so any GPU code in a .cpp file will cause a compilation error. See any of the available modules for a guideline.
+All the project is compiled with nvcc and relocatable device code, so you can put GPU code anywhere. Although it is advised to keep "__device__" functions as inline and always in the same compilation unit as the kernel that uses them.
 
 -------------------------------
-In globals/globals.h are the definitions of some variables that will be available throughout the entire CPU side of the project. These are mainly parameters. It also contains the position, force and an optional velocity arrays.
+In globals/globals.h are the definitions of some variables that will be available throughout the entire project. These are mainly parameters. It also contains the position, force and an optional velocity arrays.
 
 In the creation of a new module (Interactor or Integrator) for interoperability with the already existing modules, the code expects you to use the variables from global when available. Things like the number of particles, the temperature or more importantly, the Vectors storing the positions, forces and velocities of each particle (again, when needed). These Vectors start with zero size and are initialized in Driver.cpp. However, your code should check the size of the arrays at startup with Vector::size() and initialize them if the size doesnt match the number of particles (i.e is 0).
 
