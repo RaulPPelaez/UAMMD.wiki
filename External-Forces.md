@@ -2,7 +2,7 @@ External Forces is an interactor[1] Module.
 
 It computes some force that acts on the particles independently of each other. Like gravity, an harmonic confinement or a potential wall.
 
-##For users
+## For users
 
 ExternalForces is created like any other Interactor module in SimulationConfig.cpp and then passed to an integrator.
 
