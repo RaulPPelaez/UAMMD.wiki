@@ -13,7 +13,7 @@ for(all particles i)
 This something can be anything from summing forces on particle i to filling matrix elements. Furthermore, accumulate can be anything, like just summing (i.e. to compute the total force acting on each particle or filling the elements of a matrix, using total for something else). 
 
 ***
-###Using a neighbour list
+### Using a neighbour list
 A neighbour list will work with the global position vector.
 
 A neighbour list must be initialized providing the base constructor parameters, i.e
@@ -40,7 +40,7 @@ To see about a particular list see its wiki page. i.e [2]
 
 ***
 
-###Sorting the particles to increase locality
+### Sorting the particles to increase locality
 
 Additionally, a neighbour list has the built in capability of sorting the particle positions (and any other needed quantity) through some criterion that increases the data locality of close particles in the array. Note that in any case does this modify any global vector, such as the positions. The new order will be stored inside the class.
 
@@ -64,7 +64,7 @@ When using sorting remember to reorder any additional information (besides the p
 
 ***
 
-###Implementing a new Neighbour List
+### Implementing a new Neighbour List
 
 Any new Neighbour List must inherit from NeighbourList_Base. See NeighbourList.h
 
