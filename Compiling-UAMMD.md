@@ -22,7 +22,7 @@ If a module called UAMMD/src/Custom/MyModule.cu needs to be compiled and include
 1. Add it to the Makefile: ```CUSTOM_OBJS := Custom/MyModule.o```
 2. Add its header file to global/Modules.h
 
-##DEBUG Compiling
+## DEBUG Compiling
 
 If you want to compile in debug mode just write:
 
