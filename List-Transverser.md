@@ -1,6 +1,6 @@
 Transversing a **neighbour list**[1] requires a list transverser. This concept is necessary only when implementing a new module that makes use of a neighbour list.
 
-#For developers
+# For developers
 
 When transversing the list, NeighbourList outsources the logic independent of the transversing itself to a Transverser. 
 A Transverser contains the logic about what to do with each pair of neighbours in the system, and what to do with all neighbours of a certain particle. It is an abstract entity which has no class or struct by itself. All the references to a transverser come as part of a template in the versions of NeighbourList::transverseList of each neighbour list. 
@@ -33,7 +33,7 @@ With this logic in mind any logic that involves passing for each particle throug
 A transverser is passed as argument to the functions ```transverse``` or ```transverseGeneral``` of a NeighbourList.
 
 
-###Implementing a List transverser
+### Implementing a List transverser
 Two types of Transverser exist.
 * Simple Transverser that only needs the positions of the particles to compute.
 * General Transverser that needs more than the position.
@@ -158,7 +158,7 @@ Using a Transverser with a list is as simple as:
 You can see an example of a Transverser in PairForces.cu, and of a general Transverser in PairForcesDPD.cu. [4][5]
 
 
-#Additional notes
+# Additional notes
 
 It is very important that every __device__ function in a Transverser is made inline. The good thing about this approach is that when NeighbourList::transverse is invoked, a new code is generated specifically for that case (through the use of templates), so all inline functions will disappear and the contents embedded into the transverse body. And this will allow for more aggressive optimization.
 
