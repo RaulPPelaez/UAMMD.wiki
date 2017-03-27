@@ -9,7 +9,7 @@ For information about a particular module, see its wiki page.
 
 
 
-##DESCRIPTION
+## DESCRIPTION
 -----------------
 
 Raul P. Pelaez 2016
@@ -52,7 +52,7 @@ Finally there is a Driver that puts them all together and controls the flow of t
 **The simulation construction is performed in Driver/SimulationConfig.cpp. Where the integrator, interactors and measurables are created and the initial conditions and parameters are set. This is the "input" of UAMMD.**
 
 
-#Currently Implemented
+# Currently Implemented
 
 -----------------------
 **Interactors:**
