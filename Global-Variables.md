@@ -8,3 +8,7 @@ This variables include:
 * **Vector4 pos**: A GPU/CPU array with the particle positions as x,y,z, color
 * **Vector4 force**: A GPU/CPU array with the total forces acting on each particle as fx,fy,fz, unused
 * **Vector3 vel**: A GPU/CPU array with the velocities of each particle, only initialized if needed.
+
+See more about the different objects in [1].  
+***  
+[1] https://github.com/RaulPPelaez/UAMMD/wiki/Utils 
