@@ -53,8 +53,8 @@ PairForces can be seen as a minimal example of how to use a neighbour list. The 
 For that PairForces defines ```forceTransverser``` that computes the force between two positions and sums it for all neighbours. Finally it writes the total force to global memory, to the force global extern array.
 
 ***
-[1] https://github.com/RaulPPelaez/UAMMD/wiki/Interactor
-[2] https://github.com/RaulPPelaez/UAMMD/wiki/Neighbour-List
-[3] https://github.com/RaulPPelaez/UAMMD/wiki/Transverser
-[4] https://github.com/RaulPPelaez/UAMMD/wiki/List-Transverser
-[5] https://github.com/RaulPPelaez/UAMMD/wiki/Potential
+[1] https://github.com/RaulPPelaez/UAMMD/wiki/Interactor  
+[2] https://github.com/RaulPPelaez/UAMMD/wiki/Neighbour-List  
+[3] https://github.com/RaulPPelaez/UAMMD/wiki/Transverser  
+[4] https://github.com/RaulPPelaez/UAMMD/wiki/List-Transverser  
+[5] https://github.com/RaulPPelaez/UAMMD/wiki/Potential  
