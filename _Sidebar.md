@@ -9,6 +9,7 @@
      **3.** [NbodyForces](https://github.com/RaulPPelaez/UAMMD/wiki/Nbody-Forces)  
      **4.** [ExternalForces](https://github.com/RaulPPelaez/UAMMD/wiki/External-Forces)  
      **5.** [BondedForces](https://github.com/RaulPPelaez/UAMMD/wiki/Bonded-Forces)  
+     **6.** [ThreeBondedForces](https://github.com/RaulPPelaez/UAMMD/wiki/Three-Bonded-Forces) Three body angular bonds.   
   + ### [Integrator](https://github.com/RaulPPelaez/UAMMD/wiki/Integrator)  
     - **MD**  (Molecular Dynamics)  
        **1.** [VerletNVT](https://github.com/RaulPPelaez/UAMMD/wiki/VerletNVT)  
