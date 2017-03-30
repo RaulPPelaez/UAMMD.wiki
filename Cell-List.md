@@ -9,7 +9,7 @@ The neighbour list itself is constructed by sorting the array containing the has
 
 The cell list can be accessed then by constructing two more arrays, containing where each cell starts and ends in the list.
 
-A similar approach to [2].
+A similar approach to nvidia's "particles" sample[2].
 
 To see more about neighbour list and the sorting process see [4]
 
