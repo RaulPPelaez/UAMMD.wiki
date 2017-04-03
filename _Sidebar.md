@@ -35,7 +35,8 @@
 ---  
 * ## Misc
   **1.** [Potential table](https://github.com/RaulPPelaez/UAMMD/wiki/Potential-Table)  
-  **2.** [Postprocessing tools](https://github.com/RaulPPelaez/UAMMD/wiki/Postprocessing-Tools)    
+  **2.** [Postprocessing tools](https://github.com/RaulPPelaez/UAMMD/wiki/Postprocessing-Tools) 
+  **3.** [Global variables](https://github.com/RaulPPelaez/UAMMD/wiki/Global-Variables)   
 ---  
 * ## Visualization  
   **1.** [Superpunto](https://github.com/RaulPPelaez/superpunto/tree/SDL_OGL45)  
