@@ -1,6 +1,7 @@
 * ## Usage  
   **1.** [Compiling UAMMD](https://github.com/RaulPPelaez/UAMMD/wiki/Compiling-UAMMD)  
   **2.** [Input file](https://github.com/RaulPPelaez/UAMMD/wiki/Input-File)  
+  **3.** [Running UAMMD](https://github.com/RaulPPelaez/UAMMD/wiki/Running-UAMMD)  
 ---  
 * ## Modules  
   + ### [Interactor](https://github.com/RaulPPelaez/UAMMD/wiki/Interactor)  
