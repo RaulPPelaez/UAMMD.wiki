@@ -60,7 +60,9 @@ The functions in the Sorter:: namespace implement this functionality. See Sorter
 
 The new ordered positions will be in NeighbourList_Base::sortPos and the old order can be retrieved using NeighbourList_Base::particleIndex (original_index = particleIndex[sortedIndex]).
 
-When using sorting remember to reorder any additional information (besides the pos, which is sorted automatically) by using NeighbourList_Base::reorderProperty 
+When using sorting remember to reorder any additional information (besides the pos, which is sorted automatically) by using NeighbourList_Base::reorderProperty or NeighbourList_Base::reorderTransformProperty.
+
+**In general, it is a good idea to always call reorderProperty when using additional information.** If the neighbour list doesnt use sorting, the functions will simply do nothing.
 
 ***
 
