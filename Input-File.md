@@ -62,9 +62,13 @@ pos = initLattice(gcnf.L, gcnf.N, sc /*Simple Cubic lattice*/);
 pos.upload()
 
 /*A short range forces module, using CellList for neighbour search.
-By default, the force between particles will be Lennard-Jonnes, with epsilon and sigma = 1*/
+Use Lennard-Jonnes potential for interaction*/
 real rcut = 2.5;
-auto pf = make_shared<PairForces<CellList>>(rcut, gcnf.L, gcnf.N);
+auto pf = make_shared<PairForces<CellList, Potential::LJ>>(rcut /*Maximum lenght for the neighbour list*/);
+real epsilon = 1;
+real sigma = 1;
+bool shift = true; //Shift the potential so lj(rcut) = 0
+     pf->setPotParams(0,0, {epsilon, sigma, rcut, shift}); 
 
 /*A two step velocity verlet MD integrator, with a BBK Langevin thermostat*/ 
 integrator = make_shared<VerletNVT>();
@@ -76,7 +80,7 @@ integrador->addInteractor(pf);
 /*Run the simulation*/
 run(10000, true); //Thermalization, no writing to disk
 
-/*You can change the integrator/interactor between run calls!*/
+/*You can change the integrator/interactors between run calls!*/
 
 run(20000);
 }
