@@ -1,42 +1,38 @@
-UAMMD uses Make for compiling.
+UAMMD is header-only, so a module is compiled only when its header is included. See example/ for a tutorial.  
 
-In order to compile, you need CUDA=>7.5+ and g++>=4.8+.  
+**In order to compile a file that includes an UAMMD module you will need**:  
+
+  * CUDA 7.5+  ([https://developer.nvidia.com/cuda-downloads](https://developer.nvidia.com/cuda-downloads))  
+  * A C++ compiler with full C++11 support (g++ 4.8+ will do)  
+  * CUB 1.5.2+ ([https://github.com/NVlabs/cub](https://github.com/NVlabs/cub))  
+  * Thrust (The version shipped with the cuda release will do)  
+  * Boost 1.58+ ([http://www.boost.org/](http://www.boost.org/))  
+  * LAPACKE/CBLAS/MKL (For some modules only)
+
 Besides, UAMMD depends on the following libraries external to CUDA:  
+Each module might need a different set of libraries and/or compiler flags, specified in the header of each module.
 
-1. [CUB](https://github.com/NVlabs/cub): It is a header only library, so just download the source and put it somewhere the Makefile knows (/usr/local/include by default).  
-2. [LAPACKE](http://www.netlib.org/lapack/lapacke.html): Intel's MKL will work aswell  
-## Compiling for you system  
-In order to compile you might have to adapt the Makefile in src/Makefile. You need to make sure that:  
-   
-1. The CUDA and CUB libs and sources are the ones in the first lines of the Makefile (CUDA_INCLUDE, etc)  
-2. The CUDA arch is correct for your GPUs, just make a list of archs in the ARCH variable  
+**To compile and link all of the existing modules you would need the following flags in nvcc:**
+
+```
+nvcc -std=c++11 --expt-relaxed-constexpr -lcufft -lcurand -lcublas -lcusolver -llapacke -lcblas
+
+```
+Lapacke and Cblas can be switched by intel's MKL by adding the define -DUSE_MKL and linking accordingly.
 
 
-### Specifying an input file  
-See [1] about input files.  
-By default the makefile will look for the definition of SimulationConfig in Driver/SimulationConfig.cpp.  
-You can specify a different input file when compiling by:  
-``` $ make INPUT_FILE=my_input.cpp ```  
+## DEBUG COMPILING
 
-### Including a new module  
-Every file in the project is listed in the Makefile under a particular category. For example, any custom module (maybe implementing new physics or starting with some existing one) has to be included to the variable CUSTOM_OBJS, at the start of the Makefile, changing its extension to .o:  
+You may encounter issues when trying to use the -G flag as thrust appears to conflict with it.  
+https://github.com/thrust/thrust/wiki/Debugging
 
-If a module called UAMMD/src/Custom/MyModule.cu needs to be compiled and included in the project then you have to:
-
-1. Add it to the Makefile: ```CUSTOM_OBJS := Custom/MyModule.o```  
-2. Add its header file to global/Modules.h  
-
-## DEBUG Compiling
-
-If you want to compile in debug mode just write:
-
-`$ make clean; make DEBUG=1 -j9`
-
-This will include the flags ```-g -G -O0```
 
 ## OPTIONS  
 
-Besides DEBUG, you can specify in the OPTIONS variable the numeric precision of the build.  
-The default is SINGLE_PRECISION, but you can write DOUBLE_PRECISION and recompile.  
+You can define the following macros to change compile options:
+
+  * -DUSE_MKL Will include mkl.h instead of lapacke.h and cblas.h when using lapack and blas functions.
+  * -DDOUBLE_PRECISION Will compile UAMMD in double precision mode (single precision by default)
+
 ***  
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Input-File
