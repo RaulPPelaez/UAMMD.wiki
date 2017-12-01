@@ -1,4 +1,4 @@
-# Universally Adaptable Multiscale Molecular Dynamics (UAMMD) (ver 0.2)
+# Universally Adaptable Multiscale Molecular Dynamics (UAMMD) (ver 0.5)
 ![10 million LJ particles in a box with a thermostat ](http://i64.tinypic.com/10igz15.png)
 
      10 Million LJ particles in a box with a low temperature thermostat. Run on a GTX 980. 
@@ -8,63 +8,49 @@ Visualization is made with superpunto! [https://github.com/RaulPPelaez/superpunt
 For information about a particular module, see its wiki page.
 
 
-## DESCRIPTION
+## DESCRIPTION  
 
------------------
+-----------------  
 
-Raul P. Pelaez 2016
+Raul P. Pelaez 2016. (raul.perez(at)uam.es)  
 
-A fast generic multiscale CUDA Molecular Dynamics code made into modules for expandability and generality.
 
-UAMMD can perform several types of simulations, to this moment multiple integrators are implemented allowing it to perform:
+A header-only fast generic multiscale CUDA Molecular Dynamics framework made into modules for expandability and generality.  
 
-	-Molecular dynamics (MD)
-	-Brownian Dynamics  (BD)
-	-Brownian Hydrodynamics (BDHI)
-	-Dissipative Particle Dynamics (DPD)
+UAMMD can perform several types of simulations, to this moment multiple integrators are implemented allowing it to perform:  
+
+	-Molecular dynamics (MD)  
+	-Brownian Dynamics  (BD)  
+	-Brownian Hydrodynamics (BDHI)  
+	-Dissipative Particle Dynamics (DPD)  
+	-Smoothed Particle Hydrodynamics (SPH)  
 
 Multiple building blocks are provided in order for the user to construct a certain simulation, 
-highly templated so the user can easily add in the input the specific interactions when they are not implemented by default. 
+highly templated so the user can easily add in the input the specific interactions when they are not implemented by default.  
 
-For example, there is not a harmonic trap module, but you can write a simple functor in the input file (directly in device code!) telling that each particle should experiment a force when it is trying to leave the box and you are set!. You can do the same with a bonded force, an interaction that needs to transverse a neighbour list, an nbody interaction... See the examples folder and the wiki for more info!
+For example, there is not a harmonic trap module, but you can write a simple functor in the input file (directly in device code!) telling that each particle should experiment a force when it is trying to leave the box and you are set!. You can do the same with a bonded force, an interaction that needs to transverse a neighbour list, an nbody interaction... See the examples folder and the wiki for more info!  
 
-UAMMD is coded into separated modules, with a SimulationConfig driver in C++ that can hold many modules in order to construct a simulation. For example, the simulation could have a VerletNVT module and and PairForces interactor module to create a molecular dynamics simulation. Or a DPD integrator module with Nbody interactor module, etc.
+UAMMD is coded into separated types of modules. A code that uses UAMMD needs to create/instantiate some of this modules and update them when necessary (i.e to forward the simulation time). For example, the simulation could have a VerletNVT integrator module and a PairForces interactor module to create a molecular dynamics simulation. Or a DPD integrator module with Nbody interactor module, etc. See the example folder.  
 
-There are three types of modules:
+There are two basic types of modules:  
 
-      1. Integrators
-      2. Interactors
-	  3. Measurables
+      1. Integrators  
+      2. Interactors  
 
 **Interactors**
 
-An Interactor is an abstract entity that has the ability of computing the forces acting of each particle due to some interaction.
-For example, an Interactor could compute the pair Lennard Jonnes forces between each particle pair of the system or sum the forces due to the particles being joined by springs. 
+An Interactor is an abstract entity that has the ability of computing the forces, energies... acting on each particle due to some interaction.  
+For example, an Interactor could compute the pair Lennard Jonnes forces between each particle pair of the system or sum the forces due to the particles being joined by springs.  
 
 **Integrators**
 
-An Integrator is an entity that has the ability of moving the particle positions to the next time step. 
-In order to do so it can hold any number of Interactors and use them to compute the forces at any time.
+An Integrator is an entity that has the ability of taking the simulation state to the next next time step.  
+In order to do so it can hold any number of Interactors and use them to compute the forces, energies... at any time.  
+For example, the VerletNVT module updates the positions and velocities of particles according to the interactors it holds to ensure that the temperature is conserved each time the simulation time is updated.  
 
-**Measurables**
+----------------------  
 
-A Measurable is any computation that has to be performed between steps of the simulation, it can be any magnitude that is calculated from the simulation state (positions, forces..).
-A measurable can compute the energy, the radial function distribution or any arbitrary computation that does not change the simulation state.
-
-----------------------
-
-These objects are abstract classes that can be derived to create all kinds of functionality and add new physics. Just create a new class that inherits Interactor, Integrator or Measurable and override the virtual methods with the new functionality.
-
-
-Finally there is a Driver that puts them all together and controls the flow of the simulation.
-
-**The UAMMD input is set when compiling using: make INPUT_FILE=myinput.cpp**
-
-The default input is Driver/SimulationConfig.cpp. Any file containing at least the definition of the constructor of the class "SimulationConfig" is considered an input file. See the wiki/Input-File for more info!
-
-You can specify a different input file implementing the simulation configuration when compiling by:
-
-``` $make INPUT_FILE=my_input.cpp ```
+These objects are abstract classes that can be derived to create all kinds of functionality and add new physics. Just create a new class that inherits Interactor or Integrator and override the virtual methods with the new functionality. See any of the available modules for an example, like ExternalForces.cuh 
 
 
 # Currently Implemented
@@ -74,46 +60,45 @@ See the wiki page for each interactor for more info and instructions!
 -----------------------
 **Interactors:**
 
-	1.Pair Forces: Implements hash (Morton hash) sort neighbour cell list construction algorithm to evaluate pair forces given some short range potential function, LJ i.e. Ultra fast
-	2.Bonded forces: Allows to join pairs of particles via bonds (i.e a harmonic spring) (Instructions in BondedForces.h)
-	3.Three body angle bonded forces: Allows to join triples of particles via angle springs (Instructions in BondedForces.h)
-    4.NBody forces: All particles interact with every other via some force.
-	5.External forces: A custom force function that will be applied to each particle individually.
-	6.Pair Forces DPD: A thermostat that uses the Pair Forces module to compute the interactions between particles as given by dissipative particle dynamics.
+	1.Pair Forces: Implements hash (Morton hash) sort neighbour cell list construction algorithm to evaluate pair forces given some potential function, LJ i.e. Ultra fast. In the case of the range of the potential being too large, it falls back to NBodyForces.
+	2.Bonded forces: Allows to join pairs of particles via bonds (i.e a harmonic spring) (Instructions in BondedForces.cuh)
+	3.Angle bonded forces: Allows to join triples of particles via semiflexible springs (Instructions in AngularBondedForces.cuh)
+    4.NBody forces: All particles interact with every other via some potential.
+	5.External forces: A custom interaction function that will be applied to each particle individually.
 	
 **Integrators:**
 
 	1.Two step velocity verlet NVE
 	2.Two step velocity verlet NVT with BBK thermostat
-	3.Euler Maruyama Brownian dynamics (BD)
+	3.Euler Maruyama Brownian dynamics (BD)	
 	4. Brownian Dynamics with Hydrodynamic interactions (BDHI)
 	4.1 Euler Maruyama w/HI via RPY tensor 
 	4.1.1 Using the Cholesky decomposition on the full Mobility matrix to compute the stochastic term. Open Boundaries.
 	4.1.2 Using the Lanczos algorithm and a matrix free method to compute the stochastic term. Open Boundaries.
 	4.1.3 Using the Positively Split Ewald method with rapid stochastic sampling. Periodic Boundary Conditions
-
-**Measurables**
-	
-	1.Energy Measurable. Computes the total, potential and kinetic energy and the virial pressure of the system
+	5.Smoothed Particle Hydrodynamics (SPH) WIP!
 
 ----------------------
 
-You can select between single and double precision via Makefile, changing the OPTIONS variable. Single precision is used by default, remember to recompile the entire code when changing the precision. This last step is very important, as failing to do so will result in unexpected behavior.
+You can select between single and double precision via global/defines.h. Single precision is used by default, remember to recompile the entire code when changing the precision. This last step is very important, as failing to do so will result in unexpected behavior.
 
 
 ## USAGE
 
 -------------------
 If you dont have cub (thrust comes bundled with the CUDA installation) clone or download the v1.5.2 (see dependencies).
-The whole cub repository uses 175mb, so I advice to download the v1.5.2 zip only.
-The Makefile expects to find cub in /usr/local/cub, but you can change it. CUB doesnt need to be compiled.
+The whole cub repository uses 175mb, so I advice to download the v1.5.2 zip only.  
 
-Hardcode the configuration (Integrator, Interactor, initial conditions..) in Driver/SimulationConfig.cpp, set number of particles, size of the box, dt, etc, there.
-You can change the integrator at any time during the execution of the simulation, see Driver/SimulationConfig.cpp.
+**UAMMD does not need to be compiled (it is header only)**.  
 
-Then compile with make and run. You can use the --device X flag to specify a certain GPU.
+To use it in your project, include the modules you need, create a System and ParticleData instances and configure the simulation as you need.  
+See examples/LJ.cu and examples/Makefile for a tutorial!  
 
-You may need to adequate the Makefile to you particular system
+In order to compile a source file that uses UAMMD, you only have to inform the compiler of the location of the project (with -I) and give the flag "--expt-relaxed-constexpr" to nvcc.  
+See examples/Makefile for an example.  
+
+You can use the --device X flag to specify a certain GPU.  
+
 
 ## DEPENDENCIES
 
@@ -123,21 +108,21 @@ Depends on:
 	1. CUB       (v1.5.2 used)                  :   https://github.com/NVlabs/cub
 	2. thrust    (v1.8.2 bundled with CUDA used):   https://github.com/thrust/thrust
 	3. CUDA 6.5+ (v7.5 used)                    :   https://developer.nvidia.com/cuda-downloads
-
+	4. BOOST 1.58.0+                            :   http://www.boost.org/
 This code makes use of the following CUDA packages:
 	
 	1. cuRAND
 	2. cuBLAS
 	3. cuSolver
 	
+	
+## REQUERIMENTS  
 
-## REQUERIMENTS
+--------------------  
 
---------------------
-Needs an NVIDIA GPU with compute capability sm_3.5+
-Needs g++ with full C++11 support, 4.8+ recommended
+Needs a c++ compiler with full C++11 support, 4.8+ recommended  
 
-## TESTED ON
+## TESTED ON  
 
 ------------
 	 - GTX980 (sm_52)  on Ubuntu 14.04 with CUDA 7.5 and g++ 4.8
@@ -145,60 +130,47 @@ Needs g++ with full C++11 support, 4.8+ recommended
      - GTX980 (sm_52), GTX780 (sm_35), GTX480(sm_20) and GTX580(sm_20) on CentOS 6.5 with CUDA 7.5 and g++ 4.8
 	 - GTX1080 (sm_61), Tesla P1000 (sm_60) on CentOS 6.5 with CUDA 8.0 and g++ 4.8
      - K40 (sm_35), GTX780(sm_35) on CentOS 6.5 with CUDA 8.0 and g++ 4.8
-
-## BENCHMARK
-
-------------
-
-Current benchmark:
-
-	GTX980 CUDA-7.5
-	N = 2^20
-	L = 128
-	dt = 0.001f
-	1e4 steps
-	PairForces with rcut = 2.5 and no energy measure
-	VerletNVT, no writing to disk, T = 0.1
-	Starting in a cubicLattice
-
-
-#### ------HIGHSCORE---------
-
-	Number of cells: 51 51 51; Total cells: 132651
-	Initializing...
-	DONE!!
-	Initialization time: 0.15172s
-	Computing step: 10000
-	Mean step time: 127.33 FPS
-	Total time: 78.535s
-	real 1m19.039s
-    user 0m53.772s
-	sys  0m25.212s
+     - Same as above with CUDA 9.0 and CUDA 8.0
 
 
 ## NOTES FOR DEVELOPERS
 
 The procedure to implement a new module is the following:
 
-	1. Create a new class that inherits from one of the parents (Interactor, Integrator, Measurable...) and overload the virtual methods. You want as long as the virtual methods are overloaded.
-	2. Include the new header in global/Modules.h
-	3. Add the new sources in the Makefile.
-	4. Initialize them as needed in Driver/SimulationConfig.cpp as in the examples.
+	1. Create a new class that inherits from one of the parents (Interactor, Integrator...) and overload the virtual methods. You can do whatever you want as long as the virtual methods are overloaded.	
+	2. Take as input shared_ptr's to a ParticleData and a System at least, use them to interface with UAMMD (ask ParticleData for properties like pos, force, torque..)
+	3. If the new module needs a new particle property (i.e torque) include it in ParticleData.cuh ALL_PROPERTIES_LIST macro
+	4. If the new module needs to communicate a new parameter change to all modules (i.e it changes the simulation box with time) include it in ParameterUpdatable.cuh  PARAMETER_LIST macro	
+	5. Include the new module in the source file that makes use of it
+		
+See available modules for a tutorial (i.e PairForces.cuh or VerletNVT.cuh)  
+
+Some things to take into account:
 	
-All the project is compiled with nvcc and relocatable device code, so you can put GPU code anywhere. Although it is advised to keep "__device__" functions as inline and always in the same compilation unit as the kernel that uses them.
+	1. ParticleData can regularly update the particle order and/or the number of particles, it will communicate this changes through signals. See ParticleData.cuh for a tutorial on how to handle a reorder.
+	2. ParticleData can also change the storage location of the particle arrays, so do not store raw pointers to particle properties, always ask PD for them before using them with ParticleData::get*()
+	3. In the modules where it makes sense, make them be able to handle ParticleGroups (which will contain all particles by default). See PairForces.cuh for an example of a module handling ParticleGroups.
+	4. UAMMD usually uses the lazy initialization scheme, nothing is initialized unless it is absolutely necessary. For example, the CPU version of a particle property (and the GPU version FWIW) will not be allocated until someone asks for it with pd->get*().  
+	
+Some advice:
+
+	1. Make use of the existing modules and submodules when possible, inherit from them if you need an extra level of control. For example with a neighbourList.
+	2. Use cub when possible.
+	3. When constructing a new kind of simulation compile the modules in one file and compile another separate one for using the first (to reduce compilation time), or better yet make the code read all needed parameters from a file or script.
+	4. Use uammd::GPUfillWith instead of cudaMemset (it is MUCH faster)
+	5. Use the iterator scheme and the full extent of C++11 philosophy whenever possible.
 
 -------------------------------
-In globals/globals.h are the definitions of some variables that will be available throughout the entire project. These are mainly parameters. It also contains the position, force and an optional velocity arrays.
 
-In the creation of a new module (Interactor or Integrator) for interoperability with the already existing modules, the code expects you to use the variables from global, the Vectors storing the positions, forces and velocities of each particle (when needed). These Vectors start with zero size and are initialized in Driver.cpp. However, your code should check the size of the arrays at startup with Vector::size() and initialize them if the size doesnt match the number of particles (i.e is 0).
 
-Currently the code initializes pos and force Vectors in Driver.cpp, after the parameters are set. Vel should be initialized in the constructor of any module that needs it, see VerletNVT for an example.
+In the creation of a new module (Interactor or Integrator) for interoperability with the already existing modules, the code expects you to use the variables from ParticleData when available, the containers storing the positions, forces, velocities... of each particle.  
+These containers start with zero size and are initialized by ParticleData the first time they are asked for.  
+
 
 **Guidelines**
 
-Each module should have its own namespace, or adhere to an existing one, in order to avoid naming conflicts. This allows to name the functions and parameters in a more human readable way.
-
-If you want to make small changes to an existing module, without changing it. Then you should create a new module that inherits it, and overload the necesary functions.
+Each module should be under the uammd namespace. And if helper functions are needed, they should be under another, module specific, namespace.  
+If you want to make small changes to an existing module, without changing it. Then you should create a new module that inherits it, and overload the necesary functions.  
 
 ------------------------------------------
 
@@ -207,3 +179,13 @@ If you want to make small changes to an existing module, without changing it. Th
 UAMMD was developed at the Departamento de Física Teórica de la Materia Condensada of Universidad Autónoma de Madrid (UAM) under supervision of Rafael Delgado-Buscalioni. Acknowledgment is made to the Donors of the American Chemical Society Petroleum Research Fund (**PRF# 54312-ND9**) for support of this research and to Spanish MINECO projects **FIS2013- 47350-C05-1-R and FIS2013-50510-EXP**.
 
 Acknowledgment is made to NVIDIA Corporation.
+
+## Colaborators
+
+Raul P. Pelaez is the main developer of UAMMD.  
+
+Other people that have contributed to UAMMD:  
+
+Marc Melendez Schofield  
+Sergio Panzuela  
+Nerea Alcazar  
