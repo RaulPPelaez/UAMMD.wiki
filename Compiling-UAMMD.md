@@ -9,7 +9,6 @@ UAMMD is header-only, so a module is compiled only when its header is included. 
   * Boost 1.58+ ([http://www.boost.org/](http://www.boost.org/))  
   * LAPACKE/CBLAS/MKL (For some modules only)
 
-Besides, UAMMD depends on the following libraries external to CUDA:  
 Each module might need a different set of libraries and/or compiler flags, specified in the header of each module.
 
 **To compile and link all of the existing modules you would need the following flags in nvcc:**
