@@ -6,7 +6,7 @@ It computes some interaction (force or energy) that acts on the particles indepe
 
 ExternalForces is created like any other Interactor module and then passed to an integrator.
 
-ExternalForces needs a transverser to compute the forces and energies. This strcuture can be ParameterUpdatable[2] and any particle propertie can be requested like this:  
+ExternalForces needs a transverser to compute the forces and energies. This structure can be ParameterUpdatable[2] and any particle property can be requested like this:  
  
 ```c++
 //An HarmonicWall transverser to be used in a ExternalForces module (See ExternalForces.cuh)
