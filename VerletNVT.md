@@ -8,11 +8,15 @@ It is a simple example on how to implement an integrator. See Integrator/VerletN
 VerletNVT is used as any other module, just set integrator to a new instance of it and add the interactors.  
 
 ```c++
-integrator = make_shared<VerletNVT>();
+VerletNVT::Parameters params;
+params.temperature = 1.0;
+params.dt = 0.1;
+params.damping = 1.0;  
+params.is2D = false;
+integrator = make_shared<VerletNVT>(pd, pg, sys, params);
 ...
 integrator->addInteractor(my_interactor);
 
-run(nsteps);
 ```
 
 
