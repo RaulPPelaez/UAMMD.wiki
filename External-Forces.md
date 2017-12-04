@@ -1,42 +1,65 @@
 External Forces is an interactor[1] Module.
 
-It computes some force that acts on the particles independently of each other. Like gravity, an harmonic confinement or a potential wall.
+It computes some interaction (force or energy) that acts on the particles independently of each other. Like gravity, an harmonic confinement or a potential wall.
 
 ## For users
 
-ExternalForces is created like any other Interactor module in SimulationConfig.cpp and then passed to an integrator.
+ExternalForces is created like any other Interactor module and then passed to an integrator.
 
-ExternalForces needs a little functor transverser to compute the forces, in which the () operator is overloaded to take the position and particle index, and return a real4 with the force. for example:
-
-In SimulationConfig.cpp
+ExternalForces needs a transverser to compute the forces and energies. This strcuture can be ParameterUpdatable[2] and any particle propertie can be requested like this:  
+ 
 ```c++
-struct ExtTor{
-  /*You will have device access to any member of this struct in the force compute!*/
-  ExtTor(real param, real3* array): param(param), array(array){}
-  /*This function takes the position and returns the force acting on particle i!*/
-  /*This overload must be written like this, with this input/output parameters*/
-  inline __device__ real4 operator()(const real4 &pos, int i){
-     real4 f = make_real4(0);
-     f += pos*array[i]*param;
-     return f;
+//An HarmonicWall transverser to be used in a ExternalForces module (See ExternalForces.cuh)
+struct HarmonicWall: public ParameterUpdatable{ //Note that this functor may or may not be ParameterUpdatable[2]
+  real zwall;
+  real k = 0.1;
+  HarmonicWall(real zwall):zwall(zwall){
   }
-private:
- real param; /*A parameter*/
- real3* array; /*Some additional array, i.e random numbers for each particle*/
+  
+  __device__ __forceinline__ real3 force(const real4 &pos){
+
+    return make_real3(0.0f, 0.0f, -k*(pos.z-zwall));
+
+  }
+
+  //If this function is not present, energy is assumed to be zero
+  // __device__ __forceinline__ real energy(const real4 &pos){
+    
+  //   return real(0.5)*k*pow(pos.z-zwall, 2);
+  // }
+  //Return a tuple containing any particle array needed, and it will be passed to force() and energy() functions
+//If the radius is included in the tuple, the above force and anergy functions will need a second argument of real type, ans so on 
+  std::tuple<const real4 * /*,const real * */> getArrays(ParticleData *pd){
+    auto pos = pd->getPos(access::location::gpu, access::mode::read);
+    //auto radius = pd->getRadius(access::location::gpu, access::mode::read);
+    return std::make_tuple(pos.raw() /*, radius.raw() */);
+  }
+  //An example of a ParameterUpdatable override, see the available ones in [2]
+  void updateSimulationTime(real time){
+    //You can be aware of changes in some parameters by making the functor ParameterUpdatable
+    //and overriding the update function you want, see misc/ParameterUpdatable.h for a list    
+  }
 };
 
-SimulationConfig::SimulationConfig(){
 ...
-ExtTor tr(1.0, some_vector3.d_m);
+auto sys = make_shared<System>(argc, argv);
+auto pd = make_shared<ParticleData>(sys, N);
+auto pg = make_shared<ParticleGroup>(pd, sys, "All");
+...
+HarmonicWall wall(1.0);
 
-auto extf = make_shared<ExternalForces<ExtTor>>(tr);
+auto extf = make_shared<ExternalForces<HarmonicWall>>(pd, pg, sys, wall);
 ...
 integrator->addInteractor(extf);
 ...
 ```
 ##For developers
 
-This is a simple array transverser, it just iterates though each particle position in the GPU, an sums to the force the result of a functor. It is all implemented in ExternalForces.cuh.
+This is a simple array transverser, it just iterates though each particle position in the GPU, an sums to the force the result of a functor. It is all implemented in ExternalForces.cuh.  
+It heavily relies on the SFINAE technique and variadic templates[3].  
+
 ***
 
 [1]https://github.com/RaulPPelaez/UAMMD/wiki/Interactor
+[2]https://github.com/RaulPPelaez/UAMMD/wiki/Parameter-Updatable
+[3]https://github.com/RaulPPelaez/UAMMD/wiki/Programming-Tools
