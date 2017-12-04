@@ -27,8 +27,7 @@
 ---  
 * ## Technical help  
   **1.** [Programming Tools](https://github.com/RaulPPelaez/UAMMD/wiki/Programming-Tools)  
-  **2.** [Technical Restrictions](https://github.com/RaulPPelaez/UAMMD/wiki/Technical-Restrictions)  
-  **3.** [Utils](https://github.com/RaulPPelaez/UAMMD/wiki/Utils)    
+  **2.** [Utils](https://github.com/RaulPPelaez/UAMMD/wiki/Utils)    
 ---  
 * ## Concepts  
   **1.** [Transverser](https://github.com/RaulPPelaez/UAMMD/wiki/Transverser)  
