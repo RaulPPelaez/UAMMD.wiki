@@ -19,7 +19,7 @@ BDHI::EulerMaruyama needs a BDHI Method template argument, see below for a list 
 
 The following parameters are available in BDHI::EulerMaruyama::Parameters:
 
-  * ```std::vector<real3> K``` Shear matrix where K[0] = {Kxx, Kxy, Kxz}, ...
+  * ```std::vector<real3> K``` Shear matrix where K[0] = {Kxx, Kxy, Kxz}, ... Defaults to 0
   * ```real temperature``` Temperature of the solvent
   * ```real viscosity``` Viscosity of the solvent
   * ```real hydrodynamicRadius``` Hydrodynamic radius of the particles (same for all particles)
