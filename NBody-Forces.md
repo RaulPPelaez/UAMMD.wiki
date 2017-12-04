@@ -26,7 +26,7 @@ Notice how this works for any general NxN computation, i.e summing the forces of
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Interactor  
 [2]http://http.developer.nvidia.com/GPUGems3/gpugems3_ch31.html  
 [3] https://github.com/RaulPPelaez/UAMMD/wiki/List-Transverser  
-[4] https://github.com/RaulPPelaez/UAMMD/wiki/Pair-Forces
+[4] https://github.com/RaulPPelaez/UAMMD/wiki/Pair-Forces  
 [5] https://github.com/RaulPPelaez/UAMMD/wiki/NBody
 
 
