@@ -33,6 +33,7 @@
 * ## Concepts  
   **1.** [Transverser](https://github.com/RaulPPelaez/UAMMD/wiki/Transverser)  
   **2.** [Functor](https://github.com/RaulPPelaez/UAMMD/wiki/Programming-Tools)  
+  **3.** [Potential](https://github.com/RaulPPelaez/UAMMD/wiki/Potential)  
 ---  
 * ## Misc
   **1.** [Potential table](https://github.com/RaulPPelaez/UAMMD/wiki/Potential-Table)  
