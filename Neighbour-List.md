@@ -62,16 +62,8 @@ See CellList.h for an example of a NL implementation.[2]
 
 
 ***
-[1] [https://en.wikipedia.org/wiki/Z-order_curve](https://en.wikipedia.org/wiki/Z-order_curve)
-
-[2]https://github.com/RaulPPelaez/UAMMD/wiki/Cell-List
-
-[3]https://github.com/RaulPPelaez/UAMMD/wiki/Technical-restrictions
-
-[4]https://github.com/RaulPPelaez/UAMMD/wiki/Pair-Forces
-
-[5]https://github.com/RaulPPelaez/UAMMD/wiki/Pair-Forces-DPD
-
+[2]https://github.com/RaulPPelaez/UAMMD/wiki/Cell-List  
+[4]https://github.com/RaulPPelaez/UAMMD/wiki/Pair-Forces  
 [6]https://github.com/RaulPPelaez/UAMMD/wiki/List-Transverser  
 [8]https://github.com/RaulPPelaez/UAMMD/wiki/ParticleGroup  
 [9]https://github.com/RaulPPelaez/UAMMD/wiki/ParticleData  
