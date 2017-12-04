@@ -66,6 +66,6 @@ return 0;
 
 References:  
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Integrator  
-[2] https://github.com/RaulPPelaez/UAMMD/wiki/BDHI_Cholesky  
-[3] https://github.com/RaulPPelaez/UAMMD/wiki/BDHI_Lanczos   
-[4] https://github.com/RaulPPelaez/UAMMD/wiki/BDHI_PSE  
+[2] https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-Cholesky  
+[3] https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-Lanczos   
+[4] https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-PSE  
