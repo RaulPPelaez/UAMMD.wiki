@@ -1,49 +1,48 @@
 Pair Forces is an Interactor[1] Module.
 Computes the force acting on the particles due to its neighbours.
 
-Two particles are neighbours if their distance is less than rcut.
+Two particles are neighbours if their distance is less than a given cutoff radius.
 
 # For users
 
-## Creating and using the PairForces module  
+## Example
 PairForces is created as any other module:
 
 ```c++
-auto pf_interactor = make_shared<PairForces<NL, Potential>>(args)
-```
-NL can be the name of any NeighbourList (see [2] for a list of available NeighbourList modules). CellList for example.  
-Potential can be any implemented Potential[5]. Potential::LJ for example. See [5] on how to implement a potential.
-
-PairForces needs a cut off radius (real), a box size (real3) and a number of particles (int). It will take the global positions and write to the global forces. 
-
-In case no arguments are provided, PairForces will take its arguments from GlobalConfig.
-
-**Usage examples**
-```c++
-in SimulationConfig.cpp
+#include<uammd.cuh>
 ...
-//Define integrator and needed parameters
+int main(int argc, char *argv[]){
 ...
-auto interactor = make_shared<PairForces<CellList>, Potential::LJ>(rcut, L, N);
-OR
-auto interactor = make_shared<PairForces<CellList, Potential::LJ>>();
+using PairForces = PairForces<Potential::LJ>;
 
-real epsilon = 1;
-real sigma = 1;
-bool shift = true; //Ensure lj(rcut) = 0
-interactor->setPotParams(0,0, {epsilon, sigma, rcut, shift_flag});
-integrator->addInteractor(interactor)
+  //This is the general interface for setting up a potential
+  auto pot = make_shared<Potential::LJ>(sys);
+  {
+    //Each Potential describes the pair interactions with certain parameters.
+    //The needed ones are in InputPairParameters inside each potential, in this case:
+    Potential::LJ::InputPairParameters par;
+    par.epsilon = 1.0;
+    par.shift = false;
+    par.sigma = 1.0;
+    par.cutOff = 2.5*par.sigma;
+    pot->setPotParameters(0, 0, par);
+  }
+
+  PairForces::Parameters params;
+  params.box = box;  //Box to work on
+  auto pairforces = make_shared<PairForces>(pd, pg, sys, params, pot);
+...
+return 0;
+}
 ```
+A second template argument can be passed to specify a neighbour list, CellList is used by default[2].
+Potential can be any Potential[3]. Potential::LJ for example. See [3] on how to implement a potential.
 
-# For developers  
+See examples/LJ.cu for a full working example.
 
-PairForces can be seen as a minimal example of how to use a neighbour list. The only thing this module does is maintain a neighbour list updated and transverse it summing, for each particle i, the force for all its neighbours j. You can see more about how this works in [2][3][4].
-
-For that PairForces defines ```forceTransverser``` that computes the force between two positions and sums it for all neighbours. Finally it writes the total force to global memory, to the force global extern array.  
+PairForces will ask its potential for a cut off distance and evaluate the interaction according to it. If the cut off distance is too large, it will fall back to an NBody interaction.
 
 ***
-[1] https://github.com/RaulPPelaez/UAMMD/wiki/Interactor  
-[2] https://github.com/RaulPPelaez/UAMMD/wiki/Neighbour-List  
-[3] https://github.com/RaulPPelaez/UAMMD/wiki/Transverser  
-[4] https://github.com/RaulPPelaez/UAMMD/wiki/List-Transverser  
-[5] https://github.com/RaulPPelaez/UAMMD/wiki/Potential  
+[1] https://github.com/RaulPPelaez/UAMMD/wiki/Interactor   
+[2] https://github.com/RaulPPelaez/UAMMD/wiki/CellList  
+[3] https://github.com/RaulPPelaez/UAMMD/wiki/Potential   
