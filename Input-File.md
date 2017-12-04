@@ -1,123 +1,54 @@
-UAMMD needs a c++ code as an input. In order for a file to be considered an input file it needs to fulfill the following conditions:
+Any file that includes uammd.cuh and creates an uammd::System[1] and uammd::ParticleData[2] instances is considered an UAMMD simulation code.
 
-* It must implement the constructor of the class SimulationConfig
-* It must implement the function Writer::write_concurrent()
+See [3] on how to compile a file that includes UAMMD.
 
-The constructor of SimulationConfig takes care of constructing the simulation (by creating an integrator and adding interactors to it) and then running it.
+A minimal input file that initializes UAMMD and does nothing:
+ 
 
-See [1] on how to compile.
-
-A minimal input file:
-
-input.cpp
 ```c++
-//Compile with: $make INPUT_FILE=input.cpp
-#include"SimulationConfig.h"
+//Compile with: nvcc -std=c++11 -I$(UAMMD_SRC) -I$(CUB_SRC) -I$(BOOST_SRC)
+#include"uammd.cuh"
 
-SimulationConfig::SimulationConfig(int argc, char *argv[]){
-/*
-You have access to the command line arguments with argc and argv
+using namespace uammd;
 
-*/
-/*
-Construct and run the simulation.
-*/
+int main(int argc, char * argv[]){
+int numberParticles = 1<<14;
 
-}
+//Creating a System will initialize uammd. All modules need a system to work
+auto sys = make_shared<System>(argc, argv);
+//ParticleData will hold arrays for any particle property needed by any module, every module needs a ParticleData
+auto pd = make_shared<ParticleData>(numberParticles, sys);
 
-void Writer::write_concurrent(){
-/*
-Using the global vector pos, write the positions to disk
-*/
+//This call will ensure all UAMMD operations are gracefully terminated. 
+//When all modules are out of scope, any remaining memory allocated by UAMMD will be freed.
+sys->finish();
 
+return 0;
 }
 
 ```
 
-This input file is the minimum file that will make UAMMD compile, it just wont do a single thing. Just starting and then ending.
 
-A more interesting input file, that constructs and runs a MD simulation of a LJ liquid in the NVT ensemble would look like this:
+For a more interesting input file, that constructs and runs a MD simulation of a LJ liquid in the NVT ensemble, see examples/benchmark.cu"
 
-```c++
-//run with:  ./uammd N L
-#include "SimulationConfig.h"
-
-SimulationConfig::SimulationConfig(int argc, char *argv[]){
-
-gcnf.N = atoi(argv[1]); //Take N from the first argument
-
-gcnf.L = make_real3(stod(argv[2],NULL)); //Take the box size from the second argument
-
-gcnf.T = 0.3; //Temperature
-
-gcnf.dt = 0.01; //Time step size
-gcnf.print_steps = 500; //Write to disk every 500 steps
-
-/*Call setParameters once all needed gcnf parameters are set*/
-setParameters();
-
-/*Start in a cubic lattice*/
-pos = initLattice(gcnf.L, gcnf.N, sc /*Simple Cubic lattice*/);
-/*Upload positions to GPU once the initial conditions are set*/
-pos.upload()
-
-/*A short range forces module, using CellList for neighbour search.
-Use Lennard-Jonnes potential for interaction*/
-real rcut = 2.5;
-auto pf = make_shared<PairForces<CellList, Potential::LJ>>(rcut /*Maximum lenght for the neighbour list*/);
-real epsilon = 1;
-real sigma = 1;
-bool shift = true; //Shift the potential so lj(rcut) = 0
-     pf->setPotParams(0,0, {epsilon, sigma, rcut, shift}); 
-
-/*A two step velocity verlet MD integrator, with a BBK Langevin thermostat*/ 
-integrator = make_shared<VerletNVT>();
-/*Add the short range forces to the integrator*/
-/*Any number of interactors can be added to integrator in this way*/
-integrador->addInteractor(pf);
-
-
-/*Run the simulation*/
-run(10000, true); //Thermalization, no writing to disk
-
-/*You can change the integrator/interactors between run calls!*/
-
-run(20000);
-}
-
-/*Write to disk in superpunto format*/
-/*During write_concurrent, the positions are available in CPU memory through pos.data*/
-void Writer::write_concurrent(){
-real3 L = gcnf.L;
-uint N = pos.size();
-real4* p = pos.data;
-cout<<"#Lx="<<L.x*0.5<<";Ly="<<L.y*0.5<<";Lz="<<L.z*0.5<<";\n";
-
-fori(0,N){
-
-cout<<p[i].x<<" "<<p[i].y<<" "<<p[i].z<<" "<<gcnf.sigma*0.5<<" "<<int(p[i].w+0.5)<<"\n";
-}
-cout<<flush;
-
-}
-```
 
 Throughout the project you have access to all the global variables[2]. The global parameters are inside the GlobalConfig gcnf struct.
 
-In general, if a module needs a parameter that wasn't provided to the constructor, it will try to get it from gcnf.
+In general, a module constructor will need:  
+   * A System shared_ptr  
+   * A ParticleData shared_ptr
+   * A Parameters struct of type ModuleName::Parameters (you can see in the modules header or wiki page what each parameter does and what the default value is).  
 
+For more info on c++ specific topics (like make_shared<>) see[4].  
 
-For more info on c++ specific topics (like make_shared<>) see[3].
-
-For more on the available modules and how to use them see their respective wiki page. A list of all available modules can be found in HOME.
+For more on the available modules and how to use them see their respective wiki page. A list of all available modules can be found in HOME.  
 
 ***
 
-[1] https://github.com/RaulPPelaez/UAMMD/wiki/Compiling-UAMMD
-
-[2] https://github.com/RaulPPelaez/UAMMD/wiki/Global-Variables
-
-[3] https://github.com/RaulPPelaez/UAMMD/wiki/Programming-Tools
+[1] https://github.com/RaulPPelaez/UAMMD/wiki/System  
+[2] https://github.com/RaulPPelaez/UAMMD/wiki/ParticleData  
+[3] https://github.com/RaulPPelaez/UAMMD/wiki/Compiling-UAMMD  
+[4] https://github.com/RaulPPelaez/UAMMD/wiki/Programming-Tools  
 
 
 
