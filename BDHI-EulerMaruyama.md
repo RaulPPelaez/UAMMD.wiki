@@ -29,6 +29,20 @@ The following parameters are available in BDHI::EulerMaruyama::Parameters:
   * ```Box box``` Box size for periodic methods like BDHI_PSE. It is ignored in infinite box methods (Cholesky, Lanczos)  
 
 
+## BDHI Methods  
+BDHI::EulerMaruyama needs a method with the methods:  
+  * setup_step(cudaStream); Any computation needed at the start of a step
+  * computeMF(real3* d_MF, cudaStream); Computes M·F and stores it in device array d_MF
+  * computeBdW(d_BdW, cudaStream); Computes B·dW and stores it in device array d_BdW
+  * computeDivM(d_divM, cudastream); Computes div(M), only if the system is 2D
+  * finish_step(cudaStream); Performs any needed computation at the end of a step.  
+
+See BDHI_Colesky.cuh for an example.  
+
+Currently implemented methods:  
+  * Cholesky [2] 
+  * Lanczos [3]
+  * PSE [4]  
 
 ## EXAMPLE  
 
@@ -51,4 +65,7 @@ return 0;
 ***
 
 References:  
-[1] https://github.com/RaulPPelaez/UAMMD/wiki/Integrator
+[1] https://github.com/RaulPPelaez/UAMMD/wiki/Integrator  
+[2] https://github.com/RaulPPelaez/UAMMD/wiki/BDHI_Cholesky  
+[3] https://github.com/RaulPPelaez/UAMMD/wiki/BDHI_Lanczos   
+[4] https://github.com/RaulPPelaez/UAMMD/wiki/BDHI_PSE  
