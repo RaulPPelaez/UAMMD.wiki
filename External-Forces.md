@@ -53,13 +53,13 @@ auto extf = make_shared<ExternalForces<HarmonicWall>>(pd, pg, sys, wall);
 integrator->addInteractor(extf);
 ...
 ```
-##For developers
+## For developers
 
 This is a simple array transverser, it just iterates though each particle position in the GPU, an sums to the force the result of a functor. It is all implemented in ExternalForces.cuh.  
 It heavily relies on the SFINAE technique and variadic templates[3].  
 
 ***
 
-[1]https://github.com/RaulPPelaez/UAMMD/wiki/Interactor
-[2]https://github.com/RaulPPelaez/UAMMD/wiki/Parameter-Updatable
-[3]https://github.com/RaulPPelaez/UAMMD/wiki/Programming-Tools
+[1]https://github.com/RaulPPelaez/UAMMD/wiki/Interactor  
+[2]https://github.com/RaulPPelaez/UAMMD/wiki/Parameter-Updatable  
+[3]https://github.com/RaulPPelaez/UAMMD/wiki/Programming-Tools  
