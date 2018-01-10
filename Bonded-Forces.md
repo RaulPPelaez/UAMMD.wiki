@@ -57,17 +57,17 @@ There are three default implemented potential functors, Harmonic, HarmonicPBC an
     struct BondInfo{
       real r0, k;
     };
-    /*A device function called force with these arguments that returns f/r for a given bond.
+    /*A device function called force with these arguments that returns the force for a given bond.
       Note that this function will be called for ij and ji*/
-    /*In the case of a Fixed Point bond, j will be 0*/
-    inline __device__ real force(int i, int j, const real3 &r12, const BondInfo &bi){
+    /*In the case of a Fixed Point bond, j will be -1*/
+    inline __device__ real3 force(int i, int j, const real3 &r12, const BondInfo &bi){
       real r2 = dot(r12, r12);
       if(r2==real(0.0)) return real(0.0);
 
       real invr = rsqrtf(r2);
 
       real f = -bi.k*(real(1.0)-bi.r0*invr); //F = -k·(r-r0)·rvec/r
-      return f;
+      return f*r12;
     }
 
     inline __device__ real energy(int i, int j, const real3 &r12, const BondInfo &bi){
