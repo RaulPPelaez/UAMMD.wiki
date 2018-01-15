@@ -5,7 +5,7 @@ UAMMD is header-only, so a module is compiled only when its header is included. 
   1. CUDA 7.5+  ([https://developer.nvidia.com/cuda-downloads](https://developer.nvidia.com/cuda-downloads))  
   1. A C++ compiler with full C++11 support (g++ 4.8+ will do)  
   1. Thrust (The version shipped with the cuda release will do)  
-  1. LAPACKE/CBLAS/MKL (For some modules only)  
+  1. LAPACKE/CBLAS or Intel MKL (For some modules only)  
 
 The newest compiler versions I have tested are g++-5.0 and clang++-3.9 with cuda-9.1  
 
