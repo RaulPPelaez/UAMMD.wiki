@@ -12,6 +12,26 @@ This will work (although will do nothing) even when member is not ParameterUpdat
 See ParameterUpdatable.cuh for a list of possible parameters (you can add more if you need there).  
 
 ### USAGE
+Here you have an example of a class that is ParameterUpdatable:  
+
+```c++
+class User: public ParameterUpdatable{
+    Box myBox;
+    real time;
+  public:
+    User(){}
+    virtual void updateBoxSize(Box newBox) override{
+      myBox = Box(newBox.boxSize);
+    }
+    virtual void updateSimulationTime(real newtime) override{
+      time = newtime;
+    }
+    //All the other update* functions do not need to be overrided, calls to them on User will just be ignored.
+
+};
+```
+
+To update some parameter to some ParameterUpdatable entity:  
 
 ```c++
 //Imagine an Integrator wants to inform all its interactors of the current simulation time after a step
