@@ -27,12 +27,9 @@ return 0;
 }
 
 ```
-
+ParticleData contains all the properties of the particles (like position, mass, velocity...), every entity that owns a reference to a ParticleData instance has access to all of them, see [2] for more info.
 
 For a more interesting input file, that constructs and runs a MD simulation of a LJ liquid in the NVT ensemble, see examples/benchmark.cu"
-
-
-Throughout the project you have access to all the global variables[2]. The global parameters are inside the GlobalConfig gcnf struct.
 
 In general, a module constructor will need:  
    * A System shared_ptr  
