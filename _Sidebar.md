@@ -36,9 +36,9 @@
   **3.** [Potential](https://github.com/RaulPPelaez/UAMMD/wiki/Potential)  
 ---  
 * ## Core classes  
-  **1.** [Particle Data](https://github.com/RaulPPelaez/UAMMD/wiki/ParticleData)
-  **2.** [System](https://github.com/RaulPPelaez/UAMMD/wiki/System)
-  **3.** [Parameter updatable](https://github.com/RaulPPelaez/UAMMD/wiki/Parameter-Updatable)
+  **1.** [Particle Data](https://github.com/RaulPPelaez/UAMMD/wiki/ParticleData)  
+  **2.** [System](https://github.com/RaulPPelaez/UAMMD/wiki/System)  
+  **3.** [Parameter updatable](https://github.com/RaulPPelaez/UAMMD/wiki/Parameter-Updatable)  
 --- 
 * ## Misc
   **1.** [Tabulated Function](https://github.com/RaulPPelaez/UAMMD/wiki/Tabulated-Function)  
