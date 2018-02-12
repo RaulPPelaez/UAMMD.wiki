@@ -13,4 +13,4 @@ A Potential must provide:
 See misc/Potential.cuh for more information.
 ***  
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Pair-Forces  
-[2] https://github.com/RaulPPelaez/UAMMD/wiki/Input-File  
+[2] https://github.com/RaulPPelaez/UAMMD/wiki/Transverser  
