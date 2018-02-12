@@ -1,6 +1,6 @@
- ParticleData handles and stores all properties a particle can have. However they are only initialized when they are asked for the first time.  
+ UAMMD modules will need to be provided with a reference to a ParticleData instance.  
 
- Offers a way to access these properties. See USAGE  
+ ParticleData handles and stores all properties a particle can have. However they are only initialized when they are asked for the first time. It offers several ways to access these properties. See USAGE.  
 
  ParticleData can change in size and periodically sorts the particles to increase spatial locality. This changes are announced using signals, so code using ParticleData should handle these events as needed.  
  You can subscribe to this signals by asking for them with get*Signal()  
