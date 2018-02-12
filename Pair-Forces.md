@@ -3,6 +3,7 @@ Computes the forces and energies acting on the particles due to its neighbours v
 
 Two particles are neighbours if their distance is less than a given cutoff radius (which can be infinity).
 
+PairForces will delegate its ParameterUpdatable[4] behavior to the provided potential.
 # For users
 
 ## Example
@@ -46,3 +47,4 @@ PairForces will ask its potential for a cut off distance and evaluate the intera
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Interactor   
 [2] https://github.com/RaulPPelaez/UAMMD/wiki/CellList  
 [3] https://github.com/RaulPPelaez/UAMMD/wiki/Potential   
+[4] https://github.com/RaulPPelaez/UAMMD/wiki/Parameter-Updatable    
