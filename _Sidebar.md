@@ -2,6 +2,7 @@
   **1.** [Compiling UAMMD](https://github.com/RaulPPelaez/UAMMD/wiki/Compiling-UAMMD)  
   **2.** [Input file](https://github.com/RaulPPelaez/UAMMD/wiki/Input-File)  
   **3.** [Running UAMMD](https://github.com/RaulPPelaez/UAMMD/wiki/Running-UAMMD)  
+  **4.** [Writing an UAMMD module](https://github.com/RaulPPelaez/UAMMD/wiki/Write-a-new-module)
 ---  
 * ## Modules  
   + ### [Interactor](https://github.com/RaulPPelaez/UAMMD/wiki/Interactor)  
@@ -34,6 +35,11 @@
   **2.** [Functor](https://github.com/RaulPPelaez/UAMMD/wiki/Programming-Tools)  
   **3.** [Potential](https://github.com/RaulPPelaez/UAMMD/wiki/Potential)  
 ---  
+* ## Core classes  
+  **1.** [Particle Data](https://github.com/RaulPPelaez/UAMMD/wiki/ParticleData)
+  **2.** [System](https://github.com/RaulPPelaez/UAMMD/wiki/System)
+  **3.** [Parameter updatable](https://github.com/RaulPPelaez/UAMMD/wiki/Parameter-Updatable)
+--- 
 * ## Misc
   **1.** [Tabulated Function](https://github.com/RaulPPelaez/UAMMD/wiki/Tabulated-Function)  
   **2.** [Postprocessing tools](https://github.com/RaulPPelaez/UAMMD/wiki/Postprocessing-Tools) 
