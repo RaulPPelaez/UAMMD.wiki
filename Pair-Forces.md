@@ -1,7 +1,7 @@
 Pair Forces is an Interactor[1] Module.
-Computes the force acting on the particles due to its neighbours.
+Computes the forces and energies acting on the particles due to its neighbours via a provided potential[3].  
 
-Two particles are neighbours if their distance is less than a given cutoff radius.
+Two particles are neighbours if their distance is less than a given cutoff radius (which can be infinity).
 
 # For users
 
