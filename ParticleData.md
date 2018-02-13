@@ -66,6 +66,7 @@ Where system is a shared reference to an instance of System[1].
      }
   };
 ```
+Note that it is possible that a module does not need to track the specific order of the particles or do anything special when the number of them changes. See for example NbodyForces or PairForces. Actually, most of the time you will get away without needing to connect to the signals.  
 
 ### References:
 
