@@ -31,7 +31,7 @@ class User: public ParameterUpdatable{
 };
 ```
 
-To update some parameter to some ParameterUpdatable entity:  
+To update some parameter of some ParameterUpdatable entity:  
 
 ```c++
 //Imagine an Integrator wants to inform all its interactors of the current simulation time after a step
@@ -40,7 +40,29 @@ for(auto inte: interactors) inte->updateSimulationTime(time);
 //Now all its interactors have been informed of the new simulation time. Some will do something with this information, some will just ignore the function call (actually the function call will be optimized away altogether), which is the default behavior.   
 ```
 
+### ADVANCED USAGE  
+Here you have an example of a class that is ParameterUpdatableDelegate:   
 
+```c++
+template<class Child>
+class User: public ParameterUpdatableDelegate<Child>{
+    
+  public:
+    User(shared_ptr<Child> child){
+      //This must be called to register a Child instance to call update
+      this->setDelegate(child);
+    }
+    //User may need to handle some update*, 
+    //if an update* function is overrided in User it will have the priority over Child.
+    virtual void updateSimulationTime(real newtime) override{
+      time = newtime;
+      //Call the Child update function.
+      ParameterUpdatableDelegate<Child>::updateSimulationTime(newtime);
+    }
+    //All the other update* functions will be calls to the update* functions in Child. If an update* function is not present here nor in Child, the call will be ignored.
+
+};
+```
 ### References
 
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/ParticleData
