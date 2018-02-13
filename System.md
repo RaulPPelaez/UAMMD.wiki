@@ -37,7 +37,7 @@ double Zg = sys->rng().gaussian(a,b);
 ```
 ### Logging
 System provides a logging engine with several levels of relevance for the message. The available levels are in the System::level enum in System.h. You can see the following in this example:
-```
+```c++
   sys->log<System::CRITICAL>("The program will be terminated after printing this message!");
   sys->log<System::ERROR>("There was an error, but I might be able to circumvent it!");
   sys->log<System::WARNING>("Something happen that might be problematic, watch out! (I will keep running OK though)");
