@@ -1,19 +1,21 @@
 VerletNVT is an Integrator[1] module.
 
-It is a two step velocity Verlet integrator with a BBK thermostat.   
-
+Two thermostat are provided:  
+  * Basic: A simple velocity rescaling algorithm.
+  * Gronbech-Jensen: A more sophisticated thermostat for Langevin dynamics [2].
 It is a simple example on how to implement an integrator. See Integrator/VerletNVT.cuh.  
 
 ### Using VerletNVT  
-VerletNVT is used as any other module, just set integrator to a new instance of it and add the interactors.  
+VerletNVT is used as any other module, just set integrator to a new instance of it and add the interactors as needed.  
 
 ```c++
-VerletNVT::Parameters params;
+using NVT = VerletNVT::GronbechJensen;
+NVT::Parameters params;
 params.temperature = 1.0;
 params.dt = 0.1;
-params.damping = 1.0;  
+params.viscosity = 1.0;  
 params.is2D = false;
-integrator = make_shared<VerletNVT>(pd, pg, sys, params);
+integrator = make_shared<NVT>(pd, pg, sys, params);
 ...
 integrator->addInteractor(my_interactor);
 
@@ -23,3 +25,4 @@ integrator->addInteractor(my_interactor);
 ***  
 
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Integrator
+[2] N. Gronbech-Jensen, and O. Farago: "A simple and effective Verlet-type algorithm for simulating Langevin dynamics", Molecular Physics (2013). http://dx.doi.org/10.1080/00268976.2012.760055
