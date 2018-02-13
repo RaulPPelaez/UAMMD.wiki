@@ -41,6 +41,7 @@ for(auto inte: interactors) inte->updateSimulationTime(time);
 ```
 
 ### ADVANCED USAGE  
+Sometimes a certain User class may not be ParameterUpdatable itself, but would rather pass the ParameterUpdatable behavior to a member. In this case User will be a ParameterUpdatableDelegate. From the outside the User class will appear to be ParameterUpdatable, but the functionality will be redirected to a certain member.   
 Here you have an example of a class that is ParameterUpdatableDelegate:   
 
 ```c++
@@ -49,7 +50,7 @@ class User: public ParameterUpdatableDelegate<Child>{
     
   public:
     User(shared_ptr<Child> child){
-      //This must be called to register a Child instance to call update
+      //This must be called to register a Child instance to call update* on
       this->setDelegate(child);
     }
     //User may need to handle some update*, 
