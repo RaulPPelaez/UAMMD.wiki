@@ -14,7 +14,11 @@ PairForces is created as any other module:
 ...
 int main(int argc, char *argv[]){
 ...
-using PairForces = PairForces<Potential::LJ>;
+  int N = 1<<14;
+  auto sys = make_shared<System>(arc, argv);
+  auto pd = make_shared<ParticleData>(N, sys);          
+  auto pg = make_shared<ParticleGroup>(pd, sys, "All"); //A group with all the particles
+  using PairForces = PairForces<Potential::LJ>;
 
   //This is the general interface for setting up a potential
   auto pot = make_shared<Potential::LJ>(sys);
