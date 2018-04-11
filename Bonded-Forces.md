@@ -132,4 +132,4 @@ BondedForces uses a kind of neighbour list (similar to CellList[4]). In this cas
 
 [4]https://github.com/RaulPPelaez/UAMMD/wiki/CellList
 
-[5]https://github.com/RaulPPelaez/UAMMD/wiki/ParameterUpdatable
+[5]https://github.com/RaulPPelaez/UAMMD/wiki/Parameter-Updatable
