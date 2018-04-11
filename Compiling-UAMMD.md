@@ -9,7 +9,7 @@ UAMMD is header-only, so a module is compiled only when its header is included. 
 
 The newest compiler versions I have tested are g++-5.0 and clang++-3.9 with cuda-9.1  
 
-Additionally, UAMMD makes use of the following external libraries, which are already included in the repo under third_party.  
+Additionally, UAMMD makes use of the following external libraries, which are already included in the repo under third_party. You can either compile using these or tell nvcc where your versions of each library are located using the -I flag.  
 
   * Boost Preprocessor ([http://www.boost.org/](http://www.boost.org/))  
   * CUB 1.5.2+ ([https://github.com/NVlabs/cub](https://github.com/NVlabs/cub))  
@@ -21,7 +21,7 @@ Each module might need a different set of libraries and/or compiler flags, speci
 **To compile and link all of the existing modules you would need the following flags in nvcc:**
 
 ```
-nvcc -std=c++11 --expt-relaxed-constexpr -I$(UAMMD_ROOT)/src -lcufft -lcurand -lcublas -lcusolver -llapacke -lcblas
+nvcc -std=c++11 --expt-relaxed-constexpr -I$(UAMMD_ROOT)/src  -I$(UAMMD_ROOT)/src/third_party -lcufft -lcurand -lcublas -lcusolver -llapacke -lcblas
 
 ```
 Lapacke and Cblas can be switched by intel's MKL by adding the define -DUSE_MKL and linking accordingly.
