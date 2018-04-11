@@ -70,5 +70,6 @@ Substitution Failure Is Not An Error.
 This template technique abuses the default behavior of C++ template metaprogramming when a template overload substitution fails. In this case, instead of producing a compiler error, the compiler will simply discard the overload and go for the next candidate.  
 There are numerous ways to abuse this behavior, but UAMMD mainly uses it to provide a default behavior when some method is missing in a functor.  
 For example, if ExternalForces is used with a functor that does not implement an energy function, ExternalForces will just assume that the energy is 0 (or not needed).  
+You can see some SFINAE examples in utils/cxx_utils.h or utils/TransverserUtils.cuh.  
 
 ### Variadic templates  
