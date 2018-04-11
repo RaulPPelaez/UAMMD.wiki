@@ -9,7 +9,7 @@ A Potential must provide:
 
   * RadialPotential. A template for potentials that depend only on the distance. A functor must be provided with the force and energy functions.
   * Potential::LJ is a RadialPotential that will compute the Lennard-Jonnes potential.  
-
+  * Potential::DPD computes the interaction between a pair of particles following the dissipative particle dynamics theory. It should be used with an NVE integrator, like VerletNVE.  
 See misc/Potential.cuh for more information.
 ***  
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Pair-Forces  
