@@ -7,11 +7,10 @@
 * ## Modules  
   + ### [Interactor](https://github.com/RaulPPelaez/UAMMD/wiki/Interactor)  
      **1.** [PairForces](https://github.com/RaulPPelaez/UAMMD/wiki/Pair-Forces)  
-     **2.** [PairForcesDPD](https://github.com/RaulPPelaez/UAMMD/wiki/Pair-ForcesDPD)  
-     **3.** [NbodyForces](https://github.com/RaulPPelaez/UAMMD/wiki/Nbody-Forces)  
-     **4.** [ExternalForces](https://github.com/RaulPPelaez/UAMMD/wiki/External-Forces)  
-     **5.** [BondedForces](https://github.com/RaulPPelaez/UAMMD/wiki/Bonded-Forces)  
-     **6.** [ThreeBondedForces](https://github.com/RaulPPelaez/UAMMD/wiki/Three-Bonded-Forces) Three body angular bonds.   
+     **2.** [NbodyForces](https://github.com/RaulPPelaez/UAMMD/wiki/Nbody-Forces)  
+     **3.** [ExternalForces](https://github.com/RaulPPelaez/UAMMD/wiki/External-Forces)  
+     **4.** [BondedForces](https://github.com/RaulPPelaez/UAMMD/wiki/Bonded-Forces)  
+     **5.** [ThreeBondedForces](https://github.com/RaulPPelaez/UAMMD/wiki/Three-Bonded-Forces) Three body angular bonds.   
   + ### [Integrator](https://github.com/RaulPPelaez/UAMMD/wiki/Integrator)  
     - **MD**  (Molecular Dynamics)  
        **1.** [VerletNVT](https://github.com/RaulPPelaez/UAMMD/wiki/VerletNVT)  
@@ -23,6 +22,7 @@
          **1.1** [BDHI_Cholesky](https://github.com/RaulPPelaez/UAMMD/wiki/BDHI_Cholesky) Brownian displacements through Cholesky factorization.    
          **1.2** [BDHI_Lanczos](https://github.com/RaulPPelaez/UAMMD/wiki/BDHI_Lanczos) Brownian displacements through Lanczos algorithm.  
          **1.3** [BDHI_PSE](https://github.com/RaulPPelaez/UAMMD/wiki/BDHI_PSE) Positively Split Edwald.   
+    - **DPD** [Dissipative Particle Dynamics](https://github.com/RaulPPelaez/UAMMD/wiki/DPD)  
 * ## Submodules  
   **1.** [Neighbour Lists](https://github.com/RaulPPelaez/UAMMD/wiki/Neighbour-List)  
 ---  
