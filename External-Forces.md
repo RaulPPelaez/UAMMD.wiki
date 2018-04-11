@@ -6,7 +6,7 @@ It computes some interaction (force or energy) that acts on the particles indepe
 
 ExternalForces is created like any other Interactor module and then passed to an integrator.
 
-ExternalForces needs a transverser to compute the forces and energies. This structure can be ParameterUpdatable[2] and any particle property can be requested like this:  
+ExternalForces needs a potential functor to compute the forces and energies. This structure can be ParameterUpdatable[2] and any particle property can be requested like this:  
  
 ```c++
 //An HarmonicWall transverser to be used in a ExternalForces module (See ExternalForces.cuh)
@@ -46,7 +46,7 @@ auto sys = make_shared<System>(argc, argv);
 auto pd = make_shared<ParticleData>(sys, N);
 auto pg = make_shared<ParticleGroup>(pd, sys, "All");
 ...
-HarmonicWall wall(1.0);
+auto wall = make_shared<HarmonicWall>(1.0);
 
 auto extf = make_shared<ExternalForces<HarmonicWall>>(pd, pg, sys, wall);
 ...
@@ -55,7 +55,7 @@ integrator->addInteractor(extf);
 ```
 ## For developers
 
-This is a simple array transverser, it just iterates though each particle position in the GPU, an sums to the force the result of a functor. It is all implemented in ExternalForces.cuh.  
+This is a simple array transverser, it just iterates though each particle position in the GPU, and sums to the force the result of functor::force. It is all implemented in ExternalForces.cuh.  
 It heavily relies on the SFINAE technique and variadic templates[3].  
 
 ***
