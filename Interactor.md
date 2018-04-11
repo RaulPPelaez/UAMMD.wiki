@@ -11,9 +11,10 @@ Childs of this class are instanciated in an UAMMD input file [2] and added to an
 #include<uammd.cuh>
 ...
 auto pot = make_shared<Potential::LJ>(sys);
-PairForces<Potential::LJ>::Parameters params;
+using PairForces = PairForces<Potential::LJ>;
+PairForces::Parameters params;
 params.box = Box(10,10,10);
-auto an_interactor = make_shared<PairForces<Potential::LJ>>(pd, pg, sys, params, pot);
+auto an_interactor = make_shared<PairForces>(pd, pg, sys, params, pot);
 ...
 integrator->addInteractor(an_interactor);
 ...
