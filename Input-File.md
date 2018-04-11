@@ -6,7 +6,7 @@ A minimal input file that initializes UAMMD and does nothing:
  
 
 ```c++
-//Compile with: nvcc -std=c++11 -I$(UAMMD_SRC) -I$(CUB_SRC) -I$(BOOST_SRC)
+//Compile with: nvcc -std=c++11 -I$(UAMMD_SRC)/src  -I$(UAMMD_SRC)/src/third_party 
 #include"uammd.cuh"
 
 using namespace uammd;
