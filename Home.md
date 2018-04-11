@@ -78,18 +78,12 @@ See the wiki page for each interactor for more info and instructions!
 	4.1.3 Using the Positively Split Ewald method with rapid stochastic sampling. Periodic Boundary Conditions
 	5.Smoothed Particle Hydrodynamics (SPH) WIP!
 
-----------------------
-
-You can select between single and double precision via global/defines.h. Single precision is used by default, remember to recompile the entire code when changing the precision. This last step is very important, as failing to do so will result in unexpected behavior.
-
-
+----------------------  
 ## USAGE
 
 -------------------
-If you dont have cub (thrust comes bundled with the CUDA installation) clone or download the v1.5.2 (see dependencies).
-The whole cub repository uses 175mb, so I advice to download the v1.5.2 zip only.  
 
-**UAMMD does not need to be compiled (it is header only)**.  
+**UAMMD does not need to be compiled (it is header only)**.  See the [Compilation](https://github.com/RaulPPelaez/UAMMD/wiki/Compiling-UAMMD) page for more info.
 
 To use it in your project, include the modules you need, create a System and ParticleData instances and configure the simulation as you need.  
 See examples/LJ.cu and examples/Makefile for a tutorial!  
@@ -101,26 +95,10 @@ You can use the --device X flag to specify a certain GPU.
 
 
 ## DEPENDENCIES
+See [Compilation](https://github.com/RaulPPelaez/UAMMD/wiki/Compiling-UAMMD) for a list of dependencies.  
 
----------------------
-Depends on:
+All dependencies of UAMMD are already included in the repo (except for CUDA and the c++ compiler!).  
 
-	1. CUB       (v1.5.2 used)                  :   https://github.com/NVlabs/cub
-	2. thrust    (v1.8.2 bundled with CUDA used):   https://github.com/thrust/thrust
-	3. CUDA 6.5+ (v7.5 used)                    :   https://developer.nvidia.com/cuda-downloads
-	4. BOOST 1.58.0+                            :   http://www.boost.org/
-This code makes use of the following CUDA packages:
-	
-	1. cuRAND
-	2. cuBLAS
-	3. cuSolver
-	
-	
-## REQUERIMENTS  
-
---------------------  
-
-Needs a c++ compiler with full C++11 support, 4.8+ recommended  
 
 ## TESTED ON  
 
@@ -131,6 +109,7 @@ Needs a c++ compiler with full C++11 support, 4.8+ recommended
 	 - GTX1080 (sm_61), Tesla P1000 (sm_60) on CentOS 6.5 with CUDA 8.0 and g++ 4.8
      - K40 (sm_35), GTX780(sm_35) on CentOS 6.5 with CUDA 8.0 and g++ 4.8
      - Same as above with CUDA 9.0 and CUDA 8.0
+     -GTX1080 (sm_60), GTX1070(sm_60), P100(sm_61), Titan Xp(sm_61) with CUDA 9.1 in CentOS 6.5.
 
 
 ## NOTES FOR DEVELOPERS
@@ -138,9 +117,9 @@ Needs a c++ compiler with full C++11 support, 4.8+ recommended
 The procedure to implement a new module is the following:
 
 	1. Create a new class that inherits from one of the parents (Interactor, Integrator...) and overload the virtual methods. You can do whatever you want as long as the virtual methods are overloaded.	
-	2. Take as input shared_ptr's to a ParticleData and a System at least, use them to interface with UAMMD (ask ParticleData for properties like pos, force, torque..)
-	3. If the new module needs a new particle property (i.e torque) include it in ParticleData.cuh ALL_PROPERTIES_LIST macro
-	4. If the new module needs to communicate a new parameter change to all modules (i.e it changes the simulation box with time) include it in ParameterUpdatable.cuh  PARAMETER_LIST macro	
+	2. Take as input shared_ptr's to a ParticleData and a System at least, use them to interface with UAMMD (ask ParticleData for properties like pos, force, torque.. each time you need them, DO NOT store the references).  
+	3. If the new module needs a new particle property (i.e torque) include it in ParticleData.cuh ALL_PROPERTIES_LIST macro (unused properties are free, so do not fear doing this).  
+	4. If the new module needs to communicate a new parameter change to all modules (i.e it changes the simulation box with time) include it in ParameterUpdatable.cuh  PARAMETER_LIST macro (again, this is free).  	
 	5. Include the new module in the source file that makes use of it
 		
 See available modules for a tutorial (i.e PairForces.cuh or VerletNVT.cuh)  
@@ -149,7 +128,7 @@ Some things to take into account:
 	
 	1. ParticleData can regularly update the particle order and/or the number of particles, it will communicate this changes through signals. See ParticleData.cuh for a tutorial on how to handle a reorder.
 	2. ParticleData can also change the storage location of the particle arrays, so do not store raw pointers to particle properties, always ask PD for them before using them with ParticleData::get*()
-	3. In the modules where it makes sense, make them be able to handle ParticleGroups (which will contain all particles by default). See PairForces.cuh for an example of a module handling ParticleGroups.
+	3. In the modules where it makes sense, make them be able to handle ParticleGroups (which will contain all particles by default and concur no overhead). See PairForces.cuh for an example of a module handling ParticleGroups.
 	4. UAMMD usually uses the lazy initialization scheme, nothing is initialized unless it is absolutely necessary. For example, the CPU version of a particle property (and the GPU version FWIW) will not be allocated until someone asks for it with pd->get*().  
 	
 Some advice:
@@ -170,7 +149,7 @@ These containers start with zero size and are initialized by ParticleData the fi
 **Guidelines**
 
 Each module should be under the uammd namespace. And if helper functions are needed, they should be under another, module specific, namespace.  
-If you want to make small changes to an existing module, without changing it. Then you should create a new module that inherits it, and overload the necesary functions.  
+If you want to make small changes to an existing module, without changing it. Then you should create a new module that inherits it, and overload the necessary functions.  
 
 ------------------------------------------
 
