@@ -1,0 +1,1 @@
+Multiple examples are available under the examples/ folder showing the different capabilities of UAMMD. They can be used as tutorials or templates.  
