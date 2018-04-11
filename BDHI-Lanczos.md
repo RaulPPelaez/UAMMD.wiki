@@ -5,7 +5,7 @@ Lanczos solves M·F as a matrix free matrix-vector multiplication, applying the 
 The sqrt of the mobility tensor, specifically the product sqrt(M)·dW is computed using a krylov subspace decomposition[2].
 
 ---  
-References:
-[1]  https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-EulerMaruyama
-[2]  The Journal of Chemical Physics 140, 184903 (2014); doi: 10.1063/1.4873999  
+References:  
+[1]  https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-EulerMaruyama  
+[2]  The Journal of Chemical Physics 140, 184903 (2014); doi: 10.1063/1.4873999    
 
