@@ -54,7 +54,8 @@ struct my_functor2{
 
 ```
 
-In UAMMD, functors are usually used as template parameters to outsource some key computation. 
+In UAMMD, functors are usually used as template parameters to outsource some key computation. Throughout UAMMD, the term functor is abused to denote simply a struct with some key public methods (like a kind of interface).  
+For example ExternalForces needs a struct with a force and/or energy methods and does nothing with the parenthesis operator, still I call this a functor.  
 
 ***      
 
@@ -65,4 +66,9 @@ In UAMMD, functors are usually used as template parameters to outsource some key
 ## Template Oriented Programming  
 
 ### SFINAE  
+Substitution Failure Is Not An Error.  
+This template technique abuses the default behavior of C++ template metaprogramming when a template overload substitution fails. In this case, instead of producing a compiler error, the compiler will simply discard the overload and go for the next candidate.  
+There are numerous ways to abuse this behavior, but UAMMD mainly uses it to provide a default behavior when some method is missing in a functor.  
+For example, if ExternalForces is used with a functor that does not implement an energy function, ExternalForces will just assume that the energy is 0 (or not needed).  
+
 ### Variadic templates  
