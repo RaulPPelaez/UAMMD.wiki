@@ -39,6 +39,6 @@ You can define the following macros to change compile options:
 
   * -DUSE_MKL Will include mkl.h instead of lapacke.h and cblas.h when using lapack and blas functions.  
   * -DDOUBLE_PRECISION Will compile UAMMD in double precision mode (single precision by default)  
-  * -DMAXLOGLEVEL X Will set the maximum log level to X, 0 will print only critical errors, 6 will print some debug messages, 14 is the maximum verbosity and 5 will only print up to information messages (recommended).  
+  * -DMAXLOGLEVEL=X Will set the maximum log level to X, 0 will print only critical errors, 6 will print some debug messages, 14 is the maximum verbosity and 5 will only print up to information messages (recommended).  
 ***  
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Input-File  
