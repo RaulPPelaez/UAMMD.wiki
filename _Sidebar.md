@@ -19,9 +19,9 @@
          **1.** [BrownianEulerMarujama](https://github.com/RaulPPelaez/UAMMD/wiki/BrownianEulerMarujama)  
     - **BDHI** (Brownian Dynamics with Hydrodynamic Interactions)  
          **1.** [BrownianHydrodynamicsEulerMarujama](https://github.com/RaulPPelaez/UAMMD/wiki/BrownianHydrodynamicsEulerMarujama)  
-         **1.1** [BDHI_Cholesky](https://github.com/RaulPPelaez/UAMMD/wiki/BDHI_Cholesky) Brownian displacements through Cholesky factorization.    
-         **1.2** [BDHI_Lanczos](https://github.com/RaulPPelaez/UAMMD/wiki/BDHI_Lanczos) Brownian displacements through Lanczos algorithm.  
-         **1.3** [BDHI_PSE](https://github.com/RaulPPelaez/UAMMD/wiki/BDHI_PSE) Positively Split Edwald.   
+         **1.1** [BDHI_Cholesky](https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-Cholesky) Brownian displacements through Cholesky factorization.    
+         **1.2** [BDHI_Lanczos](https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-Lanczos) Brownian displacements through Lanczos algorithm.  
+         **1.3** [BDHI_PSE](https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-PSE) Positively Split Edwald.   
     - **DPD** [Dissipative Particle Dynamics](https://github.com/RaulPPelaez/UAMMD/wiki/DPD)  
 * ## Submodules  
   **1.** [Neighbour Lists](https://github.com/RaulPPelaez/UAMMD/wiki/Neighbour-List)  
