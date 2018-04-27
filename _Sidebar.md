@@ -43,7 +43,7 @@
 * ## Misc
   **1.** [Tabulated Function](https://github.com/RaulPPelaez/UAMMD/wiki/Tabulated-Function)  
   **2.** [Postprocessing tools](https://github.com/RaulPPelaez/UAMMD/wiki/Postprocessing-Tools)  
-  **3.** [InputFile](https://github.com/RaulPPelaez/UAMMD/wiki/Input-File)  
+  **3.** [InputFile](https://github.com/RaulPPelaez/UAMMD/wiki/InputFile)  
 ---  
 * ## Visualization  
   **1.** [Superpunto](https://github.com/RaulPPelaez/superpunto/tree/SDL_OGL45)  
