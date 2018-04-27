@@ -1,6 +1,6 @@
 * ## Usage  
   **1.** [Compiling UAMMD](https://github.com/RaulPPelaez/UAMMD/wiki/Compiling-UAMMD)  
-  **2.** [Input file](https://github.com/RaulPPelaez/UAMMD/wiki/Input-File)  
+  **2.** [Simulation file](https://github.com/RaulPPelaez/UAMMD/wiki/Simulation-File)  
   **3.** [Running UAMMD](https://github.com/RaulPPelaez/UAMMD/wiki/Running-UAMMD)  
   **4.** [Writing an UAMMD module](https://github.com/RaulPPelaez/UAMMD/wiki/Write-a-new-module)
 ---  
