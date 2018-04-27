@@ -38,7 +38,10 @@ In general, a module constructor will need:
 
 For more info on c++ specific topics (like make_shared<>) see[4].  
 
-For more on the available modules and how to use them see their respective wiki page. A list of all available modules can be found in HOME.  
+For more on the available modules and how to use them see their respective wiki page. A list of all available modules can be found in HOME.   
+
+You can easily read parameters/options from a file using InputFile[5].  
+
 
 ***
 
@@ -46,6 +49,7 @@ For more on the available modules and how to use them see their respective wiki 
 [2] https://github.com/RaulPPelaez/UAMMD/wiki/ParticleData  
 [3] https://github.com/RaulPPelaez/UAMMD/wiki/Compiling-UAMMD  
 [4] https://github.com/RaulPPelaez/UAMMD/wiki/Programming-Tools  
+[5] https://github.com/RaulPPelaez/UAMMD/wiki/Input-File
 
 
 
