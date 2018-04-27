@@ -42,6 +42,6 @@ See the wiki page for each case for more information.
 
 ***  
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Base-Modules  
-[2] https://github.com/RaulPPelaez/UAMMD/wiki/Input-File  
+[2] https://github.com/RaulPPelaez/UAMMD/wiki/Simulation-File    
 [3] https://en.wikipedia.org/wiki/Smart_pointer#shared_ptr_and_weak_ptr  
 [4] https://github.com/RaulPPelaez/UAMMD/wiki/External-Forces  

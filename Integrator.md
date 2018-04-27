@@ -100,7 +100,7 @@ See the wiki page for each case for more information.
 ***  
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Base-Modules  
 [2] https://github.com/RaulPPelaez/UAMMD/wiki/Interactor  
-[3] https://github.com/RaulPPelaez/UAMMD/wiki/Input-File   
+[3] https://github.com/RaulPPelaez/UAMMD/wiki/Simulation-File     
 [4] https://en.wikipedia.org/wiki/Smart_pointer#shared_ptr_and_weak_ptr  
 [5] https://github.com/RaulPPelaez/UAMMD/wiki/Parameter-Updatable  
 [6] https://github.com/RaulPPelaez/UAMMD/wiki/Particle-Data  

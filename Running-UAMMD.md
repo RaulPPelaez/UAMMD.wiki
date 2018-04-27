@@ -18,5 +18,5 @@ Additionally some options are built in:
 
 ***   
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Compiling-UAMMD   
-[2] https://github.com/RaulPPelaez/UAMMD/wiki/Input-File   
+[2] https://github.com/RaulPPelaez/UAMMD/wiki/Simulation-File     
 [3] http://www.csegeek.com/csegeek/view/tutorials/cpp_lang/cpp_cmdline_args.php    
