@@ -17,7 +17,7 @@
        **2.** [VerletNVE](https://github.com/RaulPPelaez/UAMMD/wiki/VerletNVE)  
     - **BD**  (Brownian Dynamics)   
          **1.** [BrownianEulerMarujama](https://github.com/RaulPPelaez/UAMMD/wiki/BrownianEulerMarujama)  
-    - **BDHI** (Brownian Dynamics with Hydrodynamic Interactions)  
+    - **BDHI** [Brownian Dynamics with Hydrodynamic Interactions](https://github.com/RaulPPelaez/UAMMD/wiki/Brownian-Hydrodynamics)  
          **1.** [BrownianHydrodynamicsEulerMarujama](https://github.com/RaulPPelaez/UAMMD/wiki/BrownianHydrodynamicsEulerMarujama)  
          **1.1** [BDHI_Cholesky](https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-Cholesky) Brownian displacements through Cholesky factorization.    
          **1.2** [BDHI_Lanczos](https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-Lanczos) Brownian displacements through Lanczos algorithm.  
