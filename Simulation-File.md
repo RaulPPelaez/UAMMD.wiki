@@ -38,7 +38,7 @@ In general, a module constructor will need:
 
 For more info on c++ specific topics (like make_shared<>) see[4].  
 
-For more on the available modules and how to use them see their respective wiki page. A list of all available modules can be found in HOME.   
+For more on the available modules and how to use them see their respective wiki page. A list of all available modules can be found in the side bar or in the repo's README.md.   
 
 You can easily read parameters/options from a file using InputFile[5].  
 

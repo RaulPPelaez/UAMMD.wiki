@@ -1,15 +1,15 @@
 A Brownian Dynamics with Hydrodynamic Interactions integrator[1].  See BDHI_EulerMaruyama.cuh
 
 BDHI::EulerMaruyama solves the following differential equation:  
- 
+  
 ``` dX = K·X·dt + M·F·dt + sqrt(2·kb·T·dt)·B·dW + T·div(M)·dt```  
 
 Where:
-  * X - Positions                                                                                                                                               
-  * M - Mobility matrix -> M = D/kT                                                                                                                             
-  * K - Shear matrix                                                                                                                                            
-  * dW- Brownian noise vector (gaussian numbers with mean=0, std=1)                                                                                                                                   
-  * B - B*B^T = M -> i.e Cholesky decomposition B=chol(M) or Square root B=sqrt(M)                                                                              
+  * X - Positions  
+  * M - Mobility matrix -> M = D/kT  
+  * K - Shear matrix  
+  * dW- Brownian noise vector (gaussian numbers with mean=0, std=1)  
+  * B - B*B^T = M -> i.e Cholesky decomposition B=chol(M) or Square root B=sqrt(M)  
   * divM - Divergence of the mobility matrix, zero in 3D.  
 
 ## USAGE  
@@ -30,7 +30,7 @@ The following parameters are available in BDHI::EulerMaruyama::Parameters:
 
 
 ## BDHI Methods  
-BDHI::EulerMaruyama needs a method with the methods:  
+BDHI::EulerMaruyama needs a class with the methods:  
   * setup_step(cudaStream); Any computation needed at the start of a step
   * computeMF(real3* d_MF, cudaStream); Computes M·F and stores it in device array d_MF
   * computeBdW(d_BdW, cudaStream); Computes B·dW and stores it in device array d_BdW
@@ -40,7 +40,7 @@ BDHI::EulerMaruyama needs a method with the methods:
 See BDHI_Colesky.cuh for an example.  
 
 Currently implemented methods:  
-  * Cholesky [2] 
+  * Cholesky [2]  
   * Lanczos [3]
   * PSE [4]  
 
@@ -53,7 +53,7 @@ int main(int argc, char *argv[]){
 ...
 using BDHI_Euler = BDHI::EulerMaruyama<BDHI::Cholesky>;
 
-BDHI_Euler::Parameters params;
+BDHI::Cholesky::Parameters params;
 ...
 auto integrator = make_shared<BDHI_Euler>(pd, pg, sys, params);
 ...
@@ -67,5 +67,5 @@ return 0;
 References:  
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Integrator  
 [2] https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-Cholesky  
-[3] https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-Lanczos   
+[3] https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-Lanczos  
 [4] https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-PSE  

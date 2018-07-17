@@ -94,8 +94,9 @@ See the wiki page for each case for more information.
     1. EulerMaruyama  
 * Brownian Dynamics with Hydrodynamic Interactions  
     1.EulerMaruyama  
- 
-
+* Dissipative Particle Dynamics (DPD)  
+* Smoothed Particle Hydrodynamics (SPH)  
+* Lattice Boltzmann (LBM)  
 
 ***  
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Base-Modules  

@@ -97,6 +97,12 @@ Using a Transverser with a list:
 
 ```
 
+Additionally, a transverser may ask for shared memory by defining a method ```size_t getSharedMemorySize()```. If present, the transverser will have the requested shared memory available by defining:
+```c++
+extern __shared__  char shMem[];
+```
+when needed.  
+
 
 You can see an example of a Transverser in RadialPotential.cuh, and of a more general Transverser in BDHI_Lanczos.cu. [4][5]
 

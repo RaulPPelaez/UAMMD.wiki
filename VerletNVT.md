@@ -13,7 +13,7 @@ using NVT = VerletNVT::GronbechJensen;
 NVT::Parameters params;
 params.temperature = 1.0;
 params.dt = 0.1;
-params.viscosity = 1.0;  
+params.viscosity = 1.0; //the viscosity is related with the relaxation time of the velocity as gamma = 1/(6*pi*viscosity*radius)
 params.is2D = false;
 integrator = make_shared<NVT>(pd, pg, sys, params);
 ...

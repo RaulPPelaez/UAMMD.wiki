@@ -54,9 +54,10 @@ Any new Neighbour List must comply with the NeighbourList concept, it must:
       StrideIterator particleStride; //An iterator that returns the index of the first neighbour of particle i in neighbourList
     };
 ```
-  * Handle ParticleGroups[8]
-  * Handle particle number changes (through ParticleData)
-
+  * Handle ParticleGroups[8]  
+  * Handle particle number changes and sortings (through ParticleData)  
+  * Allow the Transverser to use shared memory by allocating tr.getSharedMemorySize() bytes of dynamic shared memory if the method exists.  
+  
 See CellList.h for an example of a NL implementation.[2]
 
 

@@ -23,6 +23,7 @@
          **1.2** [BDHI_Lanczos](https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-Lanczos) Brownian displacements through Lanczos algorithm.  
          **1.3** [BDHI_PSE](https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-PSE) Positively Split Edwald.   
     - **DPD** [Dissipative Particle Dynamics](https://github.com/RaulPPelaez/UAMMD/wiki/DPD)  
+    - **SPH** [Smoothed Particle Hydrodynamics](https://github.com/RaulPPelaez/UAMMD/wiki/SPH)  
 * ## Submodules  
   **1.** [Neighbour Lists](https://github.com/RaulPPelaez/UAMMD/wiki/Neighbour-List)  
 ---  
