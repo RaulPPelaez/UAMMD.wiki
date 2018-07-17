@@ -9,7 +9,7 @@ UAMMD is header-only, so a module is compiled only when its header is included. 
 
 The newest compiler versions I have tested are g++-5.5 and clang++-5.0 with cuda-9.2 in Ubuntu 18.04.  
 
-Additionally, UAMMD makes use of the following external libraries, which are already included in the repo under third_party. You can either compile using these or place symlinks to your preferred versions (I have seen recent versions of cub not compiling on some platforms).  
+Additionally, UAMMD makes use of the following external libraries, **which are already included in the repo under third_party**. You can either compile using these or place symlinks to your preferred versions (I have seen recent versions of cub not compiling on some platforms).  
 
   * Boost Preprocessor ([http://www.boost.org/](http://www.boost.org/)) (Extracted using bcp, just a few headers)  
   * CUB 1.5.2+ ([https://github.com/NVlabs/cub](https://github.com/NVlabs/cub)) (Currently 1.8.0 in third_party)  
