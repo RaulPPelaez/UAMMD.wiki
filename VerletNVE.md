@@ -11,7 +11,11 @@ params.initVelocities=true; //Modify starting velocities to ensure the target en
 integrator = make_shared<NVE>(pd, pg, sys, params);
 ...
 integrator->addInteractor(my_interactor);
+```
+
+Beware that the NVE verlet algorithm will present an energy drift coming from numerical accuracy that will be most visible in single precision mode [2].
 
 
 ### References  
 [1] https://en.wikipedia.org/wiki/Verlet_integration#Velocity_Verlet  
+[2] [A common, avoidable source of error in molecular dynamics integrators. Ross A. Lippert et. al. Journ. of Chem. Phys. 2007](http://dx.doi.org/10.1063/1.2431176)
