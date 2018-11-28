@@ -26,8 +26,8 @@
     - **DPD** [Dissipative Particle Dynamics](https://github.com/RaulPPelaez/UAMMD/wiki/DPD)  
     - **SPH** [Smoothed Particle Hydrodynamics](https://github.com/RaulPPelaez/UAMMD/wiki/SPH)  
     - **Hydrodynamics**  
-         **1.** [ICM] (https://github.com/RaulPPelaez/UAMMD/wiki/ICM) Inertial Coupling Method.   
-         **2.** [FIB] (https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-FIB) Fluctuating Immerse Boundary.  
+         **1.** [ICM](https://github.com/RaulPPelaez/UAMMD/wiki/ICM) Inertial Coupling Method.   
+         **2.** [FIB](https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-FIB) Fluctuating Immerse Boundary.  
 * ## Submodules  
   **1.** [Neighbour Lists](https://github.com/RaulPPelaez/UAMMD/wiki/Neighbour-List)  
 ---  
