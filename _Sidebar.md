@@ -21,9 +21,13 @@
          **1.** [EulerMaruyama](https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-EulerMaruyama)  
          **1.1** [BDHI_Cholesky](https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-Cholesky) Brownian displacements through Cholesky factorization.    
          **1.2** [BDHI_Lanczos](https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-Lanczos) Brownian displacements through Lanczos algorithm.  
-         **1.3** [BDHI_PSE](https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-PSE) Positively Split Edwald.   
+         **1.3** [BDHI_PSE](https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-PSE) Positively Split Edwald.  
+         **1.4** [BDHI_FCM](https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-FCM) Force Coupling Method.
     - **DPD** [Dissipative Particle Dynamics](https://github.com/RaulPPelaez/UAMMD/wiki/DPD)  
     - **SPH** [Smoothed Particle Hydrodynamics](https://github.com/RaulPPelaez/UAMMD/wiki/SPH)  
+    - **Hydrodynamics**  
+         **1.** [ICM] (https://github.com/RaulPPelaez/UAMMD/wiki/ICM) Inertial Coupling Method.   
+         **2.** [FIB] (https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-FIB) Fluctuating Immerse Boundary.  
 * ## Submodules  
   **1.** [Neighbour Lists](https://github.com/RaulPPelaez/UAMMD/wiki/Neighbour-List)  
 ---  
