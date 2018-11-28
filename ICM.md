@@ -22,7 +22,7 @@ par.dt = 0.01;
 par.box = Box(64);
 //par.sumThermalDrift = false; //Default is true, controls if the thermal drift is taken into account or not.
 
-auto bdhi = make_shared<BDHI::FIB>(pd, sys, par);
+auto bdhi = make_shared<BDHI::ICM>(pd, sys, par);
 
 //add any interactor
 
