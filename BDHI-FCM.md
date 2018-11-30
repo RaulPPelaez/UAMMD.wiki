@@ -46,9 +46,9 @@ Using the operator terminology in [2]:
 M·F = σ·St·FFTi·B·FFTf·(S·F+f)  
          -σ: The volume of a grid cell  
          -S: An operator that spreads each element of a vector to a regular grid using a gaussian kernel.  
-         -F: Forces acting on the particles
-         -f: Force density acting on the fluid
-         -FFT: Fast fourier transform operator.  
+         -F: Forces acting on the particles  
+         -f: Force density acting on the fluid  
+         -FFT: Fast fourier transform operator.   
          -B: 1/(\eta k^2)·(I-k\otimes k) in Fourier space. Multiplies fluid forcing by the FCM kernel, resulting in fluid velocity, see eq.59 in [1].   
   
         Related functions:  
@@ -64,7 +64,7 @@ Only one St·FFTi is needed, the stochastic term is added as a velocity in fouri
    
 
 # References:  
-[1] Fluctuating force-coupling method for simulations of colloidal suspensions. Eric E. Keaveny. 2014.
+[1] Fluctuating force-coupling method for simulations of colloidal suspensions. Eric E. Keaveny. 2014.  
 [2]  Rapid Sampling of Stochastic Displacements in Brownian Dynamics Simulations -  https://arxiv.org/pdf/1611.09322.pdf  
 [3]  Spectral accuracy in fast Ewald-based methods for particle simulations  
 [4] https://github.com/RaulPPelaez/UAMMD/wiki/Brownian-Hydrodynamics  
