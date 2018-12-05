@@ -85,18 +85,7 @@ public:
 ```
 
 # Currently implemented Interactors  
-See the wiki page for each case for more information.
-
-* Molecular Dynamics:
-    1. VerletNVE  
-    2. VerletNVT  
-* BrownianDynamics:
-    1. EulerMaruyama  
-* Brownian Dynamics with Hydrodynamic Interactions  
-    1.EulerMaruyama  
-* Dissipative Particle Dynamics (DPD)  
-* Smoothed Particle Hydrodynamics (SPH)  
-* Lattice Boltzmann (LBM)  
+See the sidebar  
 
 ***  
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Base-Modules  
