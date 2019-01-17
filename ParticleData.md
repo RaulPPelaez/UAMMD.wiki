@@ -68,6 +68,14 @@ Where system is a shared reference to an instance of System[1].
 ```
 Note that it is possible that a module does not need to track the specific order of the particles or do anything special when the number of them changes. See for example NbodyForces or PairForces. Actually, most of the time you will get away without needing to connect to the signals.  
 
+### LIST OF AVAILABLE SIGNALS
+
+```  numParticlesChangedSignal() -> int``` : Triggered when the total number of particles changes  
+```  reorderSignal() -> void``` : Triggered when the global sorting of particles changes  
+```  [PROPERTY]WrittenSignal() -> void```: Triggered when PROPERTY has been requested with the write or readwrite flag. Notice that the signal is emitted at requesting of the property, so the requester has writing rights. These are auto generated for all properties (pos, vel, mass...) .
+
+
+
 ### References:
 
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/System
