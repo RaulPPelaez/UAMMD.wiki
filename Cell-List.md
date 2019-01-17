@@ -23,7 +23,8 @@ CellList is used as any other list:
 //Create list
 auto cl = make_shared<CellList>(pd, pg, sys);
 
-
+//CellList will only update the list if the position of the particles has changed since the last call to update,
+// so call this function every time you need the neighbour list to be up to date and dont worry about it hurting performance. 
 cl->updateNeighbourList(box, cutOffDistance, cudaStream);
 
 //See [3] for a guide on list transversers
