@@ -35,6 +35,9 @@ int main(int argc, char *argv[]){
 
   PairForces::Parameters params;
   params.box = box;  //Box to work on
+  //You can provide a neighbour list from the outside and PairForces will use it instead of creating one.
+  //auto cl = make_shared<CellList>(pd, pg, sys);
+  //params.nl = cl; 
   auto pairforces = make_shared<PairForces>(pd, pg, sys, params, pot);
 ...
 return 0;
