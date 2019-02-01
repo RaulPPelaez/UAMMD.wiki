@@ -31,6 +31,8 @@ ParticleData contains all the properties of the particles (like position, mass, 
 
 For a more interesting input file, that constructs and runs a MD simulation of a LJ liquid in the NVT ensemble, see examples/benchmark.cu"
 
+After System and ParticleData creation you may create any number of integrators[6] and/or interactors[7].
+
 In general, a module constructor will need:  
    * A System shared_ptr  
    * A ParticleData shared_ptr
@@ -50,6 +52,8 @@ You can easily read parameters/options from a file using InputFile[5].
 [3] https://github.com/RaulPPelaez/UAMMD/wiki/Compiling-UAMMD  
 [4] https://github.com/RaulPPelaez/UAMMD/wiki/Programming-Tools  
 [5] https://github.com/RaulPPelaez/UAMMD/wiki/InputFile
+[6] https://github.com/RaulPPelaez/UAMMD/wiki/Integrator
+[7] https://github.com/RaulPPelaez/UAMMD/wiki/Interactor
 
 
 
