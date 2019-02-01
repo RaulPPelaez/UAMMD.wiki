@@ -11,6 +11,8 @@ Where:
   * dW- Brownian noise vector (gaussian numbers with mean=0, std=1)  
   * B - B*B^T = M -> i.e Cholesky decomposition B=chol(M) or Square root B=sqrt(M)  
 
+Using a simple forward Euler scheme.  
+
 ## USAGE  
 Use it as any other integrator module.  
 
