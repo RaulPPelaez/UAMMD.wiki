@@ -26,10 +26,11 @@ You can see a list of currently implemented Interactors below.
 ## For developers
 
 In order to create a new Interactor module, just write a class that inherits from it and overrides its virtual functions. You will then have access to all its members, and will be able to use it as an Interactor.
-See ExternalForces[4] for a simple example of an interactor.
+See PairForces[4] for a simple example of an interactor.
 
 **An Interactor is expected to write to the  ```pd->getForce()``` array when sumForces is called**. Always maintaining the previous contents. In other words, the force computed by sumForces must be summed to the global array force.  
 sumEnergy may sum to pd->getEnergy() or just return the total energy per particle of the system due to its effect.  
+See [5] on how to access particle properties through ParticleData. 
 # Currently implemented Interactors  
 See the wiki page for each case for more information.
 
@@ -44,4 +45,5 @@ See the wiki page for each case for more information.
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Base-Modules  
 [2] https://github.com/RaulPPelaez/UAMMD/wiki/Simulation-File    
 [3] https://en.wikipedia.org/wiki/Smart_pointer#shared_ptr_and_weak_ptr  
-[4] https://github.com/RaulPPelaez/UAMMD/wiki/External-Forces  
+[4] https://github.com/RaulPPelaez/UAMMD/wiki/Pair-Forces  
+[5] https://github.com/RaulPPelaez/UAMMD/wiki/ParticleData  
