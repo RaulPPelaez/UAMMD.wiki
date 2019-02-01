@@ -1,4 +1,4 @@
-To run a file containing UAMMD code, first compile the file[1][2] and then simply run it as any other binary with:   
+To run a file containing UAMMD code, first compile the file(s) containing UAMMD code[1][2] and then simply run it as any other binary with:   
 ```  
 $ ./uammd [ARGUMENTS] > output.dat 2> uammd.log   
 ```
