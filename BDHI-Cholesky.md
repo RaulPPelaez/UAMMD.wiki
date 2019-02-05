@@ -23,7 +23,7 @@ Use it alongside a Brownian Hydrodynamics integrator [1].
   
   auto bdhi = make_shared<BDHI::EulerMaruyama<BDHI::Cholesky>>(pd, pg, sys, par);
 ```
-
+In the case of different sized particles Cholesky uses the RPY approximation given in [2].  
 
 <!--- The div(M) term is computed as an NBody force between all pairs of particles using the analytical derivative of the Rotne-Prager-Yamakawa tensor. --->
 
@@ -35,3 +35,4 @@ Use it alongside a Brownian Hydrodynamics integrator [1].
 ### References  
 
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-EulerMaruyama   
+[2] P.J. Zuk  et al. 2014. Journal of Fluid Dynamics. "Rotne–Prager–Yamakawa approximation for different-sized particles in application to macromolecular bead models." 
