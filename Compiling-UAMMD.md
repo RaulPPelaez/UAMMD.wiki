@@ -16,6 +16,7 @@ Additionally, UAMMD makes use of the following external libraries, **which are a
   * nod ([https://github.com/fr00b0/nod](https://github.com/fr00b0/nod)) (A lightweight C++11 signal/slot library)
   * SaruPRNG ([http://dx.doi.org/10.1016/j.cpc.2012.12.003](http://dx.doi.org/10.1016/j.cpc.2012.12.003)) (A parallel friendly RNG)  
  *cub 1.8.0 might give compilation errors for GPU arquitecture < 30. If you need to compile for these arquitectures please replace cub for a previous version.  
+
 Each module might need a different set of libraries and/or compiler flags, specified in the header of each module.
 
 **To compile and link all of the existing modules at once you would need the following flags in nvcc:**
