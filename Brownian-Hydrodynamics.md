@@ -1,6 +1,12 @@
-A Brownian simulation in which the particles interact via an hydrodynamic tensor.
+Brownian Dynamics with Hydrodynamic Interactions (BDHI).  
+Besides having a self mobility, particles now have a cross mobility that dictates how it will move when a force is applied on the rest of particles. The mobility is no longer a number but a 3Nx3N tensor:
 
-Currently only one Integrator is available, which uses the Rotne-Prager-Yamakawa tensor. BDHI::EulerMaruyama[2].
+``` c++
+dX/dt = M·F + sqrt(2kT M/dt)·dW
+```
+Where **M** is the mobility tensor, **F** the the forces acting on each particle and **dW** a vector of random gaussian numbers with zero mean and unit variance.  
+Currently only one Integrator is available, BDHI::EulerMaruyama[2].
+
 
 ***  
 References:  
