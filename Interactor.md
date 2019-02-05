@@ -6,7 +6,7 @@ This something can be the force, energy and virial according to some kind of int
 ## For users
 
 This is just a base class that cannot be used by its own. 
-Childs of this class are instanciated in an UAMMD input file [2] and added to an integrator to configure a simulation. For example:
+Childs of this class are instanciated in an UAMMD input file [2] and added to an integrator to configure a simulation. For example, this code creates a PairForces interactor with a LJ potential and adds it to an existing integrator:  
 ```c++
 #include<uammd.cuh>
 ...
@@ -19,9 +19,9 @@ auto an_interactor = make_shared<PairForces>(pd, pg, sys, params, pot);
 integrator->addInteractor(an_interactor);
 ...
 ```
-Where make_shared creates a shared_ptr[3], a kind of smart pointer.
+Where make_shared creates a shared_ptr[3], a kind of smart pointer.  
 
-You can see a list of currently implemented Interactors below. 
+You can see a list of currently implemented Interactors below, you have multitude of examples in the examples folder on how to use the different Interactors.  
 
 ## For developers
 
