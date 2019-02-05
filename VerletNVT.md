@@ -1,6 +1,6 @@
 VerletNVT is an Integrator[1] module.
 
-Two thermostat are provided:  
+Two thermostats are provided:  
   * Basic: A simple velocity rescaling algorithm.
   * Gronbech-Jensen: A more sophisticated thermostat for Langevin dynamics [2].
 It is a simple example on how to implement an integrator. See Integrator/VerletNVT.cuh.  
