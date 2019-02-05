@@ -12,10 +12,10 @@ The newest compiler versions I have tested are g++-5.5 and clang++-5.0 with cuda
 Additionally, UAMMD makes use of the following external libraries, **which are already included in the repo under third_party**. You can either compile using these or place symlinks to your preferred versions (I have seen recent versions of cub not compiling on some platforms).  
 
   * Boost Preprocessor ([http://www.boost.org/](http://www.boost.org/)) (Extracted using bcp, just a few headers)  
-  * CUB 1.5.2+ ([https://github.com/NVlabs/cub](https://github.com/NVlabs/cub)) (Currently 1.8.0 in third_party)  
+  * CUB 1.5.2+ ([https://github.com/NVlabs/cub](https://github.com/NVlabs/cub)) (Currently 1.8.0 in third_party*)  
   * nod ([https://github.com/fr00b0/nod](https://github.com/fr00b0/nod)) (A lightweight C++11 signal/slot library)
-  * SaruPRNG ([http://dx.doi.org/10.1016/j.cpc.2012.12.003](http://dx.doi.org/10.1016/j.cpc.2012.12.003)) (A parallel friendly RNG)
-
+  * SaruPRNG ([http://dx.doi.org/10.1016/j.cpc.2012.12.003](http://dx.doi.org/10.1016/j.cpc.2012.12.003)) (A parallel friendly RNG)  
+ *cub 1.8.0 might give compilation errors for GPU arquitecture < 30. If you need to compile for these arquitectures please replace cub for a previous version.  
 Each module might need a different set of libraries and/or compiler flags, specified in the header of each module.
 
 **To compile and link all of the existing modules at once you would need the following flags in nvcc:**
