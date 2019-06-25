@@ -7,7 +7,8 @@ The input file must have the following format:
   #Lines starting with '#' will be ignored
   [option] [argument1] [argument2] ...
 ```
-  You can have an option with no arguments
+  You can have an option with no arguments  
+  Additionally you can use the special shell option, which will run the rest of the line as a bash command when encountered and wait for it to finish.  
   
 ## USAGE:
 ```c++
