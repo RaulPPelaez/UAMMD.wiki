@@ -7,7 +7,7 @@ UAMMD is header-only, so a module is compiled only when its header is included. 
   1. Thrust (The version shipped with the cuda release will do)  
   1. LAPACKE/CBLAS or Intel MKL (For some modules only)  
 
-The newest compiler versions I have tested are g++-5.5 and clang++-5.0 with cuda-9.2 in Ubuntu 18.04.  
+The newest compiler versions I have tested are g++-7.4 and clang++-7.0 with cuda-10.1 in Ubuntu 18.04.  You can even compile a source containing UAMMD code with clang++-7+ alone, without nvcc.
 
 Additionally, UAMMD makes use of the following external libraries, **which are already included in the repo under third_party**. You can either compile using these or place symlinks to your preferred versions (I have seen recent versions of cub not compiling on some platforms).  
 
