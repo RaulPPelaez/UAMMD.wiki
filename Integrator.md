@@ -2,6 +2,7 @@ Integrator is a Base Module [1] of UAMMD. See Integrator.cuh.
 
 An Integrator has the ability to move the simulation one step forward in time.    
 For that, it can use any number of Interactors[2], which are added using the ```addInteractor()``` method.  
+C++ wise, Integrator is a pure virtual class.
 
 ## For users
 
