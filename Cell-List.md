@@ -11,7 +11,7 @@ The cell list can be accessed then by constructing two more arrays, containing w
 
 A similar approach to nvidia's "particles" sample[2].  
 
-To see more about the sorting process see [4]
+To read more about the sorting process see [4]
 
 ## For users
 
@@ -29,6 +29,21 @@ cl->updateNeighbourList(box, cutOffDistance, cudaStream);
 
 //See [3] for a guide on list transversers
 cl->transverseList(myListTransverser, cudaStream);
+
+//Get a reference to the internal data of CellList to handle manually:
+auto list_data = cl->getCellList();
+//list_data contains the following information:
+    struct CellListData{
+      //[all particles in cell 0, all particles in cell 1,..., all particles in cell ncells]
+      //cellStart[i] stores the index of the first particle in cell i (in internal index)
+      //cellEnd[i] stores the last particle in cell i (in internal index)
+      //So the number of particles in cell i is cellEnd[i]-cellStart[i]
+      const int * cellStart, *cellEnd;
+      const real4 *sortPos;   //Particle positions in internal index
+      const int* groupIndex; //Transformation between internal indexes and group indexes
+      Grid grid;
+    };
+
 
 ```
 Where tr is a transverser, containing what to do with each pair of neighbours. See [3]  
