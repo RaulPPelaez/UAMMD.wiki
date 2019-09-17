@@ -1,13 +1,15 @@
-Smoothed Particle Hydrodynamics   See SPH.cuh or examples/SPH.cu
+Smoothed Particle Hydrodynamics   
+
+See SPH.cuh or examples/SPH.cu
   
-  SPH is an Interactor module, any simplectic integrator can be used with it (i.e VerletNVE).  
+SPH is an Interactor module, any simplectic integrator can be used with it (i.e VerletNVE).  
   
-  Computes a force on each particle as:  
+Computes a force on each particle as:  
   Fi = sum_j[  mj·(Pj/rhoj^2 + Pi/rhoi^2 + visij)·grad_i(Wij) ]  
   
   Where:  
+
     j: The neighbours of i (within a distance given by the support of Wij)  
-  
     m: mass  
     P: Pressure  
     rho: Density  
@@ -27,5 +29,7 @@ Smoothed Particle Hydrodynamics   See SPH.cuh or examples/SPH.cu
     v: velocity  
     r: particle position  
   
+There are two examples using SPH, SPH.cu and dambreak.cu.
+
 ## References:  
 [1] Smoothed particle hydrodynamics. JJ Monaghan. Rep. Prog. Phys. 68 (2005) 1703–1759 doi:10.1088/0034-4885/68/8/R01  
