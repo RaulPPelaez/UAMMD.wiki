@@ -31,7 +31,9 @@ Lapacke and Cblas can be switched by intel's MKL by adding the define -DUSE_MKL 
 ## DEBUG COMPILING
 
 You may encounter issues when trying to use the -G flag as some old versions of thrust appear to conflict with it.  
-https://github.com/thrust/thrust/wiki/Debugging
+https://github.com/thrust/thrust/wiki/Debugging  
+
+Instead you may define THRUST_DEBUG.  
 
 Defining UAMMD_DEBUG will enable a lot of synchronizing cuda error checks to help pinpointing where an error occurs.
 
