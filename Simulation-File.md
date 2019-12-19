@@ -51,9 +51,9 @@ You can easily read parameters/options from a file using InputFile[5].
 [2] https://github.com/RaulPPelaez/UAMMD/wiki/ParticleData  
 [3] https://github.com/RaulPPelaez/UAMMD/wiki/Compiling-UAMMD  
 [4] https://github.com/RaulPPelaez/UAMMD/wiki/Programming-Tools  
-[5] https://github.com/RaulPPelaez/UAMMD/wiki/InputFile
-[6] https://github.com/RaulPPelaez/UAMMD/wiki/Integrator
-[7] https://github.com/RaulPPelaez/UAMMD/wiki/Interactor
+[5] https://github.com/RaulPPelaez/UAMMD/wiki/InputFile  
+[6] https://github.com/RaulPPelaez/UAMMD/wiki/Integrator  
+[7] https://github.com/RaulPPelaez/UAMMD/wiki/Interactor  
 
 
 
