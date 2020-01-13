@@ -13,6 +13,7 @@ Three bonded forces, AKA three body springs.
   Where i,j,k are the indices of the particles. BONDINFO can be any number of rows, as described by the BondedType AngularBondedForces is used with, see AngularBondedForces_ns::AngularBond for an example.  
   A bond type can be ParameterUpdatable.  
  ## USAGE:
+```c++
   //Choose a bond type
   using AngularBondType = AngularBondedForces_ns::AngularBond;
   using Angular = AngularBondedForces<AngularBondType>;
@@ -24,3 +25,4 @@ Three bonded forces, AKA three body springs.
   ...
   myIntegrator->addInteractor(abf);
   ...
+```
