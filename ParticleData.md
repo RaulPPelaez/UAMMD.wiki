@@ -1,60 +1,93 @@
- UAMMD modules will need to be provided with a reference to a ParticleData instance.  
+ Most UAMMD modules will need to be provided with a reference to a ParticleData instance.  
 
- ParticleData handles and stores all properties a particle can have. However they are only initialized when they are asked for the first time. It offers several ways to access these properties. See USAGE.  
+ ParticleData handles and stores all properties a particle can have (however, they are only initialized when they are asked for the first time). It offers several ways to access these properties. See USAGE.  
 
- ParticleData can change in size and periodically sorts the particles to increase spatial locality. This changes are announced using signals, so code using ParticleData should handle these events as needed.  
- You can subscribe to this signals by asking for them with get*Signal()  
-
- Entities using this class must take into account that the addresses of the properties and the order/number of the particles can change at any point. The former is solved by asking ParticleData for the address of a property each time it is going to be used, the latter are informed through signals so any needed computation can be performed.  
+ ParticleData can change the size of the properties, shuffle the particles indices or change the container of a particular property at any given time. The relevant changes are announced using signals, so code using ParticleData should handle these events as needed, see Connecting to a signal.  
 
 ##  CREATION:
 ```c++
   auto pd = make_shared<ParticleData>(numberParticles, system);
 ```
 Where system is a shared reference to an instance of System[1].  
+### Particle id assignation  
+When added each particle is assigned an unique id or name (which corresponds to its position in the underlying container just after ParticleData creation). At this moment one can access the position of particle with id=i at pos[i].  
+A reordering or some other internal processes may alter this fact, making the index of the particle with id=i not correspond to i anymore.   
+While the location of each particle in the internal containers might change, the particles ids (names) will always will never change.  
+The current ids are available through the property "Id" in ParticleData:  
+```c++
+auto index2id = pd->getId(access::location::cpu, access::mode::read);
+int someIndex=0;
+int nameOfParticleAtSomeIndex = index2id[someIndex];
+```
+The opposite indirection is also accessible through ParticleData. That is finding the current index of a certain particle through its id (name):
+ ```c++
+auto id2index = pd->getIndexArrayById(access::location::cpu);
+int someId=0;
+int indexOfParticleWithSomeId = id2index[someId];
+```
+Thrust offers a permutation_iterator that can be used to mask this behavior to access a certain property by either id or index:
+```c++
+auto positionWithArbitraryOrder = pd->getPos(access::location::cpu, access::mode::read);
+//Accessing particles when order is not important 
+int someIndex = 0;
+real4 positionOfParticleAtSomeIndex = pos[someIndex];
+auto index2id = pd->getId(access::location::cpu, access::mode::read);
+int idOfParticleAtSomeIndex = index2id[someIndex];
+//Accessing particles so index = name
+int someId = 0;
+auto id2Index = pd->getIndexArrayById(access::location::cpu);
+//Using a simple indirection
+real4 positionOfParticleWithSomeId = positionWithArbitraryOrder[id2index[someId]];
+//Using a permutation iterator
+auto positionOrderedById = thrust::make_permutation_iterator(positionWithArbitraryOrder, id2index);
+real4 positionOfParticleWithSomeId = positionOrderedById[someId];
+```
 
 ##  USAGE:
 
-  To get a certain property:  
-  
-  You can get a property both in GPU or CPU memory  
-  and must specify the kind of access (read, write, readwrite)  
- 
-  If the mode is set to write, the handle will gain exclusivity and no one else will be able to access it until it is released (the handle is deleted).   
-  You cannot write to an array that is currently being read.  
-  For this it is important to control the scope of the property handles.  
-
-  When added each particle is assigned an id, while the arrays containing the properties can change in order the particles ids will always be accessible and will never change. You can either ask ParticleData for an array with the id's of each particle in the current order (or even ask for an iterator that will mask this behavior).  
-  
+### Getting a handle get a certain property  
+You can access a property from GPU or CPU memory and must specify the kind of access (read, write, readwrite).  
 ```c++
-  //Get a handle to it
-  auto pos_handle = pd->getPos(access::location::cpu, access::mode::read);
-  //Get a raw memory pointer if needed
-  real4* pos_ptr = pos_handle.raw();
-  //To get the indices of particles in the original order (ordered by ID):
-  int * originalOrder = pd->getIndexArrayById(access::location::cpu);
-  //The particle that was added in the first index of the array would be: pos.raw()[originalOrder[0]];
-  //To get a property only if it has been asked for before (i.e if the mass has been set)
+  auto radius = pd->getRadius(access::location::gpu, access::mode::write);
+  thrust::fill(thrust::cuda::par, radius.begin(), radius.end(), 1.0); 
+  auto force = pd->getForce(access::location::cpu, access::mode::write);
+  std::fill(force.begin(), force.end(), real4());
+  auto id = pd->getId(access::location::cpu, access::mode::read); //It is not legal to write to ID, one can only read from it.
+  int* raw_id_property_pointer = id.raw();
+```
+If the mode is set to write, the handle will gain exclusivity and no one else will be able to access it until it is released (the handle is deleted).   
+UAMMD cannot write to a property that is currently being read and cannot read from a property that is currently being written to.   
+For this **it is important to control the scope of the property handles**.  
+Handles are compatible with std and thrust algorithms and can be considered c++ iterators for all porpoises.  
+
+### List of available properties
+
+The beginning of ParticleData.cuh contains a list of available per particle properties (such as positons, velocities, forces...).  
+ You can see a list of all the available ones and add more properties by appending to the macro [ALL_PROPERTIES_LIST](https://github.com/RaulPPelaez/UAMMD/blob/master/src/ParticleData/ParticleData.cuh#L106-L118).  
+A family of access functions will be autogenerated for each property inside this macro (such as get[Name] (), [Name]WrittenSignal(), ...).   
+
+ 
+## Advanced usage
+ParticleData allocates properties the first time they are requested. Sometimes one would like to know if a certain property has been previously requested to decide upon a fall back behavior.
+For example, one would like to use the mass of each particle for a certain algorithm. If mass has not been set for each particle independently one would like to assume that all particles have the same mass, equal to some default value. There are two ways to obtain this information:  
+```c++
+  bool isMassAllocated = pd->isMassAllocated();
   auto mass = pd->getMassIfAllocated(access::location::gpu, access::mode::read);
   //mass.raw() will be nullptr if mass has not been asked for before (either in GPU or CPU). 
   //Note that this call will never allocate the property
   ```
-###  CONNECT TO A SIGNAL:  
-  When the particles are reordered, or the number of them changes a signal will be thrown.  
-
-  In order to hear this signals a user class must subscribe to them, see this example class:  
+###  Signals
+ParticleData broadcasts a signal every time some internal processes undergo, such as a particle reordering or a resize.  
+One can subscribe to these signals like this:   
 ```c++
   class User{
     connection reorderConnection, numParticlesChangedConnection;
     public:
      User(std::shared_ptr<ParticleData> pd){
-       reorderConnection = pd->getReorderSignal()->
-         connect([this](){this->handle_reorder();});
-       numParticlesChangedConnection = pd->getNumParticlesChangedSignal()->
-         connect([this](int Nnew){this->handle_numChanged(Nnew);});
+       reorderConnection = pd->getReorderSignal()-> connect([this](){this->handle_reorder();});
+       numParticlesChangedConnection = pd->getNumParticlesChangedSignal()->connect([this](int Nnew){this->handle_numChanged(Nnew);});
      }
      ~User(){
-     //Remember to disconnect when the signal is not needed anymore!
        reorderConnection.disconnect();
        numParticlesChangedConnection.disconnect();
      }
@@ -68,19 +101,13 @@ Where system is a shared reference to an instance of System[1].
 ```
 Note that it is possible that a module does not need to track the specific order of the particles or do anything special when the number of them changes. See for example NbodyForces or PairForces. Actually, most of the time you will get away without needing to connect to the signals.  
 
-### LIST OF AVAILABLE SIGNALS
+#### List of available signals  
 
 ```  numParticlesChangedSignal() -> int``` : Triggered when the total number of particles changes  
 ```  reorderSignal() -> void``` : Triggered when the global sorting of particles changes  
-```  [PROPERTY]WrittenSignal() -> void```: Triggered when PROPERTY has been requested with the write or readwrite flag. Notice that the signal is emitted at requesting of the property, so the requester has writing rights. These are auto generated for all properties (pos, vel, mass...) .
-
-### LIST OF AVAILABLE PROPERTIES
-
-The beginning of ParticleData.cuh contains a list of available per particle properties (such as positons, velocities, forces...).  
- You can see a list of all the available ones and add more properties by appending to the macro [ALL_PROPERTIES_LIST](https://github.com/RaulPPelaez/UAMMD/blob/master/src/ParticleData/ParticleData.cuh#L106-L118).  
-A family of access functions will be autogenerated for each property inside this macro (such as get[Name] (), [Name]WrittenSignal(), ...).   
+```  [PROPERTY]WrittenSignal() -> void```: Triggered when PROPERTY has been requested with the write or readwrite flag. Notice that the signal is emitted at requesting of the property, so the requester has writing rights. These are auto generated for all properties (pos, vel, mass...) . One should use this callback merely for setting a flag for later work.  
 
 
-### References:
 
-[1] https://github.com/RaulPPelaez/UAMMD/wiki/System
+### References:  
+[1] https://github.com/RaulPPelaez/UAMMD/wiki/System  
