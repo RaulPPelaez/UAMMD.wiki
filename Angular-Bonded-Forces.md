@@ -65,3 +65,7 @@ Note that a bond potential can be ParameterUpdatable[1].
 
     };    
 ```  
+
+### References  
+
+[1] https://github.com/RaulPPelaez/UAMMD/wiki/Parameter-Updatable  
