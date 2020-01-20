@@ -32,9 +32,8 @@ __device__ real2 operator()(real k2, real a){
 ```
 The spreading/interpolation is currently done via a Gaussian kernel, but any kernel might be chosen in BDHI_quasi2D.cuh.  
 
-## USAGE:
-
-    Create the module as any other integrator with the following parameters:
+## USAGE:  
+Create the module as any other integrator with the following parameters:  
 ```c++
     auto sys = make_shared<System>();
     auto pd = make_shared<ParticleData>(N,sys);
@@ -63,5 +62,6 @@ The spreading/interpolation is currently done via a Gaussian kernel, but any ker
 
 ```
 
-References:
-[1] Hydrodynamic fluctuations in quasi-two dimensional diffusion. Raul P. Pelaez, et. al. JSTAT 2018
+### References:  
+
+[1] Hydrodynamic fluctuations in quasi-two dimensional diffusion. Raul P. Pelaez, et. al. JSTAT 2018  
