@@ -26,3 +26,42 @@ Three bonded forces, AKA three body springs.
   myIntegrator->addInteractor(abf);
   ...
 ```
+## Defining a new bond potential  
+You can take the default bond potential in AngularBondedForces.cuh, copy it and modify it with your own special interaction.  
+Note that a bond potential can be ParameterUpdatable[1].  
+
+```c++
+   struct MyAngularBond{ //: public ParameterUpdatable {
+      Box box;
+      MyAngularBond(Box box): box(box){}
+      struct BondInfo{
+	real ang0, k;
+      };
+
+ //   void updateSimulationTime(real newt){
+//      This function will be called at the beginning of each step if this struct inherits ParameterUpdatable.
+//    }
+
+      inline __device__ real3 force(int i, int j, int k,
+				    int bond_index,
+				    real3 posi,
+				    real3 posj,
+				    real3 posk,
+				    BondInfo bond_info){
+	//const real ang0 = bond_info.ang0;
+	//const real kspring = bond_info.k;
+        //Your force goes here
+        //bond_index can be either i,j or k depending on the current particle being computed.
+        //i,j,k and bond_index are indices of the different particles in the current order in ParticleData
+        //If you need particle id (names, indices in the original order) instead you have to transform it with a pointer to "id" provided by ParticleData, original_index_i = index2id[i].
+        return real3();
+      }
+
+      static BondInfo readBond(std::istream &in){
+	BondInfo bi;
+	in>>bi.k>>bi.ang0;
+	return bi;
+      }
+
+    };    
+```  
