@@ -16,13 +16,14 @@ nbonds
 ##  USAGE:  
 ```c++
   //Choose a bond type
-  using TorsionalBondType = TorsionalBondedForces_ns::TorsionalBond;
-  using Torsional = TorsionalBondedForces<TorsionalBondType>;
+  using Potential = TorsionalBondedForces_ns::TorsionalBond;
+  using Torsional = TorsionalBondedForces<Potential>;
   //TorsionalBond needs a simulation box
   Box box(128);
+  auto pot = make_shared<Potential>(box);
   Torsional::Parameters ang_params;
   ang_params.readFile = "torsional.bonds";
-  auto abf = make_shared<Torsional>(pd, sys, ang_params, TorsionalBondType(box));
+  auto abf = make_shared<Torsional>(pd, sys, ang_params, pot);
   ...
   myIntegrator->addInteractor(abf);
 ```
