@@ -14,11 +14,10 @@ BondedForces is created like any other Interactor module in the input file[2] an
 BondedForces needs a potential functor[3] with the information of what to do with a given bond, i.e the potential. The minimum is how to compute the force and energy and how to read a bond. But it can also be ParameterUpdatable[5]. See below for an example.
 
 
-There are three types of bonds:  
+There are two types of bonds:  
 
    - particle-particle Bonds (BondedForces)  
    - particle-point Bonds (Fixed Point) (BondedForces)  
-   - particle-particle-particle bonds (AngularBondedForces)  
 
 
 **The format of the input file is the following**, just give a list of bonds, the order doesnt matter as long as no bond is repeated:  
@@ -33,9 +32,6 @@ There are three types of bonds:
 ```
 Where i,j are the indices of the particles. BONDINFO can be any number of rows, as described by the bond functor BondedForces is used with. For example, in BondedType::Harmonic BONDINFO must be "k r0", meaning that the file needs 4 columns for particle-particle bonds.    
 
-In the case of AngularBondedforces i j k are needed instead of i j. The order doesnt matter, but j must always be the central particle.  
-
-
 Note that a **particle pair has to be added only once**. So if particles 0 and 1 are bonded, only the line 0 1 k r0 (or 1 0 k r0) is needed.  
   
 
@@ -44,7 +40,7 @@ Note that a **particle pair has to be added only once**. So if particles 0 and 1
 **NbondsFixedPoint** is the number of particle-point bonds. This bonds will joint a particle with the point xyz.
 
 
-There are three default implemented potential functors, Harmonic, HarmonicPBC and FENE. You can use Harmonic as a template for new bond forces. See Interactor/BondedForces.cuh for more info.  
+There are several built in implemented potential functors, Harmonic, HarmonicPBC and FENE. You can use Harmonic as a template for new bond forces. See Interactor/BondedForces.cuh for more info.  
 
 ## Defining a new bond potential  
 
