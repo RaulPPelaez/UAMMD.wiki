@@ -18,6 +18,7 @@ Alternatively you can use the InputFile[4] class, which is a simple parser that 
 
 Additionally some options are built in:   
   * --device X : UAMMD will run in the GPU with number X.   
+  * --increase_print_limit X : CUDA's printf limit will be increased to X. 
 
 ***   
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Compiling-UAMMD   
