@@ -1,7 +1,7 @@
 # Frequently Asked Questions
 ### 1. [How can I access the different properties of each particle?](https://github.com/RaulPPelaez/UAMMD/wiki/_new#how-can-i-access-the-different-properties-of-each-particle)
 ### 2. [How can I perform a simple Brownian Dynamics simulation?](https://github.com/RaulPPelaez/UAMMD/wiki/_new#how-can-i-access-the-different-properties-of-each-particle)  
-### 3. [What is all this particle reordering thing?](https://github.com/RaulPPelaez/UAMMD/wiki/_new#how-can-i-access-the-different-properties-of-each-particle)
+### 3. [What is all this particle reordering thing?](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ#what-is-all-this-particle-reordering-thing)
 -----
 ### How can I access the different properties of each particle?  
 The information about each particle is handled by the ParticleData[1] class, every UAMMD module needs a pointer to an instance of these class, which is typically created early in the simulation code[2].  
