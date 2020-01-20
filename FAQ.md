@@ -46,4 +46,6 @@ int main(int argc, char *argv[]){
 ```
 -------
 ### What is all this particle reordering thing?  
-UAMMD might decide to sort the particles to increase the spatial locality of the data in memory. This causes particles to loose its initial  
+UAMMD might decide to sort the particles to increase the spatial locality of the data in memory. This causes particles to loose its initial indexing. This initial index of a particle is referred to as its id or name.  
+The user can always keep track of particles via their id if needed, ParticleData is in charge of this[1].  
+[1] https://github.com/RaulPPelaez/UAMMD/wiki/ParticleData#particle-id-assignation
