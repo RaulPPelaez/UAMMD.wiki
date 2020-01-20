@@ -26,3 +26,44 @@ nbonds
   ...
   myIntegrator->addInteractor(abf);
 ```
+
+```c++
+  struct MyTorsionalBond{ //: public ParameterUpdatable {
+      Box box;
+      MyTorsionalBond(Box box): box(box){}
+      struct BondInfo{
+	real ang0, k;
+      };
+
+ //   void updateSimulationTime(real newt){
+//      This function will be called at the beginning of each step if this struct inherits ParameterUpdatable.
+//    }
+
+      inline __device__ real3 force(int i, int j, int k, int l,
+				    int bond_index,
+				    real3 posi,
+				    real3 posj,
+				    real3 posk,
+                                    real3 posl,
+				    BondInfo bond_info){
+	//const real ang0 = bond_info.ang0;
+	//const real kspring = bond_info.k;
+        //Your force goes here
+        //bond_index can be either i,j,k or l depending on the current particle being computed.
+        //i,j,k,l and bond_index are indices of the different particles in the current order in ParticleData
+        //If you need particle id (names, indices in the original order) instead you have to transform it with a pointer to "id" provided by ParticleData, original_index_i = index2id[i].
+        return real3();
+      }
+
+      static BondInfo readBond(std::istream &in){
+	BondInfo bi;
+	in>>bi.k>>bi.ang0;
+	return bi;
+      }
+
+    }; 
+```
+
+### References  
+
+[1] https://github.com/RaulPPelaez/UAMMD/wiki/Parameter-Updatable  
