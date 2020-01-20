@@ -2,9 +2,9 @@ Quasi2D Integrator. This module encodes the algorithm described in [1].
 
 This integrator solves the Brownian Dynamics with Hydrodynamic interactions equation where particles are restricted to move in a 2D environment.  
 The hydrodynamic kernel is free to choose as a kernel argument, mainly:  
- 1- True2D  -> Pure 2D hydrodynamics, using the 2D FCM kernel (just 3D with z=0)  
- 2- Quasi2D -> 3D hydrodynamics acting on 2D particles. 3D FCM kernel integrated in z.  
- 3- Saffman -> Saffman hydrodynamic kernel.  
+ 1- **True2D**  -> Pure 2D hydrodynamics, using the 2D FCM kernel (just 3D with z=0)  
+ 2- **Quasi2D** -> 3D hydrodynamics acting on 2D particles. 3D FCM kernel integrated in z.  
+ 3- **Saffman** -> Saffman hydrodynamic kernel.  
 
 Any hydrodynamic kernel can be provided as a functor with the following prototype (i.e for True2D):  
 
