@@ -26,7 +26,9 @@ nbonds
   ...
   myIntegrator->addInteractor(abf);
 ```
-
+## Defining a new bond potential  
+You can take the default bond potential in TorsionalBondedForces.cuh, copy it and modify it with your own special interaction.
+Note that a bond potential can be ParameterUpdatable[1].
 ```c++
   struct MyTorsionalBond{ //: public ParameterUpdatable {
       Box box;
