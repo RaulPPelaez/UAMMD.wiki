@@ -12,7 +12,7 @@ Where system is a shared reference to an instance of System[1].
 ### Particle id assignation  
 When added each particle is assigned an unique id or name (which corresponds to its position in the underlying container just after ParticleData creation). At this moment one can access the position of particle with id=i at pos[i].  
 A reordering or some other internal processes may alter this fact, making the index of the particle with id=i not correspond to i anymore.   
-While the location of each particle in the internal containers might change, the particles ids (names) will always will never change.  
+While the location of each particle in the internal containers might change, the particles ids (names) will never change.  
 The current ids are available through the property "Id" in ParticleData:  
 ```c++
 auto index2id = pd->getId(access::location::cpu, access::mode::read);
