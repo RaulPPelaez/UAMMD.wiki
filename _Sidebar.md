@@ -1,3 +1,4 @@
+* ## [FAQ](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ)  
 * ## Usage  
   **1.** [Compiling UAMMD](https://github.com/RaulPPelaez/UAMMD/wiki/Compiling-UAMMD)  
   **2.** [Simulation file](https://github.com/RaulPPelaez/UAMMD/wiki/Simulation-File)  
