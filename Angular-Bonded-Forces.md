@@ -15,13 +15,14 @@ Three bonded forces, AKA three body springs.
  ## USAGE:
 ```c++
   //Choose a bond type
-  using AngularBondType = AngularBondedForces_ns::AngularBond;
-  using Angular = AngularBondedForces<AngularBondType>;
+  using Potential = AngularBondedForces_ns::AngularBond;
+  using Angular = AngularBondedForces<Potential>;
   //AngularBond needs a simulation box
   Box box(128);
+  auto pot = make_shared<Potential>(box);
   Angular::Parameters ang_params;
   ang_params.readFile = "angular.bonds";
-  auto abf = make_shared<Angular>(pd, sys, ang_params, AngularBondType(box));
+  auto abf = make_shared<Angular>(pd, sys, ang_params, pot);
   ...
   myIntegrator->addInteractor(abf);
   ...
