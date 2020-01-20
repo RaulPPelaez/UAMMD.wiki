@@ -76,7 +76,14 @@ For example, one would like to use the mass of each particle for a certain algor
   //mass.raw() will be nullptr if mass has not been asked for before (either in GPU or CPU). 
   //Note that this call will never allocate the property
   ```
-###  Signals
+### Triggering a sorting
+ParticleData can sort the particles to increase spatial locality of the data, which might be beneficial for some algorithms.
+To force a sorting:
+```c++
+pd->sortParticles();
+```
+
+### Signals
 ParticleData broadcasts a signal every time some internal processes undergo, such as a particle reordering or a resize.  
 One can subscribe to these signals like this:   
 ```c++
