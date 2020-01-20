@@ -39,6 +39,7 @@ time += dt;
 for(auto inte: interactors) inte->updateSimulationTime(time); 
 //Now all its interactors have been informed of the new simulation time. Some will do something with this information, some will just ignore the function call (actually the function call will be optimized away altogether), which is the default behavior.   
 ```
+Integrators will call update* on its Interactors with every parameter that changes during the course of the simulation. That means that, among other things, the first thing happening at each step will typically be a call to updateSimulationTime() for each interactor.   
 
 ### ADVANCED USAGE  
 Sometimes a certain User class may not be ParameterUpdatable itself, but would rather pass the ParameterUpdatable behavior to a member. In this case User will be a ParameterUpdatableDelegate. From the outside the User class will appear to be ParameterUpdatable, but the functionality will be redirected to a certain member.   
