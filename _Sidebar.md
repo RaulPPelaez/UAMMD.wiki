@@ -29,7 +29,8 @@
     - **SPH** [Smoothed Particle Hydrodynamics](https://github.com/RaulPPelaez/UAMMD/wiki/SPH)  
     - **Hydrodynamics**  
          **1.** [ICM](https://github.com/RaulPPelaez/UAMMD/wiki/ICM) Inertial Coupling Method.   
-         **2.** [FIB](https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-FIB) Fluctuating Immerse Boundary.  
+         **2.** [FIB](https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-FIB) Fluctuating Immerse Boundary. 
+         **3.** [Quasi2D](https://github.com/RaulPPelaez/UAMMD/wiki/Quasi2D) Quasi2D hydrodynamics  
 * ## Submodules  
   **1.** [Neighbour Lists](https://github.com/RaulPPelaez/UAMMD/wiki/Neighbour-List)  
 ---  
