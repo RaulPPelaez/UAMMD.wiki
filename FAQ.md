@@ -2,9 +2,9 @@
 ### 1. [How can I access the different properties of each particle?](https://github.com/RaulPPelaez/UAMMD/wiki/_new#how-can-i-access-the-different-properties-of-each-particle)  
 ### 2. [How can I perform a simple Brownian Dynamics simulation?](https://github.com/RaulPPelaez/UAMMD/wiki/_new#how-can-i-access-the-different-properties-of-each-particle)  
 ### 3. [What is all this particle reordering thing?](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ#what-is-all-this-particle-reordering-thing)  
-### 4. [Why are the "force" container elements of type real4?](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/_edit#why-are-the-force-container-elements-of-type-real4)  
-### 5. [I need particles to have the X property not provided by UAMMD](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/_edit#i-need-particles-to-have-the-x-property-not-provided-by-uammd)  
-### 6. [How do I use a neighbour list?](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/_edit#how-do-i-use-a-neighbour-list)  
+### 4. [Why are the "force" container elements of type real4?](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/#why-are-the-force-container-elements-of-type-real4)  
+### 5. [I need particles to have the X property not provided by UAMMD](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/#i-need-particles-to-have-the-x-property-not-provided-by-uammd)  
+### 6. [How do I use a neighbour list?](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/#how-do-i-use-a-neighbour-list)  
 ***
 
 
