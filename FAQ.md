@@ -1,8 +1,12 @@
 # Frequently Asked Questions
-### 1. [How can I access the different properties of each particle?](https://github.com/RaulPPelaez/UAMMD/wiki/_new#how-can-i-access-the-different-properties-of-each-particle)
+### 1. [How can I access the different properties of each particle?](https://github.com/RaulPPelaez/UAMMD/wiki/_new#how-can-i-access-the-different-properties-of-each-particle)  
 ### 2. [How can I perform a simple Brownian Dynamics simulation?](https://github.com/RaulPPelaez/UAMMD/wiki/_new#how-can-i-access-the-different-properties-of-each-particle)  
-### 3. [What is all this particle reordering thing?](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ#what-is-all-this-particle-reordering-thing)
------
+### 3. [What is all this particle reordering thing?](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ#what-is-all-this-particle-reordering-thing)  
+### 4. [Why are the "force" container elements of type real4?](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/_edit#why-are-the-force-container-elements-of-type-real4)  
+### 5. [I need particles to have the X property not provided by UAMMD](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/_edit#i-need-particles-to-have-the-x-property-not-provided-by-uammd)  
+***
+
+
 ### How can I access the different properties of each particle?  
 The information about each particle is handled by the ParticleData[1] class, every UAMMD module needs a pointer to an instance of these class, which is typically created early in the simulation code[2].  
 ParticleData provides an interface allowing to read and or modify the properties of each individual particle such as the position, force, mass... Refer to [1] for more information on how to do this.  
@@ -44,8 +48,26 @@ int main(int argc, char *argv[]){
   return 0;
 }
 ```
--------
-### What is all this particle reordering thing?  
+-------  
+
+### What is all this particle reordering thing?    
+
 UAMMD might decide to sort the particles to increase the spatial locality of the data in memory. This causes particles to loose its initial indexing. This initial index of a particle is referred to as its id or name.  
 The user can always keep track of particles via their id if needed, ParticleData is in charge of this[1].  
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/ParticleData#particle-id-assignation
+-------  
+
+### Why are the "force" container elements of type real4?  
+
+Originally it was designed this way for the performance befits of this type in the CUDA architecture as opposed to float3. The fourth element is currently unused by UAMMD, although some modules might set it to zero when summing their force contributions. You might be able to use it for your purpose, but keep in mind that it is not guaranteed to be untouched by UAMMD.  
+If you need a new per particle property you should append it to ALL_PROPERTIES_LIST in ParticleData[1] as explained [here](https://github.com/RaulPPelaez/UAMMD/wiki/ParticleData#list-of-available-properties).  
+[1] https://github.com/RaulPPelaez/UAMMD/wiki/ParticleData  
+--------
+
+### I need particles to have the X property not provided by UAMMD  
+
+Say you implement a new Integrator which needs a currently not present property of a particle, for example the torque. You might just treat this as an internal implementation detail of your Integrator and be done with it. But now you realize that this new Interactor you are writing also needs the same torque to compute the force/energy. The UAMMD way to do this would be to add the property "torque" to ParticleData as described [here](https://github.com/RaulPPelaez/UAMMD/wiki/ParticleData#list-of-available-properties).  
+By doing so, a family of functions will be auto generated to allow access to the new property "torque". These are, among others described in [1], getTorque(), isTorqueAllocated(), etc.  
+Now you can write to pd->getTorque() in your Integrator and make use of it in your Interactor through the UAMMD provided interface.  
+[1] https://github.com/RaulPPelaez/UAMMD/wiki/ParticleData  
+-------
