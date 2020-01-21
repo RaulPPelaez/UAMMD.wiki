@@ -150,7 +150,8 @@ int main(){
   Box box(boxSize);
   nl.updateNeighbourList(box, cutoffDistance, st);
   thrust::device_vector<int> perParticleNeighbourCounter(numberParticles);
-  auto neighbourCounter = NeighbourCounter(thrust::raw_pointer_cast(perParticleNeighbourCounter.data()));
+  thrust::fill(perParticleNeighbourCounter.begin(), perParticleNeighbourCounter.end(), 0);
+  NeighbourCounter neighbourCounter(thrust::raw_pointer_cast(perParticleNeighbourCounter.data()));
   nl.transverse(neighbourCounter, st);
   int numberOfNeighboursOfTheFirstParticle = perParticleNeighbourCounter[0];
   std::cerr<<"Number of neighbours of particle i=0: "<<numberOfNeighboursOfTheFirstParticle<<std::endl;
