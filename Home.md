@@ -10,6 +10,6 @@ For information about a particular module, see its wiki page. You will find the 
 ---
 
 If this is the first time you encounter UAMMD and want a quick start guide check the examples folder in the repo, each example has a header with some explanations and you should be able to easily adapt the Makefile if necesary.  
-Look in [Compiling UAMMD](https://github.com/RaulPPelaez/UAMMD/wiki/Compiling-UAMMD) if the Makefile gives you troubles.  
+Look in [Compiling UAMMD](https://github.com/RaulPPelaez/UAMMD/wiki/Compiling-UAMMD) if the Makefile gives you troubles. The FAQ is also a good source of knowledge.  
 
 UAMMD is a header only framework and it is mostly self contained in terms of dependencies so compilation should not be too troubling.  
