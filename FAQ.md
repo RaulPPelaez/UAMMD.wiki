@@ -5,6 +5,7 @@
 ### 4. [Why are the "force" container elements of type real4?](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/#why-are-the-force-container-elements-of-type-real4)  
 ### 5. [I need particles to have the X property not provided by UAMMD](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/#i-need-particles-to-have-the-x-property-not-provided-by-uammd)  
 ### 6. [How do I use a neighbour list?](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/#how-do-i-use-a-neighbour-list)  
+### 7. [My Interactor needs to know when some state variable changes (temperature, simulation time, box size...)](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/#my-interactor-needs-to-know-when-some-state-variable-changes-temperature-simulation-time-box-size)  
 ***
 
 
@@ -162,5 +163,12 @@ There are other ways to get use a neighbour list besides a Transverser. Mainly y
 
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Neighbour-List  
 [2] https://github.com/RaulPPelaez/UAMMD/wiki/List-Transverser  
+
+-----
+
+### My Interactor needs to know when some state variable changes (temperature, simulation time, box size...)
+Use the ParameterUpdatable[1] interface. Inheriting from Interactor will automatically inherit this capability and Integrators assume their Interactors need to be aware of any state variable they change, including the current simulation time (which is updated each time step).  
+
+[1] https://github.com/RaulPPelaez/UAMMD/wiki/Parameter-Updatable
 
 -----
