@@ -8,8 +8,18 @@
 
 
 ### How can I access the different properties of each particle?  
-The information about each particle is handled by the ParticleData[1] class, every UAMMD module needs a pointer to an instance of these class, which is typically created early in the simulation code[2].  
+The information about each particle is handled by the ParticleData[1] class, every UAMMD module needs a pointer to an instance of these class, which is typically created early in the simulation code[2]. This means you will usually have access to a ParticleData instance, usually called "pd".  
 ParticleData provides an interface allowing to read and or modify the properties of each individual particle such as the position, force, mass... Refer to [1] for more information on how to do this.  
+Here is some copy-pastable example:  
+```c++
+//In a place where you have access to a ParticleData instance:
+//std::shared_ptr<ParticleData> pd;
+//Get a handle to particle positions, accesible from the cpu with the intention of reading its contents (no modification allowed):
+auto pos = pd->getPos(access::location::cpu, access::mode::read);
+//Get the particle masses for writing from the gpu:
+auto mass = pd->getMass(access::location::gpu, access::mode::write);
+```
+**Do not store these handles**, request them every time you need them and destroy them as soon as possible. Requesting a handle takes ownership of the property during the lifetime of the handle, so UAMMD is not allowed to use it while it exists. See [1] for more details.
 #### References:  
  [1]  https://github.com/RaulPPelaez/UAMMD/wiki/ParticleData  
  [2]  https://github.com/RaulPPelaez/UAMMD/wiki/Simulation-File  
@@ -55,6 +65,7 @@ int main(int argc, char *argv[]){
 UAMMD might decide to sort the particles to increase the spatial locality of the data in memory. This causes particles to loose its initial indexing. This initial index of a particle is referred to as its id or name.  
 The user can always keep track of particles via their id if needed, ParticleData is in charge of this[1].  
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/ParticleData#particle-id-assignation
+
 -------  
 
 ### Why are the "force" container elements of type real4?  
@@ -62,12 +73,17 @@ The user can always keep track of particles via their id if needed, ParticleData
 Originally it was designed this way for the performance befits of this type in the CUDA architecture as opposed to float3. The fourth element is currently unused by UAMMD, although some modules might set it to zero when summing their force contributions. You might be able to use it for your purpose, but keep in mind that it is not guaranteed to be untouched by UAMMD.  
 If you need a new per particle property you should append it to ALL_PROPERTIES_LIST in ParticleData[1] as explained [here](https://github.com/RaulPPelaez/UAMMD/wiki/ParticleData#list-of-available-properties).  
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/ParticleData  
+
 --------
 
 ### I need particles to have the X property not provided by UAMMD  
 
-Say you implement a new Integrator which needs a currently not present property of a particle, for example the torque. You might just treat this as an internal implementation detail of your Integrator and be done with it. But now you realize that this new Interactor you are writing also needs the same torque to compute the force/energy. The UAMMD way to do this would be to add the property "torque" to ParticleData as described [here](https://github.com/RaulPPelaez/UAMMD/wiki/ParticleData#list-of-available-properties).  
+Say you implement a new Integrator which needs a currently not present property of a particle, for example the torque. You might just treat this as an internal implementation detail of your Integrator and be done with it. But now you realize that this new Interactor you are writing also needs the same torque to compute the force/energy.  
+
+The UAMMD way to do this would be to add the property "torque" to ParticleData as described [here](https://github.com/RaulPPelaez/UAMMD/wiki/ParticleData#list-of-available-properties).  
 By doing so, a family of functions will be auto generated to allow access to the new property "torque". These are, among others described in [1], getTorque(), isTorqueAllocated(), etc.  
 Now you can write to pd->getTorque() in your Integrator and make use of it in your Interactor through the UAMMD provided interface.  
+Adding new properties is not expected to have a negative performance impact, and no memory will be wasted when the property is unused so do not fear adding new properties to this list.   
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/ParticleData  
+
 -------
