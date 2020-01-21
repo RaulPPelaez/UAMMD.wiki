@@ -4,6 +4,7 @@
 ### 3. [What is all this particle reordering thing?](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ#what-is-all-this-particle-reordering-thing)  
 ### 4. [Why are the "force" container elements of type real4?](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/_edit#why-are-the-force-container-elements-of-type-real4)  
 ### 5. [I need particles to have the X property not provided by UAMMD](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/_edit#i-need-particles-to-have-the-x-property-not-provided-by-uammd)  
+### 6. [How do I use a neighbour list?](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/_edit#how-do-i-use-a-neighbour-list)  
 ***
 
 
@@ -86,4 +87,79 @@ Now you can write to pd->getTorque() in your Integrator and make use of it in yo
 Adding new properties is not expected to have a negative performance impact, and no memory will be wasted when the property is unused so do not fear adding new properties to this list.   
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/ParticleData  
 
--------
+
+--------
+
+### How do I use a neighbour list?
+
+You can find the workings of UAMMD's neighbour lists in [1].
+UAMMD offers several ways to interface with a neighbour list. The prefered way is to use a so-called "Transverser" [2]. This structure provides the building blocks for a very generic computation using a neighbour list, in the below example you have a simple "neighbour counter" you can adapt.  
+
+Here you have some copy pastable example on how to use a CellList (although any NeighbourList will behave the same).
+```c++
+#include"uammd.cuh"
+#include"Interactor/NeighbourList/CellList.cuh"
+#include<thrust/device_vector.h>
+using namespace uammd;
+struct NeighbourCounter{
+  struct Info{
+    real3 nothingUseful;
+  };
+  
+  struct returnInfo{
+    int quantity;
+  };
+  
+  NeighbourCounter(int* perParticleNeighbourCounter):
+    perParticleNeighbourCounter(perParticleNeighbourCounter){}
+
+  inline __device__ returnInfo zero(){ return {make_real3(0)};}
+   
+  inline __device__ Info getInfo(int pi){
+    real3 somePerParticleQuantity = real3();
+    Info info;
+    info.nothingUseful = somePerParticleQuantity;
+    return info;
+  }
+  
+  inline __device__ returnInfo compute(real4 position_i, real4 position_j, Info infoi, Info infoj){
+    int iJustCountANeighbour = 1;
+    return {iJustCountANeighbour};
+  }
+  
+  inline __device__ void accumulate(returnInfo &total, const returnInfo &current){
+    total.quantity += current.quantity; 
+  }
+  
+  inline __device__ void set(uint pi, returnInfo total){
+    perParticleNeighbourCounter[pi] = total.quantity;
+  }
+private:
+  int* perParticleNeighbourCounter;
+};
+
+int main(){
+  int numberParticles = 16384;
+  real boxSize = 128;
+  real cutOffDistance = 2.5;
+  auto sys = std::make_shared<System>();
+  auto pd = std::make_shared<ParticleData>(sys, numberParticles);
+  //... Initialization of positions, etc would go here
+  auto nl = std::make_shared<CellList>(pd, sys);
+  cudaStream_t st = 0;
+  Box box(boxSize);
+  nl.updateNeighbourList(box, cutoffDistance, st);
+  thrust::device_vector<int> perParticleNeighbourCounter(numberParticles);
+  auto neighbourCounter = NeighbourCounter(thrust::raw_pointer_cast(perParticleNeighbourCounter.data()));
+  nl.transverse(neighbourCounter, st);
+  int numberOfNeighboursOfTheFirstParticle = perParticleNeighbourCounter[0];
+  std::cerr<<"Number of neighbours of particle i=0: "<<numberOfNeighboursOfTheFirstParticle<<std::endl;
+  return 0;
+}
+```
+There are other ways to get use a neighbour list besides a Transverser. Mainly you can call ```getNeighbourList()``` to get linear arrays with the information of neighbours or you can use the [NeighbourListIterator](https://github.com/RaulPPelaez/UAMMD/blob/development/examples/NeighbourListIterator.cu) interface (which is usually the fastest and CellList internally uses).  
+
+[1] https://github.com/RaulPPelaez/UAMMD/wiki/Neighbour-List  
+[2] https://github.com/RaulPPelaez/UAMMD/wiki/List-Transverser  
+
+-----
