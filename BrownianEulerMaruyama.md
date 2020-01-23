@@ -23,10 +23,11 @@ The following parameters are available in BD::EulerMaruyama::Parameters:
   * ```std::vector<real3> K``` Shear matrix where K[0] = {Kxx, Kxy, Kxz}, ... Defaults to 0
   * ```real temperature``` Temperature of the solvent
   * ```real viscosity``` Viscosity of the solvent
-  * ```real hydrodynamicRadius``` Hydrodynamic radius of the particles (same for all particles)
+  * ```real hydrodynamicRadius``` Hydrodynamic radius of the particles (same for all particles)*
   * ```real dt```  Time step
-  * ```bool is2D = false``` Set to true if the system is 2D
+  * ```bool is2D = false``` Set to true if the system is 2D  
 
+* If this parameter is not provided, the module will try to use the particle's radius as the hydrodynamic radius of each particle. If particle radius has not been allocated prior construction of EulerMaruyama it will fail.  
 ## EXAMPLE  
 
 ```c++
