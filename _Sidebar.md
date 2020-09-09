@@ -58,6 +58,7 @@
   **4.** [Tests](https://github.com/RaulPPelaez/UAMMD/wiki/Tests)  
   **5.** [Allocator](https://github.com/RaulPPelaez/UAMMD/wiki/Allocator)  
   **6.** [Temporary memory](https://github.com/RaulPPelaez/UAMMD/wiki/Temporary-memory)  
+  **7.** [Immersed Boundary (IBM)](https://github.com/RaulPPelaez/UAMMD/wiki/IBM)
 ---  
 * ## Visualization  
   **1.** [Superpunto](https://github.com/RaulPPelaez/superpunto/tree/SDL_OGL45)  
