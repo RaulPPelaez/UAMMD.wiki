@@ -18,7 +18,7 @@ The simplest algorithm, described in [6]. Advances the simulation with the follo
 This algorithm has a convergence scaling of 1/2 (dt^0.5).  
 Given the other alternatives which yield better accuracy with the same cost this solver should be used sparingly.  
 ### MidPoint 
-A two step explicit midpoint predictor-corrector scheme (described in [3]). It has a convergence scaling of dt^4 at the expense of having twice the cost of a single step method, as it requires to evaluate forces twice per update.  
+A two step explicit midpoint predictor-corrector scheme (described in [3]). It has a convergence scaling of dt^4 at the expense of having twice the cost of a single step method, as it requires to evaluate forces twice per update. Noise has to be remembered as well but in practice it is just regenerated instead of stored.  
 MidPoint updates the simulation with the following rule:  
 
    X[t+dt/2] = X[t] + 0.5*dt(K·X[t]+M·F[t]) + sqrt(Tdt)·dW1·B  
@@ -27,14 +27,15 @@ MidPoint updates the simulation with the following rule:
 This algorithm, described in [4], uses the forces from the previous step to improve the prediction for the next. It incurs the overhead of storing the previous forces but its computational cost is marginally larger than EulerMaruyama. This algorithm mixes a first order method for the noise with a second order method for the force. It yields better accuracy than EulerMaruyama, although this comes from experience since as of the time of writing no formal work has been done on its weak accuracy.  
 AdamsBashforth updates the simulation with the following rule:   
 
-  X[t+dt]   = X[t] + dt*(K·X[t] + 1.5*M·F[t] - 0.5*M·F[t-dt]) + sqrt(2Tdt)·B·dW      
-    
+  X[t+dt]   = X[t] + dt*(K·X[t] + 1.5*M·F[t] - 0.5*M·F[t-dt]) + sqrt(2Tdt)·B·dW       
+### Leimkuhler  
+Described in [5] (see eq.45). While also a first order method it seems to yield better accuracy than AB and EM. I am not aware of any formal studies of its accuracy.  
+The update rule is very similar to EM but uses noise from two steps (which are generated each time instead of stored):  
+     X[t+dt] = X[t] + dt(K·X[t]+M·F[t]) + sqrt(0.5*Tdt)·B·(dW[t] + dW[t-dt])  
+
 ## USAGE  
 Use it as any other integrator module.  
-
-BD::EulerMaruyama
-
-The following parameters are available in BD::EulerMaruyama::Parameters:
+The following parameters are available:  
 
   * ```std::vector<real3> K``` Shear matrix where K[0] = {Kxx, Kxy, Kxz}, ... Defaults to 0
   * ```real temperature``` Temperature of the solvent
@@ -51,8 +52,11 @@ The following parameters are available in BD::EulerMaruyama::Parameters:
 using namespace uammd;
 int main(int argc, char *argv[]){
 ...
+//Choose the method
 using BD = BD::EulerMaruyama;
-
+//using BD = BD::MidPoint;
+//using BD = BD::AdamsBashforth;
+//using BD = BD::Leimkuhler;
 BD::Parameters par;
 par.temperature=1;
 par.viscosity=1;
