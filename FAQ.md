@@ -182,7 +182,7 @@ You would achieve this by creating a ParticleGroup[1] containing only the type 0
 auto sys = make_shared<System>(argc, argv);
 auto pd = make_shared<ParticleData>(sys, N);
 //There are several selectors available and you can easily create new ones.
-auto pg = make_shared<ParticleGroup>(pd, sys, particle_selector::Type(0), "Type 0");
+auto pg = make_shared<ParticleGroup>(particle_selector::Type(0), pd, sys, "Type 0");
 //Only particles in group pg will exist for extf
 auto wall =...
 auto extf = make_shared<ExternalForces<MyWall>>(pd, pg, sys, wall);
