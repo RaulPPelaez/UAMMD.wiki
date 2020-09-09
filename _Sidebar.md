@@ -19,8 +19,7 @@
     - **MD**  (Molecular Dynamics)  
        **1.** [VerletNVT](https://github.com/RaulPPelaez/UAMMD/wiki/VerletNVT)  
        **2.** [VerletNVE](https://github.com/RaulPPelaez/UAMMD/wiki/VerletNVE)  
-    - **BD**  (Brownian Dynamics)   
-         **1.** [EulerMaruyama](https://github.com/RaulPPelaez/UAMMD/wiki/BrownianEulerMaruyama)  
+    - **BD**  [Brownian Dynamics](https://github.com/RaulPPelaez/UAMMD/wiki/Brownian-Dynamics/)
     - **BDHI** [Brownian Dynamics with Hydrodynamic Interactions](https://github.com/RaulPPelaez/UAMMD/wiki/Brownian-Hydrodynamics)  
          **1.** [EulerMaruyama](https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-EulerMaruyama)  
          **1.1** [BDHI_Cholesky](https://github.com/RaulPPelaez/UAMMD/wiki/BDHI-Cholesky) Brownian displacements through Cholesky factorization.    
