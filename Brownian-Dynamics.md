@@ -1,6 +1,6 @@
-A Brownian Dynamics integrator[1].  See BrownianDynamics.cuh
+Brownian Dynamics integrators[1].  See BrownianDynamics.cuh
 
-BD::EulerMaruyama solves the following differential equation:  
+There are several Integrators under the BD namespace, which solve the following differential equation:  
   
 ``` dX = K·X·dt + M·F·dt + sqrt(2·kb·T·dt)·B·dW```  
 
@@ -11,7 +11,19 @@ Where:
   * dW- Brownian noise vector (gaussian numbers with mean=0, std=1)  
   * B - B*B^T = M -> i.e Cholesky decomposition B=chol(M) or Square root B=sqrt(M)  
 
-Using a simple forward Euler scheme. The mobility is just a number (no hydrodynamic interactions). 
+The mobility is just a number, so there are no hydrodynamic interactions. See BDHI[5] for solvers with hydrodynamic interactions.  
+### EulerMaruyama  
+The simplest algorithm, described in [5]. Advances the simulation with the following rule:  
+  X[t+dt] = X[t] + dt(K·X[t]+M·F[t]) + sqrt(2*Tdt)·dW·B
+This algorithm has a convergence scaling of 1/2 (dt^0.5).  
+Given the other alternatives which yield better accuracy with the same cost this solver should be used sparingly.  
+### MidPoint 
+A two step explicit midpoint predictor-corrector scheme (described in [3]). It has a convergence scaling of dt^4 at the expense of having twice the cost of a single step method, as it requires to evaluate forces twice per update.  
+MidPoint updates the simulation with the following rule:  
+
+   X[t+dt/2] = X[t] + 0.5*dt(K·X[t]+M·F[t]) + sqrt(Tdt)·dW1·B  
+   X[t+dt]   = X[t] + dt*(K·X[t+dt/2] + M·F[t+dt/2]) + sqrt(Tdt)·B·(dW1 + dW2)  
+### AdamsBashforth  
 
 ## USAGE  
 Use it as any other integrator module.  
@@ -63,3 +75,4 @@ References:
 [2] https://github.com/RaulPPelaez/UAMMD/wiki/Interactor   
 [3] Temporal Integrators for Fluctuating Hydrodynamics. Delong et. al. (2013) Phys. Rev. E 87, 033302.  
 [4] Brownian dynamics of confined suspensions of active microrollers. Balboa et. al. (2017) J. Chem. Phys. 146; https://doi.org/10.1063/1.4979494  
+[5] An Algorithmic Introduction to Numerical Simulation of Stochastic Differential Equations. Desmond J. Higham. (2001).  https://doi.org/10.1137/S0036144500378302  
