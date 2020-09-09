@@ -13,6 +13,7 @@
      **4.** [BondedForces](https://github.com/RaulPPelaez/UAMMD/wiki/Bonded-Forces)  
      **5.** [AngularBondedForces](https://github.com/RaulPPelaez/UAMMD/wiki/Angular-Bonded-Forces)  
      **6.** [TorsionalBondedForces](https://github.com/RaulPPelaez/UAMMD/wiki/Torsional-Bonded-Forces)  
+     **7.** [Poisson (Electrostatics)](https://github.com/RaulPPelaez/UAMMD/wiki/IBM-Poisson)  
 
   + ### [Integrator](https://github.com/RaulPPelaez/UAMMD/wiki/Integrator)  
     - **MD**  (Molecular Dynamics)  
