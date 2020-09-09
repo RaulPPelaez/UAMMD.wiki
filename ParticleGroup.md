@@ -42,8 +42,7 @@ ParticleGroup will keep track of its particles and will always provide their up 
   //You can also request an iterator that will read a ParticleData array using the group indices directly.
   //This allows to write generic code that will work both with a group or with a ParticleData array.
   auto allPositions = pd->getPos(access::location::gpu, access::mode::read);
-  //Notice that the cub modifier will be ignored if
-  auto IteratorWithPositionsInGroup = pg->getPropertyIterator(pos);
+  auto IteratorWithPositionsInGroup = pg->getPropertyIterator(allPositions);
   ...
   //In device code
   real4 positionOfFirstParticleInGroup = IteratorWithPositionsInGroup[0];
