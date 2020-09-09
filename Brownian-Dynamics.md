@@ -61,3 +61,5 @@ return 0;
 References:  
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Integrator  
 [2] https://github.com/RaulPPelaez/UAMMD/wiki/Interactor   
+[3] Temporal Integrators for Fluctuating Hydrodynamics. Delong et. al. (2013) Phys. Rev. E 87, 033302.  
+[4] Brownian dynamics of confined suspensions of active microrollers. Balboa et. al. (2017) J. Chem. Phys. 146; https://doi.org/10.1063/1.4979494  
