@@ -6,6 +6,7 @@
 ### 5. [I need particles to have the X property not provided by UAMMD](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/#i-need-particles-to-have-the-x-property-not-provided-by-uammd)  
 ### 6. [How do I use a neighbour list?](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/#how-do-i-use-a-neighbour-list)  
 ### 7. [My Interactor needs to know when some state variable changes (temperature, simulation time, box size...)](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/#my-interactor-needs-to-know-when-some-state-variable-changes-temperature-simulation-time-box-size)  
+### 8. [I need a module acting only on a subset of particles](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/#my-interactor-needs-to-know-when-some-state-variable-changes-temperature-simulation-time-box-size)  
 ***
 
 
@@ -164,11 +165,31 @@ There are other ways to get use a neighbour list besides a Transverser. Mainly y
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Neighbour-List  
 [2] https://github.com/RaulPPelaez/UAMMD/wiki/List-Transverser  
 
------
+-----  
 
 ### My Interactor needs to know when some state variable changes (temperature, simulation time, box size...)
 Use the ParameterUpdatable[1] interface. Inheriting from Interactor will automatically inherit this capability and Integrators assume their Interactors need to be aware of any state variable they change, including the current simulation time (which is updated each time step).  
 
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Parameter-Updatable
 
------
+-----  
+
+### I need a module acting only on a subset of particles
+In modules (mostly Interactors and Integratos) where it makes sense for them to act only on a subset of particles will have an optional argument of the type ParticleGroup [1] in their constructor.  
+For example say that you have particles of two types (0 and 1), you may want an ExternalForce[2], say a potential wall, acting only on type 0 particles.  
+You would achieve this by creating a ParticleGroup[1] containing only the type 0 particles and passing it to ExternalForces[2] as an argument:  
+```c++
+auto sys = make_shared<System>(argc, argv);
+auto pd = make_shared<ParticleData>(sys, N);
+//There are several selectors available and you can easily create new ones.
+auto pg = make_shared<ParticleGroup>(pd, sys, particle_selector::Type(0), "Type 0");
+//Only particles in group pg will exist for extf
+auto wall =...
+auto extf = make_shared<ExternalForces<MyWall>>(pd, pg, sys, wall);
+...
+integrator->addInteractor(extf);
+...
+```
+
+[1] https://github.com/RaulPPelaez/UAMMD/wiki/ParticleGroup
+[2] https://github.com/RaulPPelaez/UAMMD/wiki/ExternalForce
