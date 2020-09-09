@@ -56,6 +56,8 @@
   **2.** [Postprocessing tools](https://github.com/RaulPPelaez/UAMMD/wiki/Postprocessing-Tools)  
   **3.** [InputFile](https://github.com/RaulPPelaez/UAMMD/wiki/InputFile)  
   **4.** [Tests](https://github.com/RaulPPelaez/UAMMD/wiki/Tests)  
+  **5.** [Allocator](https://github.com/RaulPPelaez/UAMMD/wiki/Allocator)  
+  **6.** [Temporary memory](https://github.com/RaulPPelaez/UAMMD/wiki/Temporary-memory)  
 ---  
 * ## Visualization  
   **1.** [Superpunto](https://github.com/RaulPPelaez/superpunto/tree/SDL_OGL45)  
