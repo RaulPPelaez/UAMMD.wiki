@@ -192,6 +192,6 @@ integrator->addInteractor(extf);
 ```  
   
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/ParticleGroup  
-[2] https://github.com/RaulPPelaez/UAMMD/wiki/ExternalForce   
+[2] https://github.com/RaulPPelaez/UAMMD/wiki/ExternalForces   
 
 -----
