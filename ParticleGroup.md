@@ -47,7 +47,7 @@ ParticleGroup will keep track of its particles and will always provide their up 
   //In device code
   real4 positionOfFirstParticleInGroup = IteratorWithPositionsInGroup[0];
 ```  
-As a general rule, when writing UAMMD code, it is wise to access particle properties using ParticleGroups instead of ParticleData directly.  A default group contains all particles is a special case and incurs no overhead (besides maybe a couple of registers) when created or used.  
+As a general rule, when writing UAMMD code, it is wise to access particle properties using ParticleGroups instead of ParticleData directly.  A default group contains all particles, it is a special case and incurs no overhead (besides maybe a couple of registers) when created or used.  
 
 
 ## References  
