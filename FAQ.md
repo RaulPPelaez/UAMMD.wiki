@@ -6,7 +6,7 @@
 ### 5. [I need particles to have the X property not provided by UAMMD](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/#i-need-particles-to-have-the-x-property-not-provided-by-uammd)  
 ### 6. [How do I use a neighbour list?](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/#how-do-i-use-a-neighbour-list)  
 ### 7. [My Interactor needs to know when some state variable changes (temperature, simulation time, box size...)](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/#my-interactor-needs-to-know-when-some-state-variable-changes-temperature-simulation-time-box-size)  
-### 8. [I need a module acting only on a subset of particles](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/#my-interactor-needs-to-know-when-some-state-variable-changes-temperature-simulation-time-box-size)  
+### 8. [I need a module acting only on a subset of particles](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ#i-need-a-module-acting-only-on-a-subset-of-particles)  
 ***
 
 
@@ -191,5 +191,6 @@ integrator->addInteractor(extf);
 ...
 ```
 
-[1] https://github.com/RaulPPelaez/UAMMD/wiki/ParticleGroup
-[2] https://github.com/RaulPPelaez/UAMMD/wiki/ExternalForce
+[1] https://github.com/RaulPPelaez/UAMMD/wiki/ParticleGroup  
+[2] https://github.com/RaulPPelaez/UAMMD/wiki/ExternalForce   
+-----
