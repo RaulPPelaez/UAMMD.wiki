@@ -32,6 +32,7 @@ AdamsBashforth updates the simulation with the following rule:
 Described in [5] (see eq.45). While also a first order method it seems to yield better accuracy than AB and EM. I am not aware of any formal studies of its accuracy.  
 The update rule is very similar to EM but uses noise from two steps (which are generated each time instead of stored):  
      X[t+dt] = X[t] + dt(K·X[t]+M·F[t]) + sqrt(0.5*Tdt)·B·(dW[t] + dW[t-dt])  
+Note that, as stated in [5], while this solver seems to be better than the rest at sampling equilibrium configurations, it does not correctly solves the dynamics of the problem.
 
 ## USAGE  
 Use it as any other integrator module.  
