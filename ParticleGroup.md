@@ -1,7 +1,7 @@
 Most UAMMD modules can be instructed to act only on a subset of particles, this is handled by creating a ParticleGroup.  
 A group can contain all particles, no particles or anything in between.  
 ## Creation  
-A ParticleGroup is created via a selector (that checks every particle following a certain inclusion rule) or by directly providing an id range.
+A ParticleGroup is created via a selector (that checks every particle following a certain inclusion rule) or by directly providing a list of ids.
 ```c++
   //By default a ParticleGroup will contain all particles
   auto allParticlesGroup = make_shared<ParticleGroup>(pd, sys, "AGroupWithAllParticles");
