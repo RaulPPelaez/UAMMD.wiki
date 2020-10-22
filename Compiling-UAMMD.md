@@ -25,8 +25,8 @@ Each module might need a different set of libraries and/or compiler flags, speci
 nvcc -std=c++11 --expt-relaxed-constexpr -I$(UAMMD_ROOT)/src  -I$(UAMMD_ROOT)/src/third_party -lcufft -lcurand -lcublas -lcusolver -llapacke -lcblas
 
 ```
-Lapacke and Cblas can be switched by intel's MKL by adding the define -DUSE_MKL and linking accordingly.
-
+Lapacke and Cblas can be switched by intel's MKL by adding the define -DUSE_MKL and linking accordingly.  
+CUB comes bundled with newer CUDA toolkits (11+) and will probably cause troubles if intermixed with the version stored under third_party. In that case simply remove or rename third_party/cub.  
 
 ## DEBUG COMPILING
 
@@ -35,7 +35,7 @@ https://github.com/thrust/thrust/wiki/Debugging
 
 Instead you may define THRUST_DEBUG.  
 
-Defining UAMMD_DEBUG will enable a lot of synchronizing cuda error checks to help pinpointing where an error occurs.
+Defining UAMMD_DEBUG will enable a lot of synchronizing cuda error checks to help pinpointing where an error occurs.  
 
 ## OPTIONS  
 
@@ -45,6 +45,7 @@ You can define the following macros to change compile options:
   * -DDOUBLE_PRECISION Will compile UAMMD in double precision mode (single precision by default)  
   * -DMAXLOGLEVEL=X Will set the maximum log level to X, 0 will print only critical errors, 6 will print some debug messages, 14 is the maximum verbosity and 5 will only print up to information messages (recommended).  
   * -DUAMMD_DEBUG Will enable CudaCheckError() calls. These calls imply a synchronization barrier and will halt the execution if an error is found with information about what went wrong. You can see these lines scattered all around the code base.  
+  * -DUSE_NVTX Will enable nvtx ranges. If undefined (default) PUSH/POP_RANGE calls will be ignored. See utils/NVTXTools.h.  
   
 ***  
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Simulation-File    
