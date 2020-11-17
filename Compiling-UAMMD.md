@@ -12,10 +12,10 @@ The newest compiler versions I have tested are g++-9.x and clang++-9.0 with cuda
 Additionally, UAMMD makes use of the following external libraries, **which are already included in the repo under third_party**. You can either compile using these or place symlinks to your preferred versions (I have seen recent versions of cub not compiling on some platforms).  
 
   * Boost Preprocessor ([http://www.boost.org/](http://www.boost.org/)) (Extracted using bcp, just a few headers)  
-  * CUB 1.5.2+ ([https://github.com/NVlabs/cub](https://github.com/NVlabs/cub)) (Currently 1.8.0 in third_party*)  
+  * CUB 1.5.2+ ([https://github.com/NVlabs/cub](https://github.com/NVlabs/cub)) (Currently 1.8.0 in third_party/cub_bak*)  
   * nod ([https://github.com/fr00b0/nod](https://github.com/fr00b0/nod)) (A lightweight C++11 signal/slot library)
   * SaruPRNG ([http://dx.doi.org/10.1016/j.cpc.2012.12.003](http://dx.doi.org/10.1016/j.cpc.2012.12.003)) (A parallel friendly RNG)  
- *cub 1.8.0 might give compilation errors for GPU arquitecture < 30. If you need to compile for these arquitectures please replace cub for a previous version.  
+ *cub 1.8.0 might give compilation errors for GPU arquitecture < 30. If you need to compile for these arquitectures please replace cub for a previous version. cub is included with CUDA starting with CUDA 11, if you are using an older CUDA installation you must place cub in the include path (for example by renaming cub_bak to cub in third_party).
 
 Each module might need a different set of libraries and/or compiler flags, specified in the header of each module.
 
