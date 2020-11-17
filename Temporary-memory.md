@@ -7,7 +7,8 @@ using System::allocator<T> = polymorphic_allocator<T, pool_memory_resource_adapt
 template<class T>
 using System::allocator_thrust<T> = polymorphic_allocator<T, pool_memory_resource_adaptor<device_memory_resource>, thrust::cuda::pointer<T>>;
 ``` 
-Both do the same thing as described, but the second one provides thrust::pointers instead of regular pointers, so that it can be used with thrust::device_vector like this:
+If UAMMD_DEBUG is defined then System will use managed_memory_resource, which makes memory allocated with System::allocator be seamlessly accessible from the CPU and GPU.  
+Both do the same thing as described, but the second one provides thrust::pointers instead of regular pointers, so that it can be used with thrust::device_vector like this:  
 ```c++
 template<class T>
 using cached_vector<T> = thrust::device_vector<T, System::allocator_thrust<T>>;
