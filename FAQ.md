@@ -11,7 +11,7 @@
 
 
 ### How can I access the different properties of each particle?  
-The information about each particle is handled by the ParticleData[1] class, every UAMMD module needs a pointer to an instance of these class, which is typically created early in the simulation code[2]. This means you will usually have access to a ParticleData instance, usually called "pd".  
+The information about each particle is handled by the ParticleData[1] class, every UAMMD module needs a pointer to an instance of this class, which is typically created early in the simulation code[2]. This means you will usually have access to a ParticleData instance, usually called "pd".  
 ParticleData provides an interface allowing to read and or modify the properties of each individual particle such as the position, force, mass... Refer to [1] for more information on how to do this.  
 Here is some copy-pastable example:  
 ```c++
