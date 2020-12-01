@@ -1,4 +1,4 @@
-Besides analysis utils, you can write two basic types of modules for UAMMD that will integrate nicely with the existing infrastructure[1]:  
+You can write two basic types of modules for UAMMD that will integrate nicely with the existing infrastructure[1]:  
   * Integrators[2]  
   * Interactors[3]  
 
