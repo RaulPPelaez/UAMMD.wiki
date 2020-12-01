@@ -6,9 +6,9 @@ C++ wise, Integrator is a pure virtual class.
 
 ## For users
 
-This is just a base class that cannot be used by its own. 
-Childs of this class are instanciated in a code using UAMMD [3] and are added interactors to configure a simulation. 
-The simulation is then advance by calling the method ```forwardTime``` any number of times.  
+This is just a base class that cannot be used by its own.  
+Childs of this class are instanced in a code using UAMMD [3] and interactors are added to it to configure a simulation. 
+The simulation is then advanced by calling the method ```forwardTime``` any number of times.  
 
 For example:
 ```c++
