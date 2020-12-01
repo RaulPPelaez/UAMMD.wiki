@@ -32,14 +32,7 @@ See PairForces[4] for a simple example of an interactor.
 sumEnergy may sum to pd->getEnergy() or just return the total energy per particle of the system due to its effect.  
 See [5] on how to access particle properties through ParticleData. 
 # Currently implemented Interactors  
-See the wiki page for each case for more information.
-
-* PairForces  
-* PairForcesDPD  
-* NBodyForces  
-* ExternalForces  
-* BondedForces  
-* AngularForces  
+See the sidebar
 
 ***  
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Base-Modules  
