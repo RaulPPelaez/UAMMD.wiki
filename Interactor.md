@@ -6,7 +6,7 @@ This something can be the force, energy and virial according to some kind of int
 ## For users
 
 This is just a base class that cannot be used by its own. 
-Childs of this class are instanciated in an UAMMD input file [2] and added to an integrator to configure a simulation. For example, this code creates a PairForces interactor with a LJ potential and adds it to an existing integrator:  
+Childs of this class are instanced in an UAMMD input file [2] and added to an integrator to configure a simulation. For example, this code creates a PairForces interactor with a LJ potential and adds it to an existing integrator:  
 ```c++
 #include<uammd.cuh>
 ...
