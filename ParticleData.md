@@ -21,7 +21,7 @@ int nameOfParticleAtSomeIndex = index2id[someIndex];
 ```
 The opposite indirection is also accessible through ParticleData. That is finding the current index of a certain particle through its id (name):
  ```c++
-auto id2index = pd->getIndexArrayById(access::location::cpu);
+auto id2index = pd->getIdOrderedIndices(access::location::cpu);
 int someId=0;
 int indexOfParticleWithSomeId = id2index[someId];
 ```
@@ -35,7 +35,7 @@ auto index2id = pd->getId(access::location::cpu, access::mode::read);
 int idOfParticleAtSomeIndex = index2id[someIndex];
 //Accessing particles so index = name
 int someId = 0;
-auto id2Index = pd->getIndexArrayById(access::location::cpu);
+auto id2Index = pd->getIdOrderedIndices(access::location::cpu);
 //Using a simple indirection
 real4 positionOfParticleWithSomeId = positionWithArbitraryOrder[id2index[someId]];
 //Using a permutation iterator
