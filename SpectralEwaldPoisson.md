@@ -1,4 +1,4 @@
-IBM_Poisson is an Interactor[1] Module.  
+Poisson is an Interactor[1] Module.  
 Solves the Poisson equation with periodic boundary conditions and Gaussian sources at the charges locations. Computes electrostatic force and energy for each particle. 
 ### Theory  
 Thus this module solves the following equation  
