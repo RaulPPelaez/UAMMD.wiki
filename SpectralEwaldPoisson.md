@@ -28,7 +28,7 @@ For a given tolerance, the splitting parameters controls the load that each part
 # For users
 
 ## Example
-IBM_Poisson is created as the typical UAMMD module:
+Poisson is created as the typical UAMMD module:
 
 ```c++
 #include<uammd.cuh>
