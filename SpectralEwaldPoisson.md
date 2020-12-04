@@ -32,7 +32,7 @@ Poisson is created as the typical UAMMD module:
 
 ```c++
 #include<uammd.cuh>
-#include<Interactor/IBM_Poisson.cuh>
+#include<Interactor/SpectralEwaldPoisson.cuh>
 using namespace uammd;
 ...
 int main(int argc, char *argv[]){
