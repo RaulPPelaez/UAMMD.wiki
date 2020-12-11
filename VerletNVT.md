@@ -13,7 +13,7 @@ NVT::Parameters params;
 params.temperature = 1.0;
 params.dt = 0.1;
 params.viscosity = 1.0; //the viscosity is related with the relaxation time of the velocity as gamma = 1/(6*pi*viscosity*radius)
-//params.is2D = true; //If true, VerletNVE will not modify the Z coordinate of the particles. This parameter defaults to false.
+//params.is2D = true; //If true, VerletNVT will not modify the Z coordinate of the particles. This parameter defaults to false.
 integrator = make_shared<NVT>(pd, pg, sys, params);
 ...
 integrator->addInteractor(my_interactor);
