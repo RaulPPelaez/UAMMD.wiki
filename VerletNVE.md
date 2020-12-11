@@ -6,8 +6,8 @@ using NVE = VerletNVE;
 NVE::Parameters params;
 params.energy = 1.0; //Target energy per particle, can be ommited if initVelocities=false
 params.dt = 0.1;
-params.is2D = false;
-params.initVelocities=true; //Modify starting velocities to ensure the target energy
+//params.is2D = true; //If true, VerletNVE will not modify the Z coordinate of the particles. This parameter defaults to false.
+//params.initVelocities=true; //Modify starting velocities to ensure the target energy, if not present it defaults to true.
 integrator = make_shared<NVE>(pd, pg, sys, params);
 ...
 integrator->addInteractor(my_interactor);
