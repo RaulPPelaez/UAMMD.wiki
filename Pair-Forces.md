@@ -11,6 +11,8 @@ PairForces is created as any other module:
 
 ```c++
 #include<uammd.cuh>
+#include"Interactor/PairForces.cuh"
+#include"Interactor/Potential/Potential.cuh" 
 ...
 int main(int argc, char *argv[]){
 ...
