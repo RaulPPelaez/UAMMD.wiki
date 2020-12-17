@@ -50,7 +50,7 @@ System provides a logging engine with several levels of relevance for the messag
   sys->log<System::DEBUG7>("There are 7 levels of debug!");
 
 ```
-The maximum level of logging that will be processed will be the compile constant maxLogLevel in System.h. Anything below this level will not even be compiled, so do not be worried about performance when writing debug logs. The highest level of logging that will print DEBUG messages is maxLogLevel = 6. maxLoglevel=13 will print up to DEBUG7, while maxLogLevel=0 will only print CRITICAL errors. 
+The maximum level of logging that will be processed will be the compile constant maxLogLevel in Log.h. Anything below this level will not even be compiled, so do not be worried about performance when writing debug logs. The highest level of logging that will print DEBUG messages is maxLogLevel = 6. maxLoglevel=13 will print up to DEBUG7, while maxLogLevel=0 will only print CRITICAL errors. 
 
 ### Other methods
 
