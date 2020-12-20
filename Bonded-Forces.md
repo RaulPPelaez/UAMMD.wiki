@@ -105,7 +105,7 @@ auto pd = make_shared<ParticleData>(sys, N);
 
 ...
 
-using HarmonicBonds = BondedForces<BondType::Harmonic>;
+using HarmonicBonds = BondedForces<BondedType::Harmonic>;
 HarmonicBonds::Parameters bondParameters;
 bondParameters.file = "bonds.dat"
 auto bondf = make_shared<HarmonicBonds>(pd, sys, bondParameters /*,If needed you can pass an instance of the functor here*/);
