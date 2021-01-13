@@ -15,7 +15,8 @@ For each particle to be processed the Transverser will be called for:
    * Set/write/handle the accumulated result for all neighbours (function set)  
 
 The same Transverser instance will be used to process every particle in an arbitrary order. Therefore, the Transverser must not assume it is bound to a specific particle.  
-   
+
+### The Transverser interface  
 The Transverser interface requires a given class/struct to provide the following public device (unless prepare that must be a host function) member functions:
 
 ```Compute compute(real4 position_i, real4 position_j, Info info_i, Info info_j);```
