@@ -55,8 +55,9 @@ This Transverser can be used with a neighbour list[3] to count the number of nei
   struct NeighbourCounter{
     int *nneigh;
     real rc;
-    NeighbourCounter(real i_rc,int *nneigh):
-      rc(i_rc),
+    Box box;
+    NeighbourCounter(Box i_box, real i_rc,int *nneigh):
+      rc(i_rc),box(i_box),
       nneigh(nneigh){}
 
     //There is no "zero" function so the total result starts being 0.
@@ -88,8 +89,9 @@ auto pd = std::make_shared<ParticleData>(N, sys);
 thrust::device_vector<int> numberNeighbours(N);
 CellList cl(pd, sys);
 real cutOff=3;
-cl.update(Box(32,32,32), cutOff);
-cl.transverseList(NeighbourCounter(cutOff, thrust::raw_pointer_cast(numberNeighbours.data())));
+Box box({32,32,32});
+cl.update(box, cutOff);
+cl.transverseList(NeighbourCounter(box, cutOff, thrust::raw_pointer_cast(numberNeighbours.data())));
 int nneigh0 = numberNeighbours[0];
 std::cout<<"Particle 0 has <<nneigh0<<" particles closer than "<<cutOff<<std::endl;
 ```
