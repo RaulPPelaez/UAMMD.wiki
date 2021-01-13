@@ -3,7 +3,7 @@ UAMMD is header-only, so a module is compiled only when its header is included. 
 **In order to compile a file that includes an UAMMD module you will need the following external dependencies**:  
 
   1. CUDA 7.5+  ([https://developer.nvidia.com/cuda-downloads](https://developer.nvidia.com/cuda-downloads))  
-  1. A C++ compiler with C++11 support (c++0x wont probably cut it)  (g++ 5+ will do)  
+  1. A C++ compiler with C++14 support (g++ 5+ will probably do)  
   1. Thrust (The version shipped with the cuda release will do)  
   1. LAPACKE/CBLAS or Intel MKL (For some modules only)  
 
@@ -22,7 +22,7 @@ Each module might need a different set of libraries and/or compiler flags, speci
 **To compile and link all of the existing modules at once you would need the following flags in nvcc:**
 
 ```
-nvcc -std=c++11 --expt-relaxed-constexpr -I$(UAMMD_ROOT)/src  -I$(UAMMD_ROOT)/src/third_party -lcufft -lcurand -lcublas -lcusolver -llapacke -lcblas
+nvcc -std=c++14 --expt-relaxed-constexpr -I$(UAMMD_ROOT)/src  -I$(UAMMD_ROOT)/src/third_party -lcufft -lcurand -lcublas -lcusolver -llapacke -lcblas
 
 ```
 Lapacke and Cblas can be switched by intel's MKL by adding the define -DUSE_MKL and linking accordingly.  
