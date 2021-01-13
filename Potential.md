@@ -3,13 +3,15 @@ Many aspects of the Potential and Transverser interfaces are optional and provid
 ### The Potential interface
 The Potential interface requires a given class/struct to provide the following public member functions:  
 #### Required members:  
-   * real getCutOff(); //The maximum cut-off the potential requires.  
-   * ForceTransverser getForceTransverser(Box box, shared_ptr<ParticleData> pd); //Provides a Transverser that computes the force
+   * ```real getCutOff();``` 
+     * The maximum cut-off the potential requires.  
+   * ```ForceTransverser getForceTransverser(Box box, shared_ptr<ParticleData> pd);```  
+     * Provides a Transverser that computes the force
 #### Optional members:
-   * EnergyTransverser getEnergyTransverser(Box box, shared_ptr<ParticleData> pd);  
+   * ```EnergyTransverser getEnergyTransverser(Box box, shared_ptr<ParticleData> pd);```  
        * Provides a Transverser that computes the energy  
        * If not present defaults to every interaction having zero energy contribution  
-   * ForceEnergyTransverser getForceEnergyTransverser(Box box, shared_ptr<ParticleData> pd);  
+   * ```ForceEnergyTransverser getForceEnergyTransverser(Box box, shared_ptr<ParticleData> pd);```  
        * Provides a Transverser that computes the force and energy at the same time  
        * If not present defaults to sequentially computing force and energy one after the other.  
 
