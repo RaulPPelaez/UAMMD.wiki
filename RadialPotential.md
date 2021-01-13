@@ -27,8 +27,7 @@ This "pot" instance can now be passed to PairForces:
 ### Specialize RadialPotential with other potential function
 An arbitrary radial potential:   
 ```c++
-    //RadialPotential needs a struct to be used as a Potential in
-    //a module (i.e PairForces, NBodyForces...).
+    //RadialPotential needs a struct to be used as a Potential in a module (i.e PairForces, NBodyForces...).
     //RadialPotential expects a functor with the rules of this one:
     //   -InputPairParameters, a type with the necessary parameters to differentiate between type pairs
     //   -PairParameters, a type with type pair parameters that the GPU computation will use (can be an alias of InputPairParameters).
