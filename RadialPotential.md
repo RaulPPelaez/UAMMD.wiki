@@ -1,29 +1,31 @@
-Some modules (PairForces[1]) use a Potential to evaluate forces and energies between two particles.  
-
-A Potential must provide:
-  * Transversers[2] that compute the energy and force due to a given potential via ```get*Transverser(Box box, shared_ptr<ParticleData> pd)``` functions.
-  * A ```real getCutOff();``` method that returns the maximum interaction distance.
-## Example  
+This Potential[1] can be used alongside PairForces[2] to compute forces/energies that depend only on the distance between particles.    
+RadialPotential allows to have different parameters for different types of particles (a pair with types 0,0 can be different from 0,1 or 1,1 for example).  
+## Usage  
 A Lennard-Jonnes potential:  
 ```c++  
-  //This is the general interface for setting up a potential
+  //Potential::LJ is an alias for Potential::RadialPotential<Potential::LJFunctor>
   auto pot = make_shared<Potential::LJ>(sys);
   {
-    //Each Potential describes the pair interactions with certain parameters.
-    //The needed ones are in InputPairParameters inside each potential, in this case:
     Potential::LJ::InputPairParameters par;
     par.epsilon = 1.0;
     par.shift = false;
-
     par.sigma = 1;
     par.cutOff = 2.5*par.sigma;
-    //Once the InputPairParameters has been filled accordingly for a given pair of types,
-    //a potential can be informed like this:
     pot->setPotParameters(0, 0, par);
+    //Add any additional interactions
+    pot->setPotParameters(1, 1, par);
+    par.epsilon = 0.0;
+    pot->setPotParameters(0, 1, par);
   }
 ```
-This "pot" instance can now be passed to PairForces for example.  
-An arbitrary radial potential:  
+This "pot" instance can now be passed to PairForces:  
+```c++
+    PairForces::Parameters params;
+    params.box = box;  //Box to work on
+    auto pairforces = make_shared<PairForces>(pd, sys, params, pot);
+```
+### Specialize RadialPotential with other potential function
+An arbitrary radial potential:   
 ```c++
     //RadialPotential needs a struct to be used as a Potential in
     //a module (i.e PairForces, NBodyForces...).
@@ -79,14 +81,14 @@ An arbitrary radial potential:
 
 ```
 You can use this as a template for implementing a new radial potential.  
-For a more complex Potential that requires the velocities, id's and positions of each pair see DPD.cuh[3].  
+For a more complex Potential see examples/customPotentials.cu  
 ## Currently implemented potentials
 
   * RadialPotential. A template for potentials that depend only on the distance. A functor must be provided with the force and energy functions.
   * Potential::LJ is a RadialPotential that will compute the Lennard-Jonnes potential.  
   * Potential::DPD computes the interaction between a pair of particles following the dissipative particle dynamics theory. It should be used with an NVE integrator, like VerletNVE.  
-See misc/Potential.cuh for more information.
+See misc/Potential.cuh for more information.  
 ***  
-[1] https://github.com/RaulPPelaez/UAMMD/wiki/Pair-Forces  
-[2] https://github.com/RaulPPelaez/UAMMD/wiki/Transverser  
+[1] https://github.com/RaulPPelaez/UAMMD/wiki/Potential    
+[2] https://github.com/RaulPPelaez/UAMMD/wiki/Pair-Forces  
 [3] https://github.com/RaulPPelaez/UAMMD/wiki/DPD  
