@@ -1,62 +1,102 @@
-A Transverser is a concept that refers to the action of going through each element of something. It is used throughout the project to outsource the logic of some computation from the transversing itself.
+A Transverser is a concept that refers to the action of going through each element of something.  
 
-For example, you want to compute the interaction between neighbour particles in a custom way, but you dont want to care about how the neighbour list is constructed or used. Or you want all particles to interact with all the others in some way, without caring about how the NBody Module does or without changing it in any way.
-In this cases, a transverser is used.
+For example, you want to compute the interaction between neighbour particles in a custom way, but you dont care about how the neighbour list is constructed or used. Or you want all particles to interact with all the others in some way, without caring about how the NBody Module does or without changing it in any way.  
+In this cases, a Transverser is used.  
 
-A Transverser holds information about what to do with a pair of particles, what information is needed to compute this interaction, or what to do when a particle has interacted with all pairs it is involved in.
+A Transverser holds information about what to do with a pair of particles, what information is needed to compute this interaction, or what to do when a particle has interacted with all pairs it is involved in.  
 
-Being such a general concept, a Transverser is usually used as a template argument, and therefore cannot be a base virtual class that can be inherited. This is why it is a "concept". No assumption can be made about the return types of each function, or the input parameters, the only things general are the function names and the number of arguments.
+Being such a general concept, a Transverser is used as a template argument, and therefore cannot be a base virtual class that can be inherited. This is why it is a "concept". No assumption can be made about the return types of each function, or the input parameters, the only things general are the function names.  
 
+For each particle to be processed the Transverser will be called for:  
+   * Setting the initial value of the interaction result (function zero)   
+   * Fetching the necesary data to process a pair of particles (function getInfo)  
+   * Compute the interaction between the particle and each of its neighbours (function compute)  
+   * Accumulate/reduce the result for each neighbour  (function accumulate)  
+   * Set/write/handle the accumulated result for all neighbours (function set)  
 
+The same Transverser instance will be used to process every particle in an arbitrary order. Therefore, the Transverser must not assume it is bound to a specific particle.  
+   
+The Transverser interface requires a given class/struct to provide the following public device (unless prepare that must be a host function) member functions:
 
-Refer to each module to know how to implement a valid Transverser.
+```Compute compute(real4 position_i, real4 position_j, Info info_i, Info info_j);```
+   * For a pair of particles characterized by position and info this function must return the result of the interaction for that pair of particles.
+   * The last two arguments must be present only when getInfo is defined.
+   * The returning type, Compute, must be a POD type (just an aggregate of plain types), for example a real when computing energy. 
 
-Usually, the skeleton for a Transverser will be something like:
+```void set(int particle_index, Compute &total);```
+   * After calling compute for all neighbours this function will be called with the contents of "total" after the last call to "accumulate".
+   * Can be used to, for example, write the final result to main memory.
+ 
+```Compute zero();   ```
+   * This function returns the initial value of the computation, for example {0,0,0} when computing the force. 
+   * The returning type, Compute, must be a POD type (just an aggregate of plain types), for example a real when computing energy. Furthemore it must be the same type returned by the "compute" member.
+   * **This function is optional** and defaults to zero initialization (it will return Compute() which works even for POD types).
+    
+```Info getInfo(int particle_id);```
+   * Will be called for each particle to be processed and returns the per-particle data necessary for the interaction with another particle (except the position which is always available). For example the mass in a gravitational interaction or the particle index for some custom interaction.
+   * The returning type, Info, must be a POD type (just an aggregate of plain types), for example a real for gravitation.
+   * **This function is optional** and if not present it is assumed the only per-particle data required is the position. 
+       * In this case the function "compute" must only have the first two arguments.
 
+```void accumulate(Compute &total, const Compute &current);```
+   * This function will be called after "compute" for each neighbour with its result and the accumulated result.
+   * It is expected that this function modifies "total" as necessary given the new data in "current".
+   * The first time it is called "total" will be have the value as given by the "zero" function.
+   * **This function is optional** and defaults to summation: total = total + current. Notice that this will fail for non trivial types.
+     
+```void prepare(std::shared_ptr<ParticleData> pd);```
+   * This function will be called one time in the CPU side just before processing the particles.
+   * **This function is optional** and defaults to simply nothing.
+
+### Example
+This Transverser can be used with a neighbour list[3] to count the number of neighbours of each particle:
 ```c++
-/*Can be a struct or a class, as long as the functions and arguments are consistent!*/
-struct myListTransverser{
-    /*A struct containing the computation result for each particle,
-      it can be as complex as necesary, or dont exist at all*/
-   struct returnInfo{
-    /*In this case, a returnInfo struct wont be necessary
-      and real3 could be used directly!*/
-    real3 quantity;
-   };
-   myListTransverser(real3* d_ptr/*TODO all the parameters needed*/):device_ptr(d_ptr) /*Initialize the parameters*/
-   {/*Note that this is host code*/}
+  struct NeighbourCounter{
+    int *nneigh;
+    real rc;
+    NeighbourCounter(real i_rc,int *nneigh):
+      rc(i_rc),
+      nneigh(nneigh){}
 
-   /*This returns the initial value of the quantity being summed*/
-   inline __device__ returnInfo zero(){ return {make_real3(0)};}
+    //There is no "zero" function so the total result starts being 0.
+    
+    //For each pair computes counts a neighbour if the particle is closer than rcut
+    __device__ int compute(real4 pi, real4 pj){
+      const real3 rij = box.apply_pbc(make_real3(pj)-make_real3(pi));
+      const real r2 = dot(rij, rij);
+      if(r2>0 and r2< rc*rc){
+	return 1;
+      }
+      return 0;
+    }
+    //There is no "accumulate" the result of "compute" is added every time.
 
-   /*What to do with a given pair of particles, a simple transverser only takes two real4 with the positions*/
-   inline __device__ returnInfo compute(const real4 &pi, const real4 &pj){
-   /*A simple transverser could ask only for the position of both particles,
-     any info can be provided in the form of an additional struct defined inside this one*/
-   /*The same happends with the return info, a simple transverser could return only a real4 (i.e the force)
-     but any info could be returned, again, by creating a struct inside this one*/
-   /*TODO do something with i and j and return!*/
-     return {make_real3(0)};
-  }
-  /*The returnInfo for all neighbours will pass through the second argument of this function,
-     one at a time. The first time, total will be the value returned by zero()*/
-  inline __device__ void accumulate(returnInfo &total, const returnInfo &current){
-   /*TODO do something with the current value and the total, i.e just summing*/
-     total.quantity += current.quantity; 
-  }
-  /*This function takes the index of a particle and the total quantity summed for all its neighbours.
-  The index is in the original order of the particles*/
-  inline __device__ void set(uint pi, const returnInfo &total){
-   /*TODO do something with the total summed quantity, i.e write it to global memory*/
-     device_ptr[pi] = total.quantity;
-  }
-private:
-real3* device_ptr;
-};
+    //The "set" function will be called with the accumulation of the result of "compute" for all neighbours. 
+    __device__ void set(int index, int total){
+      nneigh[index] = total;
+    }
+  };
+
 ```
+We can now use this with a any neighbour list:  
+```c++
+int N = 10000;
+auto sys = std::make_shared<System>();
+auto pd = std::make_shared<ParticleData>(N, sys);
+... Initialize particles...
+thrust::device_vector<int> numberNeighbours(N);
+CellList cl(pd, sys);
+real cutOff=3;
+cl.update(Box(32,32,32), cutOff);
+cl.transverseList(NeighbourCounter(cutOff, thrust::raw_pointer_cast(numberNeighbours.data())));
+int nneigh0 = numberNeighbours[0];
+std::cout<<"Particle 0 has <<nneigh0<<" particles closer than "<<cutOff<<std::endl;
+```
+
 ***
-[1] https://github.com/RaulPPelaez/UAMMD/wiki/List-Transverser
+### References
+[1] https://github.com/RaulPPelaez/UAMMD/wiki/PairForces
 
 [2] https://github.com/RaulPPelaez/UAMMD/wiki/Nbody-Forces
 
-[3] https://github.com/RaulPPelaez/UAMMD/wiki/External-Forces
+[3] https://github.com/RaulPPelaez/UAMMD/wiki/NeighbourList
