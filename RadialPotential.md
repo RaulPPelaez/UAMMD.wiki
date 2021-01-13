@@ -3,7 +3,6 @@ Some modules (PairForces[1]) use a Potential to evaluate forces and energies bet
 A Potential must provide:
   * Transversers[2] that compute the energy and force due to a given potential via ```get*Transverser(Box box, shared_ptr<ParticleData> pd)``` functions.
   * A ```real getCutOff();``` method that returns the maximum interaction distance.
-  * Handle particle types via a ```setPotParameters(int typei, int typej, InputParameters p)``` method.   
 ## Example  
 A Lennard-Jonnes potential:  
 ```c++  
