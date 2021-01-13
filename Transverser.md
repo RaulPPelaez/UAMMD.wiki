@@ -93,7 +93,7 @@ Box box({32,32,32});
 cl.update(box, cutOff);
 cl.transverseList(NeighbourCounter(box, cutOff, thrust::raw_pointer_cast(numberNeighbours.data())));
 int nneigh0 = numberNeighbours[0];
-std::cout<<"Particle 0 has <<nneigh0<<" particles closer than "<<cutOff<<std::endl;
+std::cout<<"Particle 0 has "<<nneigh0<<" particles closer than "<<cutOff<<std::endl;
 ```
 
 ***
