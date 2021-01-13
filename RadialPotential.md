@@ -46,19 +46,19 @@ An arbitrary radial potential:
       };
 
       //Return the Force/r at a squared distance r2 
-      static inline __host__ __device__ real force(const real &r2, const PairParameters &params){
+      __device__ real force(real r2, PairParameters params){
 	if(r2 >= params.cutOff2) return 0;
 	return 1/r2;      
       }
 
       //Return the energy at a given squared distance.
-      static inline __host__ __device__ real energy(const real &r2, const PairParameters &params){	       
+      __device__ real energy(real r2, PairParameters params){	       
 	if(r2 >= params.cutOff2) return 0;
 	return 1.0;      
       }
 
       //Transform between InputPairParameters and PairParameters
-      static inline __host__ PairParameters processPairParameters(InputPairParameters in_par){
+      PairParameters processPairParameters(InputPairParameters in_par){
 	PairParameters params;
 	params.cutOff2 = in_par.cutOff*in_par.cutOff;
 	return params;	
