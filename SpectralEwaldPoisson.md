@@ -1,16 +1,17 @@
-Poisson is an Interactor[1] Module.  
+SpectralEwaldPoisson is an Interactor[1] Module.  
 Solves the Poisson equation with periodic boundary conditions and Gaussian sources at the charges locations. Computes electrostatic force and energy for each particle. 
+UAMMD also offers a doubly periodic Poisson solver, periodic in XY and open in Z, with the possibility of placing surface charges at the domain limits. See the DPPoisson[2] for more information.
 ### Theory  
 Thus this module solves the following equation  
 ![](<http://latex.codecogs.com/png.latex?\large \epsilon\Delta\phi=-f=-\sum_{k=1}^Mq_kg(r_k)>)   
 Where   
 ![](<https://latex.codecogs.com/png.latex?g(r_k)=\sum_x{\frac{1}{\left(2\pi g_w^2\right)^{3/2}}\exp{\left(\frac{-||{\boldsymbol{x}-\boldsymbol{z}_k}||^2}{2g_w^2}\right)}}>)  
 In a grid with periodic boundary conditions.  
-Charges (Gaussian sources) are spread to the grid using the IBM module[2]. The interpolation of the potential on the grid back to the charges positions is also handled by this module.  
+Charges (Gaussian sources) are spread to the grid using the IBM module[3]. The interpolation of the potential on the grid back to the charges positions is also handled by this module.  
 The potential can be solved by convolving with the Poisson's Greens function in Fourier space  
 ![](<https://latex.codecogs.com/png.latex?\large \hat\phi = \frac{\hat f}{\epsilon k^2}>)   
 And the electric field (and thus the force on each particle) can be derived from the potential in fourier space via ik differenciation.
-Fourier transform is performed in a discrete grid with cuFFT. The grid size is related with the gaussian width such that having a small width results in a high number of grid cells. In order to overcome this limitation IBM_Poisson has an spectral Ewald mode. We can write the potential as  
+Fourier transform is performed in a discrete grid with cuFFT. The grid size is related with the gaussian width such that having a small width results in a high number of grid cells. In order to overcome this limitation SpectralEwaldPoisson has an spectral Ewald mode. We can write the potential as  
 ![](<http://latex.codecogs.com/png.latex?\large \phi=(\phi - \gamma^{1/2}*\psi) + \gamma^{1/2}*\psi = \phi^{(near)} + \phi^{(far)}>)  
 Where   
  ![](<http://latex.codecogs.com/png.latex?\large \epsilon\Delta\psi=-f*\gamma^{1/2}>)   
@@ -62,4 +63,5 @@ return 0;
 The tolerance parameter is the maximum relative error allowed in the potential for two charges. The potential for L->inf is extrapolated and compared with the analytical solution. Also in Ewald split mode the relative error between two different splits is less than the tolerance. See test/Potential/Poisson  
 ***
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Interactor   
-[2] https://github.com/RaulPPelaez/UAMMD/wiki/IBM
+[2] https://github.com/RaulPPelaez/UAMMD/wiki/DPPoisson  
+[3] https://github.com/RaulPPelaez/UAMMD/wiki/IBM  
