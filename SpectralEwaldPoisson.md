@@ -25,6 +25,7 @@ The convolution of two Gaussians is also a Gaussian, so in the case of the far f
 On the other hand the near field resulting charges are sharply peaked and more compactly supported than the originals, furthermore integrating to zero in 3D.  
 The near field Green's function is computed analytically in real space and evaluated for each pair of particles inside a given radius (that is controlled by the desired tolerance). The electric field is computed by analytically differentiating and evaluating this Green's function.  
 For a given tolerance, the splitting parameters controls the load that each part of the algorithm takes. In each case there will be an optimal split that gives the best performance.  
+For more information about the algorithm see [4] and [5].  
 
 # For users
 
@@ -65,3 +66,5 @@ The tolerance parameter is the maximum relative error allowed in the potential f
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Interactor   
 [2] https://github.com/RaulPPelaez/UAMMD/wiki/DPPoisson  
 [3] https://github.com/RaulPPelaez/UAMMD/wiki/IBM  
+[4] https://doi.org/10.1016/j.jcp.2011.08.022  
+[5] https://arxiv.org/pdf/1404.3534.pdf  
