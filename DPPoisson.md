@@ -78,7 +78,7 @@ These are advanced parameters that control the accuracy of the algorithm. See [2
   par.support=10; //The number of support cells for the Gaussian charges.
   par.numberStandardDeviations = 4; //Image charges will be considered up to a distance of He=1.25*numberStandardDeviations*sqrt(gw*gw + 1.0/(4.0*split*split));  
 ```
-Additional examples and test cases reproducing the results presented in [2] can be found at [5].
+Additional examples and test cases (including a python interface) reproducing the results presented in [2] can be found at [5].
 ***
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Interactor   
 [2] [Maxian et al. "A fast spectral method for electrostatics in doubly periodic slit channels"](https://arxiv.org/abs/2101.07088).  
