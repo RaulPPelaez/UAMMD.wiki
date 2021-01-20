@@ -3,24 +3,24 @@ Solves the Poisson equation with periodic boundary conditions and Gaussian sourc
 UAMMD also offers a doubly periodic Poisson solver, periodic in XY and open in Z, with the possibility of placing surface charges at the domain limits. See the DPPoisson[2] for more information.
 ### Theory  
 Thus this module solves the following equation  
-![](<http://latex.codecogs.com/png.latex?\large \epsilon\Delta\phi=-f=-\sum_{k=1}^Mq_kg(r_k)>)   
+![](<http://latex.codecogs.com/png.latex?\bg_white\large \epsilon\Delta\phi=-f=-\sum_{k=1}^Mq_kg(r_k)>)   
 Where   
-![](<https://latex.codecogs.com/png.latex?g(r_k)=\sum_x{\frac{1}{\left(2\pi g_w^2\right)^{3/2}}\exp{\left(\frac{-||{\boldsymbol{x}-\boldsymbol{z}_k}||^2}{2g_w^2}\right)}}>)  
+![](<https://latex.codecogs.com/png.latex?\bg_white g(r_k)=\sum_x{\frac{1}{\left(2\pi g_w^2\right)^{3/2}}\exp{\left(\frac{-||{\boldsymbol{x}-\boldsymbol{z}_k}||^2}{2g_w^2}\right)}}>)  
 In a grid with periodic boundary conditions.  
 Charges (Gaussian sources) are spread to the grid using the IBM module[3]. The interpolation of the potential on the grid back to the charges positions is also handled by this module.  
 The potential can be solved by convolving with the Poisson's Greens function in Fourier space  
-![](<https://latex.codecogs.com/png.latex?\large \hat\phi = \frac{\hat f}{\epsilon k^2}>)   
+![](<https://latex.codecogs.com/png.latex?\bg_white\large \hat\phi = \frac{\hat f}{\epsilon k^2}>)   
 And the electric field (and thus the force on each particle) can be derived from the potential in fourier space via ik differenciation.
 Fourier transform is performed in a discrete grid with cuFFT. The grid size is related with the gaussian width such that having a small width results in a high number of grid cells. In order to overcome this limitation SpectralEwaldPoisson has an spectral Ewald mode. We can write the potential as  
-![](<http://latex.codecogs.com/png.latex?\large \phi=(\phi - \gamma^{1/2}*\psi) + \gamma^{1/2}*\psi = \phi^{(near)} + \phi^{(far)}>)  
+![](<http://latex.codecogs.com/png.latex?\bg_white\large \phi=(\phi - \gamma^{1/2}*\psi) + \gamma^{1/2}*\psi = \phi^{(near)} + \phi^{(far)}>)  
 Where   
- ![](<http://latex.codecogs.com/png.latex?\large \epsilon\Delta\psi=-f*\gamma^{1/2}>)   
+ ![](<http://latex.codecogs.com/png.latex?\bg_white\large \epsilon\Delta\psi=-f*\gamma^{1/2}>)   
 and  
- ![](<http://latex.codecogs.com/png.latex?\large \gamma^{1/2} = \frac{8\xi^3}{(2\pi)^{3/2}}\exp\left(-2r^2\xi^2\right)>)   
+ ![](<http://latex.codecogs.com/png.latex?\bg_white\large \gamma^{1/2} = \frac{8\xi^3}{(2\pi)^{3/2}}\exp\left(-2r^2\xi^2\right)>)   
 Here ξ, denoted as the splitting parameter, is an arbitrary number that is chosen to optimize performance.  
 Given that the Laplacian commutes with the convolution we can divide the problem in two separate parts (near and far field)  
- ![](<http://latex.codecogs.com/png.latex?\large \epsilon\Delta\phi^{(far)}=-f*\gamma>)   
- ![](<http://latex.codecogs.com/png.latex?\large \epsilon\Delta\phi^{(near)}=-f*(1-\gamma)>)   
+ ![](<http://latex.codecogs.com/png.latex?\bg_white\large \epsilon\Delta\phi^{(far)}=-f*\gamma>)   
+ ![](<http://latex.codecogs.com/png.latex?\bg_white\large \epsilon\Delta\phi^{(near)}=-f*(1-\gamma)>)   
 The convolution of two Gaussians is also a Gaussian, so in the case of the far field the RHS results in wider Gaussian sources that can be interpreted as smeared versions of the original ones. The far field RHS thus decays exponentially in Fourier space and is solved as in the non Ewald split case.  
 On the other hand the near field resulting charges are sharply peaked and more compactly supported than the originals, furthermore integrating to zero in 3D.  
 The near field Green's function is computed analytically in real space and evaluated for each pair of particles inside a given radius (that is controlled by the desired tolerance). The electric field is computed by analytically differentiating and evaluating this Green's function.  
