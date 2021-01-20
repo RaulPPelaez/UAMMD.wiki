@@ -1,6 +1,6 @@
 SpectralEwaldPoisson is an Interactor[1] Module.  
 Solves the Poisson equation with periodic boundary conditions and Gaussian sources at the charges locations. Computes electrostatic force and energy for each particle. 
-UAMMD also offers a doubly periodic Poisson solver, periodic in XY and open in Z, with the possibility of placing surface charges at the domain limits. See the DPPoisson[2] for more information.
+UAMMD also offers a doubly periodic Poisson solver, periodic in XY and unbounded in Z, with the possibility of placing surface charges at the domain limits. See the DPPoisson[2] for more information.
 ### Theory  
 Thus this module solves the following equation  
 ![](<http://latex.codecogs.com/png.latex?\bg_white\large \epsilon\Delta\phi=-f=-\sum_{k=1}^Mq_kg(r_k)>)   
