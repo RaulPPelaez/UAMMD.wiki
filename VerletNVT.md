@@ -25,5 +25,5 @@ integrator->addInteractor(my_interactor);
 ***  
 
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Integrator  
-[2] N. Gronbech-Jensen, and O. Farago: "A simple and effective Verlet-type algorithm for simulating Langevin dynamics", Molecular Physics (2013). http://dx.doi.org/10.1080/00268976.2012.760055
+[2] N. Gronbech-Jensen, and O. Farago: "A simple and effective Verlet-type algorithm for simulating Langevin dynamics", Molecular Physics (2013). http://dx.doi.org/10.1080/00268976.2012.760055  
 [3] https://github.com/RaulPPelaez/UAMMD/wiki/FAQ#how-can-i-access-the-different-properties-of-each-particle
