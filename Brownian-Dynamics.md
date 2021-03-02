@@ -63,6 +63,11 @@ par.temperature=1;
 par.viscosity=1;
 par.hydrodynamicRadius=1;
 par.dt=0.01;
+//Optionally you can place a shear matrix, dX = M*F*dt + sqrt(2*D*dt)*dW + K*R
+//par.K = {{1,2,3},{1,2,3},{1,2,3}};
+//Or, if you want to set just one row:
+//par.K[0] = {1,2,3};
+
 ...
 auto bd = make_shared<BD>(pd, pg, sys, par);
 ...
