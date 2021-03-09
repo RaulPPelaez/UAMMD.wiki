@@ -9,6 +9,12 @@ For information about a particular module, see its wiki page. You will find the 
 
 ---
 
+UAMMD is a CUDA/C++14 header-only code.  
+Compiling and running any code containing UAMMD requires a GPU and a system with a working CUDA environment. CUDA is free and you can download it here:  
+https://developer.nvidia.com/cuda-toolkit  
+On the other hand understanding and modifying UAMMD code will require at least basic knowledge of GPU programming with CUDA. There are a lot of resources online to learn CUDA, but you can start here:  
+https://developer.nvidia.com/blog/even-easier-introduction-cuda/  
+
 If this is the first time you encounter UAMMD and want a quick start guide check the [Quick Start](https://github.com/RaulPPelaez/UAMMD/wiki/Quick-Start) wiki page.  
 Look in [Compiling UAMMD](https://github.com/RaulPPelaez/UAMMD/wiki/Compiling-UAMMD) if some Makefile gives you troubles. The FAQ is also a good source of knowledge.  
 
