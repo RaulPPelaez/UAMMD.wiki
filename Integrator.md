@@ -47,6 +47,7 @@ You can go through every Interactor with this construction, for example to sum t
 ```c++
 for(auto forceComp: interactors) forceComp->sumForce(cudaStream);
 ```  
+Where ```cudaStream``` is a CUDA stream [7]. 0, also known as the default stream, is a valid CUDA stream and will result in all GPU operations running one after the other. If a different stream is passed it is advisable for it to be the same for all Interactors.  
 In a similar manner you can inform the interactors of changes in parameters using the ParameterUpdatable[5] interface:  
 ```c++
 for(auto comp: interactors){
@@ -95,3 +96,4 @@ See the sidebar
 [4] https://en.wikipedia.org/wiki/Smart_pointer#shared_ptr_and_weak_ptr  
 [5] https://github.com/RaulPPelaez/UAMMD/wiki/Parameter-Updatable  
 [6] https://github.com/RaulPPelaez/UAMMD/wiki/Particle-Data  
+[7] https://developer.nvidia.com/blog/gpu-pro-tip-cuda-7-streams-simplify-concurrency/  
