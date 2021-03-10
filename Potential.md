@@ -16,6 +16,9 @@ The Potential interface requires a given class/struct to provide the following p
    * ```ForceEnergyTransverser getForceEnergyTransverser(Box box, shared_ptr<ParticleData> pd);```  
        * Provides a Transverser that computes the force and energy at the same time  
        * If not present defaults to sequentially computing force and energy one after the other.  
+   * ```ComputeTransverser getComputeTransverser(Box box, shared_ptr<ParticleData> pd);```
+       * Provides a Transverser that performs an arbitrary computation, will be called when PairForces::compute() is called.
+       * If not present no work will be performed.
 
 If there is no way to compute either force or energy it will be assumed to be zero. For example energy will be assumed to be zero if the only method defined is getForceTransverser.  
 
