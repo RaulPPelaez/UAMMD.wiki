@@ -1,38 +1,32 @@
 Interactor is one of the base modules of UAMMD[1]. See Interactor.cuh
 
-An Interactor has access to the system state and computes something according to it, without changing it.
-This something can be the force, energy and virial according to some kind of interaction.
+An Interactor has access to the system state and computes something according to it.
+This something can be the force, energy or some arbitrary computation according to some kind of interaction.  
+The Interactor interface exposes the following functions:  
+   * ``` void sumForce(); ```  
+       * Computes the forces on each particle according to the interaction  
+   * ``` void sumEnergy(); ```    
+       * Computes the energy for each particle according to the interaction  
+   * ``` void sumForceEnergy(); ```  
+       * Computes both forces and energies at the same time  
+   * ``` void compute(); ```  
+       * Performs an arbitrary user-defined computation following the interactions rules, see the wiki page of a given module to know how to use the compute function.  
+
+After calling sumForce, sumEnergy, etc, on a given Interactor the relevant particle properties will be updated and can be accesed via ParticleData[5].  
 
 ## For users
 
 This is just a base class that cannot be used by its own. 
-Childs of this class are instanced in an UAMMD input file [2] and added to an integrator to configure a simulation. For example, this code creates a PairForces interactor with a LJ potential and adds it to an existing integrator:  
-```c++
-#include<uammd.cuh>
-...
-auto pot = make_shared<Potential::LJ>(sys);
-using PairForces = PairForces<Potential::LJ>;
-PairForces::Parameters params;
-params.box = Box(10,10,10);
-auto an_interactor = make_shared<PairForces>(pd, pg, sys, params, pot);
-...
-integrator->addInteractor(an_interactor);
-...
-```
-Where make_shared creates a shared_ptr[3], a kind of smart pointer.  
-
-You can see a list of currently implemented Interactors below, you have multitude of examples in the examples folder on how to use the different Interactors.  
+Childs of this class are instanced and added to an integrator to configure a simulation. See the wiki page of a particular Interactor or usage instructions.  
 
 ## For developers
 
 In order to create a new Interactor module, just write a class that inherits from it and overrides its virtual functions. You will then have access to all its members, and will be able to use it as an Interactor.
-See PairForces[4] for a simple example of an interactor.
+See PairForces[4] for an example of an Interactor.
 
-**An Interactor is expected to write to the  ```pd->getForce()``` array when sumForces is called**. Always maintaining the previous contents. In other words, the force computed by sumForces must be summed to the global array force.  
-sumEnergy may sum to pd->getEnergy() or just return the total energy per particle of the system due to its effect.  
-See [5] on how to access particle properties through ParticleData. 
-# Currently implemented Interactors  
-See the sidebar
+**An Interactor is expected to write to the  ```pd->getForce()``` array when sumForce is called**. Always adding to the previous contents.  
+Similarly sumEnergy must sum to pd->getEnergy().  
+See [5] on how to access particle properties through ParticleData.  
 
 ***  
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Base-Modules  
