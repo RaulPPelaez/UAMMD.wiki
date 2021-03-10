@@ -1,35 +1,38 @@
-External Forces is an interactor[1] Module.
+External Forces is an interactor[1] Module.  
 
-It computes some interaction (force or energy) that acts on the particles independently of each other. Like gravity, an harmonic confinement or a potential wall.
+It computes some interaction (force, energy or an arbitrary computation) that acts on the particles independently of each other. Like gravity, an harmonic confinement or a potential wall.  
 
 ## For users
 
-ExternalForces is created like any other Interactor module and then passed to an integrator.
+ExternalForces is created like any other Interactor module and then passed to an integrator.  
 
-ExternalForces needs a potential functor to compute the forces and energies. This structure can be ParameterUpdatable[2] and any particle property can be requested like this:  
+ExternalForces needs a potential functor to compute the forces and energies. This structure can be ParameterUpdatable[2].  
+
+### Example  
  
 ```c++
 //An HarmonicWall transverser to be used in a ExternalForces module (See ExternalForces.cuh)
 struct HarmonicWall: public ParameterUpdatable{ //Note that this functor may or may not be ParameterUpdatable[2]
   real zwall;
   real k = 0.1;
-  HarmonicWall(real zwall):zwall(zwall){
-  }
+  HarmonicWall(real zwall):zwall(zwall){}
   
-  __device__ __forceinline__ real3 force(const real4 &pos){
-
+  __device__ real3 force(real4 pos){
     return make_real3(0.0f, 0.0f, -k*(pos.z-zwall));
-
   }
 
   //If this function is not present, energy is assumed to be zero
-  // __device__ __forceinline__ real energy(const real4 &pos){
-    
+  // __device__ real energy(real4 pos){
   //   return real(0.5)*k*pow(pos.z-zwall, 2);
   // }
+
+  //If this function is not present, calling ExternalForces::compute() will have no effect
+  // __device__ void compute(real4 pos){
+  //   //Perform any arbitrary computation on each particle when ExternalForces::compute() is called.
+  // }
   //Return a tuple containing any particle array needed, and it will be passed to force() and energy() functions
-//If the radius is included in the tuple, the above force and anergy functions will need a second argument of real type, ans so on 
-  std::tuple<const real4 * /*,const real * */> getArrays(ParticleData *pd){
+  //If the radius is included in the tuple, the above force and energy functions will need a second argument of real type, ans so on 
+  auto getArrays(ParticleData *pd){
     auto pos = pd->getPos(access::location::gpu, access::mode::read);
     //auto radius = pd->getRadius(access::location::gpu, access::mode::read);
     return std::make_tuple(pos.raw() /*, radius.raw() */);
@@ -55,7 +58,7 @@ integrator->addInteractor(extf);
 ```
 ## For developers
 
-This is a simple array transverser, it just iterates though each particle position in the GPU, and sums to the force the result of functor::force. It is all implemented in ExternalForces.cuh.  
+This is a simple array traverser, it just iterates though each particle position in the GPU, and sums to the force the result of functor::force and so on. It is all implemented in ExternalForces.cuh.  
 It heavily relies on the SFINAE technique and variadic templates[3].  
 
 ***
