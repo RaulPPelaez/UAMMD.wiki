@@ -1,18 +1,22 @@
 Interactor is one of the base modules of UAMMD[1]. See Interactor.cuh
 
-An Interactor has access to the system state and computes something according to it.
+An Interactor has access to the system state and computes something according to it.  
 This something can be the force, energy or some arbitrary computation according to some kind of interaction.  
+If you are looking to set up some interaction look in the list of available Interactors to see if it already exists.  
+
 The Interactor interface exposes the following functions:  
-   * ``` void sumForce(); ```  
+   * ``` void sumForce(cudaStream_t st); ```  
        * Computes the forces on each particle according to the interaction  
    * ``` void sumEnergy(); ```    
        * Computes the energy for each particle according to the interaction  
-   * ``` void sumForceEnergy(); ```  
+   * ``` void sumForceEnergy(cudaStream_t st); ```  
        * Computes both forces and energies at the same time  
-   * ``` void compute(); ```  
+   * ``` void compute(cudaStream_t st); ```  
        * Performs an arbitrary user-defined computation following the interactions rules, see the wiki page of a given module to know how to use the compute function.  
 
 After calling sumForce, sumEnergy, etc, on a given Interactor the relevant particle properties will be updated and can be accesed via ParticleData[5].  
+
+The CUDA stream argument can be ignored and the default stream used instead. However, launching GPU kernels in a different stream to the one provided can be dangerous if some particle property is modified. In that case there is no guarantee that no other Interactor is also modifying that property and a race condition might occur.   
 
 ## For users
 
