@@ -1,9 +1,9 @@
-Pair Forces is an Interactor[1] Module.
+Pair Forces is an Interactor[1] Module.  
 Computes the forces and energies acting on the particles due to its neighbours via a provided potential[3].  
 
-Two particles are neighbours if their distance is less than a given cutoff radius (which can be infinity).
+Two particles are neighbours if their distance is less than a given cutoff radius (which can be infinity).  
 
-PairForces will delegate its ParameterUpdatable[4] behavior to the provided potential.
+PairForces will delegate its ParameterUpdatable[4] behavior to the provided potential.  
 # For users
 
 ## Example
@@ -36,21 +36,23 @@ int main(int argc, char *argv[]){
   }
 
   PairForces::Parameters params;
-  params.box = box;  //Box to work on
+  params.box = box;  //Box to work on, if no box is provided it defaults to an infinite, non-periodic box.
   //You can provide a neighbour list from the outside and PairForces will use it instead of creating one.
   //auto cl = make_shared<CellList>(pd, pg, sys);
   //params.nl = cl; 
   auto pairforces = make_shared<PairForces>(pd, pg, sys, params, pot);
+  //If no box or instance of a neighbour list is needed and/or the potential requires no special initialization the last parameters can be omitted.
+  //Similarly if the module acts on all particles the ParticleGroup argument can also be omitted. 
 ...
 return 0;
 }
 ```
 A second template argument can be passed to specify a neighbour list, CellList is used by default[2].
-Potential can be any Potential[3]. Potential::LJ for example. See [3] on how to implement a potential.
+Potential can be any Potential[3]. Potential::LJ for example. See [3] on how to implement a potential.  
 
-See examples/LJ.cu for a full working example.
+See examples/generic_simulation.cu or check examples/basic_concepts for an example.   
 
-PairForces will ask its potential for a cut off distance and evaluate the interaction according to it. If the cut off distance is too large, it will fall back to an NBody interaction.
+PairForces will ask its potential for a cut off distance and evaluate the interaction according to it. If the cut off distance is too large, it will fall back to an NBody interaction.  
 
 ***
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Interactor   
