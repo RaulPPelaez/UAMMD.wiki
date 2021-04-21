@@ -173,6 +173,7 @@ Furthermore you can add any ParameterUpdatable derived object to an Integrator. 
 
 [1] https://github.com/RaulPPelaez/UAMMD/wiki/Parameter-Updatable  
 [2] https://github.com/RaulPPelaez/UAMMD/wiki/Integrator  
+
 -----  
 
 ### I need a module acting only on a subset of particles
