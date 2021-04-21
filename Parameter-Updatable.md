@@ -20,8 +20,8 @@ class User: public ParameterUpdatable{
     real time;
   public:
     User(){}
-    virtual void updateBoxSize(Box newBox) override{
-      myBox = Box(newBox.boxSize);
+    virtual void updateBox(Box newBox) override{
+      myBox = newBox;
     }
     virtual void updateSimulationTime(real newtime) override{
       time = newtime;
