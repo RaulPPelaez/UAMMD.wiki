@@ -1,11 +1,11 @@
 # Frequently Asked Questions
-### 1. [How can I access the different properties of each particle?](https://github.com/RaulPPelaez/UAMMD/wiki/_new#how-can-i-access-the-different-properties-of-each-particle)  
-### 2. [How can I perform a simple Brownian Dynamics simulation?](https://github.com/RaulPPelaez/UAMMD/wiki/_new#how-can-i-access-the-different-properties-of-each-particle)  
+### 1. [How can I access the different properties of each particle?](https://github.com/RaulPPelaez/UAMMD/wiki#how-can-i-access-the-different-properties-of-each-particle)  
+### 2. [How can I perform a simple Brownian Dynamics simulation?](https://github.com/RaulPPelaez/UAMMD/wiki#how-can-i-access-the-different-properties-of-each-particle)  
 ### 3. [What is all this particle reordering thing?](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ#what-is-all-this-particle-reordering-thing)  
 ### 4. [Why are the "force" container elements of type real4?](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/#why-are-the-force-container-elements-of-type-real4)  
 ### 5. [I need particles to have the X property not provided by UAMMD](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/#i-need-particles-to-have-the-x-property-not-provided-by-uammd)  
 ### 6. [How do I use a neighbour list?](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/#how-do-i-use-a-neighbour-list)  
-### 7. [My Interactor needs to know when some state variable changes (temperature, simulation time, box size...)](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ/#my-interactor-needs-to-know-when-some-state-variable-changes-temperature-simulation-time-box-size)  
+### 7. [I have an object (such as an Interactor) that needs to know when some state variable changes (temperature, simulation time, box size...)](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ#i-have-an-object-such-as-an-interactor-that-needs-to-know-when-some-state-variable-changes-temperature-simulation-time-box-size)  
 ### 8. [I need a module acting only on a subset of particles](https://github.com/RaulPPelaez/UAMMD/wiki/FAQ#i-need-a-module-acting-only-on-a-subset-of-particles)  
 ***
 
@@ -167,11 +167,12 @@ There are other ways to get use a neighbour list besides a Transverser. Mainly y
 
 -----  
 
-### My Interactor needs to know when some state variable changes (temperature, simulation time, box size...)
+### I have an object (such as an Interactor) that needs to know when some state variable changes (temperature, simulation time, box size...)
 Use the ParameterUpdatable[1] interface. Inheriting from Interactor will automatically inherit this capability and Integrators assume their Interactors need to be aware of any state variable they change, including the current simulation time (which is updated each time step).  
+Furthermore you can add any ParameterUpdatable derived object to an Integrator. This will make that object aware of any changes [2]. 
 
-[1] https://github.com/RaulPPelaez/UAMMD/wiki/Parameter-Updatable
-
+[1] https://github.com/RaulPPelaez/UAMMD/wiki/Parameter-Updatable  
+[2] https://github.com/RaulPPelaez/UAMMD/wiki/Integrator  
 -----  
 
 ### I need a module acting only on a subset of particles
