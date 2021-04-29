@@ -41,6 +41,8 @@
   **1.** [Programming Tools](https://github.com/RaulPPelaez/UAMMD/wiki/Programming-Tools)  
   **2.** [Utils](https://github.com/RaulPPelaez/UAMMD/wiki/Utils)    
 ---  
+* ## [Error handling in UAMMD](https://github.com/RaulPPelaez/UAMMD/wiki/Error-handling)  
+---  
 * ## Concepts  
   **1.** [Transverser](https://github.com/RaulPPelaez/UAMMD/wiki/Transverser)  
   **2.** [Functor](https://github.com/RaulPPelaez/UAMMD/wiki/Programming-Tools)  
