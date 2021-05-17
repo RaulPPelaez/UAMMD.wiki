@@ -63,6 +63,11 @@
   **6.** [Temporary memory](https://github.com/RaulPPelaez/UAMMD/wiki/Temporary-memory)  
   **7.** [Immersed Boundary (IBM)](https://github.com/RaulPPelaez/UAMMD/wiki/IBM)
 ---  
+* ## UAMMD as a library  
+  **1.** [NBody](https://github.com/RaulPPelaez/UAMMD/wiki/NBodyBase)  
+  **2.** [Neighbour Lists](https://github.com/RaulPPelaez/UAMMD/wiki/NeighbourListBase)  
+  **3.** [Python wrappers](https://github.com/RaulPPelaez/UAMMD/wiki/Python-wrappers)  
+---  
 * ## Visualization  
   **1.** [Superpunto](https://github.com/RaulPPelaez/superpunto/tree/SDL_OGL45)  
 
