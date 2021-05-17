@@ -33,7 +33,7 @@ The Transverser interface requires a given class/struct to provide the following
    * The returning type, Compute, must be a POD type (just an aggregate of plain types), for example a real when computing energy. Furthemore it must be the same type returned by the "compute" member.
    * **This function is optional** and defaults to zero initialization (it will return Compute() which works even for POD types).
     
-```Info getInfo(int particle_id);```
+```Info getInfo(int particle_index);```
    * Will be called for each particle to be processed and returns the per-particle data necessary for the interaction with another particle (except the position which is always available). For example the mass in a gravitational interaction or the particle index for some custom interaction.
    * The returning type, Info, must be a POD type (just an aggregate of plain types), for example a real for gravitation.
    * **This function is optional** and if not present it is assumed the only per-particle data required is the position. 
