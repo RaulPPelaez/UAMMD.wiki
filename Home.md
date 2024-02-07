@@ -1,3 +1,4 @@
+## This wiki is obsolete, please visit the documentation here https://uammd.readthedocs.io/en/latest/ instead.
 # Universally Adaptable Multiscale Molecular Dynamics (UAMMD) (ver 1.0)
 ![10 million LJ particles in a box with a thermostat ](https://raw.githubusercontent.com/raulppelaez/uammd/master/.res/shotlogo.png)
 
